@@ -55,6 +55,7 @@ body {
 
 /* Background visual enhancements to showcase glassmorphism blur - Fixed to viewport container */
 .bg-visual-orbs {
+  display: none !important;
   position: fixed;
   top: 0;
   left: 0;
@@ -1515,4 +1516,187 @@ body.offcanvas-open {
     justify-content: flex-start;
     margin-top: 12px;
   }
+}
+
+/* ==========================================
+   Preloader Styles matching AURA Theme
+   ========================================== */
+body.loading {
+  overflow: hidden !important;
+  height: 100vh !important;
+}
+
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: #050508;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Faint background visual enhancement for a premium, non-colorful depth */
+.preloader-bg-orbs {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.15;
+  /* Extremely faint so it doesn't look colorful */
+}
+
+.preloader-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+}
+
+.preloader-orb-1 {
+  top: 25%;
+  left: 25%;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #7f00ff 0%, rgba(127, 0, 255, 0) 70%);
+}
+
+.preloader-orb-2 {
+  bottom: 25%;
+  right: 25%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #00f2fe 0%, rgba(0, 242, 254, 0) 70%);
+}
+
+/* Minimalist, Clean Center Preloader Container */
+.glassmorphism-preloader {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: none;
+  max-width: 90%;
+  width: 320px;
+}
+
+.preloader-logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 35px;
+}
+
+.preloader-icon {
+  font-size: 1.8rem;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+  display: inline-block;
+  transform-origin: center;
+}
+
+.preloader-brand {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 2.2rem;
+  letter-spacing: 6px;
+  display: flex;
+}
+
+.preloader-brand .letter {
+  display: inline-block;
+  background: linear-gradient(180deg, #ffffff 0%, #a3a3c2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Ultra-Thin Glowing Progress Bar */
+.preloader-line-container {
+  width: 220px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  overflow: hidden;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.preloader-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+.preloader-percent {
+  font-family: monospace;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.45);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+}
+
+/* Disable background clip, text shadow, and transparent fill on parent elements when split */
+.hero-title:has(.split-char),
+.text-highlight-purple:has(.split-char),
+.stat-number:has(.split-char) {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: initial !important;
+  text-shadow: none !important;
+  color: inherit !important;
+}
+
+/* Apply gradient text properties directly to split characters instead of inheritance */
+.hero-title .split-char {
+  background: linear-gradient(180deg, #ffffff 0%, #a3a3c2 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  display: inline-block;
+}
+
+.text-highlight-purple .split-char {
+  background: linear-gradient(135deg, #8B5CF6 0%, #c084fc 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  display: inline-block;
+}
+
+.stat-number .split-char {
+  background: linear-gradient(135deg, #ffffff 0%, #b080ff 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  display: inline-block;
+}
+
+/* Ensure default styling for standard split chars */
+.split-char {
+  color: inherit;
+  -webkit-text-fill-color: initial;
 }

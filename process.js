@@ -1,6 +1,249 @@
 // Register GSAP ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 
+// ==========================================
+// Text Splitting Utilities (Monospace/Words/Letters wrapping)
+// ==========================================
+function splitTextIntoLetters(selector) {
+  const elements = document.querySelectorAll(selector);
+  elements.forEach(element => {
+    splitElementNode(element);
+  });
+}
+
+function splitElementNode(node) {
+  const children = Array.from(node.childNodes);
+  
+  children.forEach(child => {
+    if (child.nodeType === Node.TEXT_NODE) {
+      // Normalize whitespace: collapse consecutive spaces/newlines and trim edges
+      const cleanText = child.textContent.replace(/\s+/g, " ").trim();
+      if (cleanText === "") return;
+      
+      const fragment = document.createDocumentFragment();
+      const words = cleanText.split(" ");
+      
+      words.forEach((wordText, wordIdx) => {
+        if (wordText !== "") {
+          const wordSpan = document.createElement("span");
+          wordSpan.className = "split-word";
+          wordSpan.style.display = "inline-block";
+          wordSpan.style.whiteSpace = "nowrap";
+          
+          for (let i = 0; i < wordText.length; i++) {
+            const char = wordText[i];
+            const charSpan = document.createElement("span");
+            charSpan.textContent = char;
+            charSpan.className = "split-char";
+            charSpan.style.display = "inline-block";
+            
+            const maskSpan = document.createElement("span");
+            maskSpan.className = "split-mask";
+            maskSpan.style.display = "inline-block";
+            maskSpan.style.overflow = "hidden";
+            maskSpan.style.verticalAlign = "bottom";
+            maskSpan.appendChild(charSpan);
+            
+            wordSpan.appendChild(maskSpan);
+          }
+          fragment.appendChild(wordSpan);
+        }
+        
+        if (wordIdx < words.length - 1) {
+          const spaceSpan = document.createElement("span");
+          spaceSpan.innerHTML = "&nbsp;";
+          spaceSpan.className = "split-space";
+          spaceSpan.style.display = "inline-block";
+          fragment.appendChild(spaceSpan);
+        }
+      });
+      
+      node.replaceChild(fragment, child);
+    } else if (child.nodeType === Node.ELEMENT_NODE) {
+      splitElementNode(child);
+    }
+  });
+}
+
+// ==========================================
+// Preloader & Landing Page Entry Timeline
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  // Split headings text into letters before starting animations
+  splitTextIntoLetters("#hero-heading");
+  splitTextIntoLetters("#services-heading");
+  splitTextIntoLetters("#process-heading");
+  splitTextIntoLetters("#industries-heading");
+  splitTextIntoLetters(".portfolio-section-title");
+  splitTextIntoLetters("#about h2.leading-tight");
+  splitTextIntoLetters("#hero-paragraph");
+
+  // Set initial invisible states immediately on load to prevent any flash of content
+  gsap.set("#custom-glass-nav", { y: -400, opacity: 0 });
+  gsap.set("#hero-badge", { scale: 0.8, opacity: 0 });
+  gsap.set("#hero-heading", { y: 0, opacity: 1 });
+  gsap.set("#hero-heading .split-char", { yPercent: 100 });
+  gsap.set("#hero-paragraph", { y: 0, opacity: 1 });
+  gsap.set("#hero-paragraph .split-char", { y: 40, color: "#00FF66", opacity: 0 });
+  gsap.set("#hero-actions .btn", { y: 25, opacity: 0 });
+
+  // Setup ScrollTrigger for non-hero main headings
+  const otherHeadings = [
+    "#services-heading",
+    "#process-heading",
+    "#industries-heading",
+    ".portfolio-section-title",
+    "#about h2.leading-tight"
+  ];
+
+  otherHeadings.forEach(selector => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+
+    // Set initial state of letters to hidden/translated down
+    gsap.set(el.querySelectorAll(".split-char"), { yPercent: 100 });
+    gsap.set(el, { opacity: 1, y: 0 }); // ensure parent matches visibility
+
+    gsap.to(el.querySelectorAll(".split-char"), {
+      scrollTrigger: {
+        trigger: el,
+        start: "top bottom-=80px",
+        toggleActions: "play none none none"
+      },
+      yPercent: 0,
+      duration: 0.85,
+      stagger: 0.015,
+      ease: "power3.out",
+      clearProps: "transform"
+    });
+  });
+
+  const preloader = document.getElementById("preloader");
+  const percentText = document.querySelector(".preloader-percent");
+  const progressBar = document.querySelector(".preloader-line");
+  const letters = document.querySelectorAll(".preloader-brand .letter");
+  const preloaderIcon = document.querySelector(".preloader-icon");
+  const preloaderCard = document.querySelector(".glassmorphism-preloader");
+
+  // Create preloader timeline
+  const loadTl = gsap.timeline({
+    onComplete: () => {
+      // Remove preloader from view and interaction
+      if (preloader) {
+        preloader.style.display = "none";
+      }
+      document.body.classList.remove("loading");
+      
+      // Play page entry animation
+      playEntryAnimation();
+    }
+  });
+
+  // 1. Initial configuration
+  gsap.set(letters, { opacity: 0, y: 20 });
+  
+  // 2. Animate brand letters rising & fading in
+  loadTl.to(letters, {
+    opacity: 1,
+    y: 0,
+    stagger: 0.12,
+    duration: 0.7,
+    ease: "power2.out"
+  });
+
+  // 3. Rotate the star icon infinitely (standalone so it doesn't block timeline completion)
+  gsap.to(preloaderIcon, {
+    rotation: 360,
+    duration: 2.2,
+    ease: "power1.inOut",
+    repeat: -1
+  });
+
+  // 4. Interpolate progress value and bar width
+  const counterVal = { value: 0 };
+  loadTl.to(counterVal, {
+    value: 100,
+    duration: 2.0,
+    ease: "power2.out",
+    onUpdate: () => {
+      const current = Math.round(counterVal.value);
+      if (percentText) percentText.textContent = `${current}%`;
+      if (progressBar) progressBar.style.width = `${current}%`;
+    }
+  }, 0.1);
+
+  // 5. Fade out preloader content
+  loadTl.to([preloaderCard, ".preloader-bg-orbs"], {
+    opacity: 0,
+    y: -20,
+    duration: 0.5,
+    ease: "power2.in"
+  });
+
+  // 6. Slide overlay panel away upward
+  loadTl.to(preloader, {
+    yPercent: -100,
+    duration: 0.75,
+    ease: "power3.inOut"
+  }, "-=0.2");
+});
+
+function playEntryAnimation() {
+  const entryTl = gsap.timeline({
+    onComplete: () => {
+      // Refresh ScrollTrigger to ensure correct offsets after layout rendering
+      ScrollTrigger.refresh();
+    }
+  });
+
+  // 1. Drop navbar down from top with drop bounce effect (sped up)
+  entryTl.to("#custom-glass-nav", {
+    y: 0,
+    opacity: 1,
+    duration: 0.7,
+    ease: "bounce.out"
+  });
+
+  // 2. Pop hero badge
+  entryTl.to("#hero-badge", {
+    scale: 1,
+    opacity: 1,
+    duration: 0.6,
+    ease: "back.out(1.7)"
+  });
+
+  // 3. Slide up hero heading letters in a wave
+  entryTl.to("#hero-heading .split-char", {
+    yPercent: 0,
+    duration: 0.85,
+    stagger: 0.015,
+    ease: "power2.out",
+    clearProps: "transform"
+  });
+
+  // 4. Slide up paragraph letters with color fade (sine.out stagger)
+  entryTl.to("#hero-paragraph .split-char", {
+    y: 0,
+    color: "#8c8c9e",
+    opacity: 1,
+    duration: 0.6,
+    stagger: { each: 0.012, from: "start" },
+    ease: "sine.out",
+    clearProps: "transform,color"
+  });
+
+  // 5. Stagger buttons
+  entryTl.to("#hero-actions .btn", {
+    y: 0,
+    opacity: 1,
+    duration: 0.6,
+    stagger: 0.15,
+    ease: "power2.out"
+  });
+}
+
+
+
 // Initialize matchMedia for responsive animations
 let mm = gsap.matchMedia();
 
