@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA - Responsive Glassmorphic Navbar with Glow Border</title>
+  <meta name="description"
+    content="A demonstration of a premium, responsive glassmorphic navbar with flashy glowing border effects, built with Bootstrap 5 and custom CSS.">
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+
+
+  <!-- Decorative Background Orbs for glassmorphism demonstration -->
+  <div class="bg-visual-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Navbar Section -->
+  <header class="navbar-wrapper" id="main-header">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom" id="custom-glass-nav">
+      <!-- Background element for glassmorphism to prevent containing block constraints on mobile drawer -->
+      <div class="navbar-glass-bg"></div>
+
+      <div class="container-fluid px-2 px-md-3 d-flex justify-content-between align-items-center">
+
+        <!-- Toggle button (visible on mobile, left side) -->
+        <button class="navbar-toggler custom-toggler order-first" type="button" data-bs-toggle="offcanvas"
+          data-bs-target="#navbarOffcanvas" aria-controls="navbarOffcanvas" aria-label="Toggle navigation"
+          id="navbar-hamburger">
+          <span class="toggler-line line-1"></span>
+          <span class="toggler-line line-2"></span>
+        </button>
+
+        <!-- Logo (right side on mobile, left side on desktop) -->
+        <a class="navbar-brand order-lg-first" href="#" id="navbar-brand-logo">
+          <span class="brand-icon">✦</span>
+          <span class="brand-gradient">AURA</span>
+        </a>
+
+        <!-- Offcanvas Drawer (slides from left on mobile, renders inline on desktop) -->
+        <div class="offcanvas-lg offcanvas-start flex-grow-1" id="navbarOffcanvas" tabindex="-1"
+          aria-labelledby="navbarOffcanvasLabel">
+          <!-- Header only visible on mobile offcanvas -->
+          <div class="offcanvas-header d-flex d-lg-none justify-content-end align-items-center">
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+              data-bs-target="#navbarOffcanvas" aria-label="Close" id="navbar-close-btn"></button>
+          </div>
+
+          <!-- Body of the menu -->
+          <div class="offcanvas-body">
+            <!-- Middle: Navigation Elements -->
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0" id="nav-items-list">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#home" id="nav-link-home">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#process" id="nav-link-process">Process</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#services" id="nav-link-services">Services</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#about" id="nav-link-about">About Us</a>
+              </li>
+            </ul>
+
+            <!-- Right: Contact Us Button -->
+            <div class="d-flex align-items-center" id="nav-cta-wrapper">
+              <a href="#contact" class="btn btn-contact" id="btn-contact-us">Contact Us</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Wrapper to prevent mobile horizontal overflow -->
+  <div class="page-wrapper" id="site-wrapper">
+
+    <!-- Main Showcase Content -->
+    <main>
+
+      <!-- Hero Section -->
+      <section
+        class="content-section text-center d-flex flex-column justify-content-center align-items-center min-vh-100"
+        id="home">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-8 d-flex flex-column align-items-center p-0">
+
+              <!-- Glassmorphism Badge -->
+              <div class="badge-glassmorphism rounded-pill px-3 py-2 mb-4" id="hero-badge">
+                <span>✦ Aura Agency Studio</span>
+              </div>
+
+              <!-- Hero Heading -->
+              <h1 class="display-3 fw-bold mb-4 hero-title" id="hero-heading">
+                Next-Gen Interface Aesthetics
+              </h1>
+
+              <!-- Hero Paragraph -->
+              <p class="lead text-secondary mb-5 hero-text px-md-5" id="hero-paragraph">
+                We craft premium glassmorphic UI templates and custom designs optimized for responsiveness, visual
+                impact,
+                and performance. Scale your digital identity with AURA.
+              </p>
+
+              <!-- Action Buttons in Center -->
+              <div class="d-flex gap-3 justify-content-center" id="hero-actions">
+                <a href="#contact" class="btn btn-hero-primary px-4 py-3" id="btn-start-project">Start a
+                  Project</a>
+                <a href="#portfolio" class="btn btn-hero-secondary px-4 py-3" id="btn-view-work">View Our
+                  Work</a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Carousel Section -->
+      <section class="content-section" id="services">
+        <div class="container">
+          <div class="text-center mb-5">
+            <!-- Glassmorphic Badge -->
+            <div class="badge-glassmorphism rounded-pill px-3 py-2 mb-3" id="services-badge">
+              <span class="badge-dot"></span>
+              <span>✦ Services & Capabilities</span>
+            </div>
+
+            <!-- Heading -->
+            <h2 class="display-5 fw-bold text-white mb-3" id="services-heading">Our Core Services</h2>
+
+            <!-- Paragraph -->
+            <p class="text-secondary mx-auto mb-5" style="max-width: 600px;" id="services-paragraph">
+              We build cutting-edge digital products designed to drive real results. Learn more about our key areas of
+              expertise.
+            </p>
+          </div>
+
+          <!-- Carousel Wrapper (1 card visible at one time) -->
+          <div id="servicesCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
+
+            <!-- Carousel Indicators (Dots) -->
+            <div class="carousel-indicators custom-indicators" id="services-carousel-dots">
+              <button type="button" data-bs-target="#servicesCarousel" data-bs-slide-to="0" class="active"
+                aria-current="true" aria-label="Slide 1"></button>
+              <button type="button" data-bs-target="#servicesCarousel" data-bs-slide-to="1"
+                aria-label="Slide 2"></button>
+              <button type="button" data-bs-target="#servicesCarousel" data-bs-slide-to="2"
+                aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner" id="services-carousel-items">
+              <!-- Slide 1: Web Design (Active) -->
+              <div class="carousel-item active">
+                <div class="services-large-card">
+                  <div class="row g-0 align-items-center h-100">
+                    <!-- Left Side: Image -->
+                    <div class="col-lg-7 h-100 p-0">
+                      <div class="card-image-wrapper h-100">
+                        <img src="web_design_showcase.png" alt="Web Design Showcase" class="card-img-left">
+                      </div>
+                    </div>
+                    <!-- Right Side: Content -->
+                    <div class="col-lg-5 p-0">
+                      <div class="card-content-right p-5">
+                        <h3 class="display-6 fw-bold text-white mb-3">Web Design</h3>
+                        <p class="text-secondary mb-4">
+                          Beautiful websites built to impress and convert. Every pixel crafted with intention, every
+                          layout engineered for clarity.
+                        </p>
+                        <ul class="sub-points-list">
+                          <li>Brand identity systems</li>
+                          <li>Landing pages</li>
+                          <li>E-commerce storefronts</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2: UI/UX Design -->
+              <div class="carousel-item">
+                <div class="services-large-card">
+                  <div class="row g-0 align-items-center h-100">
+                    <!-- Left Side: Image -->
+                    <div class="col-lg-7 h-100 p-0">
+                      <div class="card-image-wrapper h-100">
+                        <img src="web_design_showcase.png" alt="UI/UX Design Showcase" class="card-img-left"
+                          style="filter: hue-rotate(85deg) saturate(1.2);">
+                      </div>
+                    </div>
+                    <!-- Right Side: Content -->
+                    <div class="col-lg-5 p-0">
+                      <div class="card-content-right p-5">
+                        <h3 class="display-6 fw-bold text-white mb-3">UI/UX Design</h3>
+                        <p class="text-secondary mb-4">
+                          Designing modern, user-centric interfaces. We establish user flows, wireframes, and
+                          interactive
+                          mockups that deliver delightful experiences.
+                        </p>
+                        <ul class="sub-points-list">
+                          <li>Wireframing & prototyping</li>
+                          <li>User journey mapping</li>
+                          <li>Design system creation</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3: Web Development -->
+              <div class="carousel-item">
+                <div class="services-large-card">
+                  <div class="row g-0 align-items-center h-100">
+                    <!-- Left Side: Image -->
+                    <div class="col-lg-7 h-100 p-0">
+                      <div class="card-image-wrapper h-100">
+                        <img src="web_design_showcase.png" alt="Web Development Showcase" class="card-img-left"
+                          style="filter: hue-rotate(185deg) saturate(1.2);">
+                      </div>
+                    </div>
+                    <!-- Right Side: Content -->
+                    <div class="col-lg-5 p-0">
+                      <div class="card-content-right p-5">
+                        <h3 class="display-6 fw-bold text-white mb-3">Development</h3>
+                        <p class="text-secondary mb-4">
+                          High-performance, secure web applications built using cutting-edge frontend and backend
+                          frameworks tailored for speed and SEO.
+                        </p>
+                        <ul class="sub-points-list">
+                          <li>Responsive web applications</li>
+                          <li>CMS integrations</li>
+                          <li>Custom API endpoints</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controls (Hidden on Mobile) -->
+            <button class="carousel-control-prev custom-control" type="button" data-bs-target="#servicesCarousel"
+              data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next custom-control" type="button" data-bs-target="#servicesCarousel"
+              data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process Section -->
+      <section class="content-section" id="process">
+        <div class="container">
+          <div class="row g-5">
+            <!-- Left Column: Sticky Process Info & Timeline -->
+            <div class="col-lg-5">
+              <div class="process-sticky-left">
+                <!-- Glassmorphic Badge -->
+                <div class="badge-glassmorphism rounded-pill px-3 py-2 mb-3" id="process-badge">
+                  <span class="badge-dot"></span>
+                  <span>✦ Our Journey</span>
+                </div>
+
+                <h2 class="display-5 fw-bold text-white mb-3" id="process-heading">Our Working Process</h2>
+                <p class="text-secondary mb-4" id="process-paragraph">
+                  We take a structured approach to every project, ensuring transparency, collaboration, and high-quality
+                  results from start to finish.
+                </p>
+
+                <!-- Timeline points stacked vertically -->
+                <div class="process-timeline" id="process-timeline-nav">
+                  <div class="timeline-item active" data-step="1">
+                    <span class="timeline-dot"></span>
+                    <span class="timeline-number">01</span>
+                    <span class="timeline-label">Discovery & Strategy</span>
+                  </div>
+                  <div class="timeline-item" data-step="2">
+                    <span class="timeline-dot"></span>
+                    <span class="timeline-number">02</span>
+                    <span class="timeline-label">UI/UX Design</span>
+                  </div>
+                  <div class="timeline-item" data-step="3">
+                    <span class="timeline-dot"></span>
+                    <span class="timeline-number">03</span>
+                    <span class="timeline-label">Development</span>
+                  </div>
+                  <div class="timeline-item" data-step="4">
+                    <span class="timeline-dot"></span>
+                    <span class="timeline-number">04</span>
+                    <span class="timeline-label">Testing & Launch</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Scrolling Process Cards -->
+            <div class="col-lg-7">
+              <div class="process-cards" id="process-cards-container">
+                <!-- Step 1 Card -->
+                <div class="process-card active-card" id="process-card-1" data-step="1">
+                  <div class="row g-0 align-items-center h-100">
+                    <!-- Left Side: Image -->
+                    <div class="col-lg-6 h-100 p-0">
+                      <div class="process-image-wrapper">
+                        <img src="web_design_showcase.png" alt="Discovery & Strategy" class="process-card-img">
+                      </div>
+                    </div>
+                    <!-- Right Side: Content -->
+                    <div class="col-lg-6 p-0 h-100">
+                      <div class="process-content-right p-4 p-md-5">
+                        <div class="mb-3">
+                          <span class="process-card-number d-block mb-1">01</span>
+                          <h3 class="display-6 fw-bold text-white mb-0">Discovery</h3>
+                        </div>
+                        <p class="text-secondary mb-4">
+                          We collaborate with you to define your goals, conduct competitive research, and formulate a
+                          comprehensive roadmap for the project.
+                        </p>
+                        <ul class="process-sub-points">
+                          <li>Requirements gathering</li>
+                          <li>Market and user research</li>
+                          <li>Architecture planning</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 2 Card -->
+                <div class="process-card" id="process-card-2" data-step="2">
+                  <div class="row g-0 align-items-center h-100">
+                    <!-- Left Side: Image -->
+                    <div class="col-lg-6 h-100 p-0">
+                      <div class="process-image-wrapper">
+                        <img src="web_design_showcase.png" alt="UI/UX Design" class="process-card-img" style="filter: hue-rotate(85deg) saturate(1.2);">
+                      </div>
+                    </div>
+                    <!-- Right Side: Content -->
+                    <div class="col-lg-6 p-0 h-100">
+                      <div class="process-content-right p-4 p-md-5">
+                        <div class="mb-3">
+                          <span class="process-card-number d-block mb-1">02</span>
+                          <h3 class="display-6 fw-bold text-white mb-0">UI/UX Design</h3>
+                        </div>
+                        <p class="text-secondary mb-4">
+                          We create wireframes, establish visual guidelines, and craft premium user-centered interface
+                          designs that captivate and convert.
+                        </p>
+                        <ul class="process-sub-points">
+                          <li>User journey wireframes</li>
+                          <li>High-fidelity mockups</li>
+                          <li>Design system assets</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 3 Card -->
+                <div class="process-card" id="process-card-3" data-step="3">
+                  <div class="row g-0 align-items-center h-100">
+                    <!-- Left Side: Image -->
+                    <div class="col-lg-6 h-100 p-0">
+                      <div class="process-image-wrapper">
+                        <img src="web_design_showcase.png" alt="Development" class="process-card-img" style="filter: hue-rotate(185deg) saturate(1.2);">
+                      </div>
+                    </div>
+                    <!-- Right Side: Content -->
+                    <div class="col-lg-6 p-0 h-100">
+                      <div class="process-content-right p-4 p-md-5">
+                        <div class="mb-3">
+                          <span class="process-card-number d-block mb-1">03</span>
+                          <h3 class="display-6 fw-bold text-white mb-0">Development</h3>
+                        </div>
+                        <p class="text-secondary mb-4">
+                          Our engineering team builds high-performance, secure frontends and backends using clean code
+                          and best SEO practice structures.
+                        </p>
+                        <ul class="process-sub-points">
+                          <li>Responsive components</li>
+                          <li>Clean API integration</li>
+                          <li>Performance tuning</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 4 Card -->
+                <div class="process-card" id="process-card-4" data-step="4">
+                  <div class="row g-0 align-items-center h-100">
+                    <!-- Left Side: Image -->
+                    <div class="col-lg-6 h-100 p-0">
+                      <div class="process-image-wrapper">
+                        <img src="web_design_showcase.png" alt="Testing & Launch" class="process-card-img" style="filter: hue-rotate(270deg) saturate(1.2);">
+                      </div>
+                    </div>
+                    <!-- Right Side: Content -->
+                    <div class="col-lg-6 p-0 h-100">
+                      <div class="process-content-right p-4 p-md-5">
+                        <div class="mb-3">
+                          <span class="process-card-number d-block mb-1">04</span>
+                          <h3 class="display-6 fw-bold text-white mb-0">Launch</h3>
+                        </div>
+                        <p class="text-secondary mb-4">
+                          We perform comprehensive cross-browser and cross-device testing, secure deployments, and
+                          finalize optimization launch lists.
+                        </p>
+                        <ul class="process-sub-points">
+                          <li>Cross-browser QA testing</li>
+                          <li>Production deployment</li>
+                          <li>Post-launch monitoring</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="py-5" id="stats"
+        style="background-color: #222222; border-top: 1px solid rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+        <div class="container">
+          <div class="row g-4 text-center justify-content-center align-items-center py-3">
+            <!-- Stat 1 -->
+            <div class="col-md-4">
+              <div class="stat-card px-3">
+                <div class="stat-number mb-2">100%</div>
+                <div class="stat-text">Custom design — never templated</div>
+              </div>
+            </div>
+            <!-- Stat 2 -->
+            <div class="col-md-4 border-start-desktop border-end-desktop">
+              <div class="stat-card px-3">
+                <div class="stat-number mb-2">6wk</div>
+                <div class="stat-text">Typical Project Timeline</div>
+              </div>
+            </div>
+            <!-- Stat 3 -->
+            <div class="col-md-4">
+              <div class="stat-card px-3">
+                <div class="stat-number mb-2">&lt;48h</div>
+                <div class="stat-text">Response Time</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Industries Section -->
+      <section class="content-section" id="industries">
+        <div class="container">
+          <div class="text-center mb-5">
+            <!-- Glassmorphic Badge -->
+            <div class="badge-glassmorphism rounded-pill px-3 py-2 mb-3" id="industries-badge">
+              <span class="badge-dot"></span>
+              <span>✦ Industries We Serve</span>
+            </div>
+
+            <h2 class="display-5 fw-bold text-white mb-3" id="industries-heading">Tailored Solutions for Diverse
+              Industries</h2>
+            <p class="text-secondary mx-auto mb-5" style="max-width: 600px;" id="industries-paragraph">
+              We design and develop custom, high-performance interfaces tailored for businesses across various sectors.
+            </p>
+          </div>
+
+          <!-- Grid of Industries -->
+          <div class="row g-4 justify-content-center" id="industries-grid">
+            <!-- 1. E-commerce & Retail -->
+            <div class="col-sm-6 col-lg-3">
+              <div class="industry-card">
+                <i class="bi bi-cart3 industry-icon"></i>
+                <span class="industry-title">E-commerce & Retail</span>
+              </div>
+            </div>
+            <!-- 2. Healthcare -->
+            <div class="col-sm-6 col-lg-3">
+              <div class="industry-card">
+                <i class="bi bi-briefcase-medical industry-icon"></i>
+                <span class="industry-title">Healthcare</span>
+              </div>
+            </div>
+            <!-- 3. Education -->
+            <div class="col-sm-6 col-lg-3">
+              <div class="industry-card">
+                <i class="bi bi-mortarboard industry-icon"></i>
+                <span class="industry-title">Education</span>
+              </div>
+            </div>
+            <!-- 4. Real Estate -->
+            <div class="col-sm-6 col-lg-3">
+              <div class="industry-card">
+                <i class="bi bi-building industry-icon"></i>
+                <span class="industry-title">Real Estate</span>
+              </div>
+            </div>
+            <!-- 5. Travel & Hospitality -->
+            <div class="col-sm-6 col-lg-3">
+              <div class="industry-card">
+                <i class="bi bi-airplane industry-icon"></i>
+                <span class="industry-title">Travel & Hospitality</span>
+              </div>
+            </div>
+            <!-- 6. Fintech -->
+            <div class="col-sm-6 col-lg-3">
+              <div class="industry-card">
+                <i class="bi bi-credit-card industry-icon"></i>
+                <span class="industry-title">Fintech</span>
+              </div>
+            </div>
+            <!-- 7. Media & Creators -->
+            <div class="col-sm-6 col-lg-3">
+              <div class="industry-card">
+                <i class="bi bi-clapperboard industry-icon"></i>
+                <span class="industry-title">Media & Creators</span>
+              </div>
+            </div>
+            <!-- 8. SaaS & Tech -->
+            <div class="col-sm-6 col-lg-3">
+              <div class="industry-card">
+                <i class="bi bi-cloud industry-icon"></i>
+                <span class="industry-title">SaaS & Tech</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Projects Section -->
+      <section class="content-section" id="portfolio">
+        <div class="container">
+
+          <!-- Header Area -->
+          <div class="row align-items-end mb-5">
+            <!-- Left Side: Badge and Heading -->
+            <div class="col-md-8">
+              <!-- Small Rounded Badge -->
+              <div class="badge-glassmorphism rounded-pill px-3 py-2 mb-3" id="portfolio-badge">
+                <span class="badge-dot"></span>
+                <span>✦ Featured Work</span>
+              </div>
+              <h2 class="display-4 fw-bold text-white mb-0 portfolio-section-title">
+                Projects We're <span class="text-highlight-purple">Proud</span> Of
+              </h2>
+            </div>
+            <!-- Right Side: Navigation Buttons -->
+            <div class="col-md-4 d-flex justify-content-md-end justify-content-start mt-4 mt-md-0">
+              <div class="d-flex gap-2">
+                <button class="btn btn-portfolio-nav" type="button" data-bs-target="#portfolioCarousel"
+                  data-bs-slide="prev" aria-label="Previous Project">
+                  <i class="bi bi-arrow-left"></i>
+                </button>
+                <button class="btn btn-portfolio-nav" type="button" data-bs-target="#portfolioCarousel"
+                  data-bs-slide="next" aria-label="Next Project">
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carousel Wrapper -->
+          <div id="portfolioCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="8000">
+            <div class="carousel-inner">
+
+              <!-- Slide 1: Vesper UI -->
+              <div class="carousel-item active">
+                <div class="portfolio-large-card">
+                  <div class="row g-0 align-items-center h-100">
+                    <!-- Left: Large Image Area -->
+                    <div class="col-lg-7 p-0 h-100">
+                      <div class="portfolio-image-wrapper">
+                        <img src="web_design_showcase.png" alt="Vesper Dashboard UI" class="portfolio-img">
+                      </div>
+                    </div>
+                    <!-- Right: Content Area -->
+                    <div class="col-lg-5 p-0 h-100">
+                      <div class="portfolio-content-wrapper p-4 p-md-5 d-flex flex-column justify-content-center h-100">
+                        <span class="portfolio-category mb-2">Web Application</span>
+                        <h3 class="display-6 fw-bold mb-3 text-white">Vesper Dashboard UI</h3>
+                        <p class="mb-4 text-secondary">
+                          A futuristic, modular admin console designed for scalable web applications. Features frosted
+                          glass modules, real-time analytics widgets, and reactive theme engines.
+                        </p>
+                        <!-- Tech Stack Badges -->
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                          <span class="badge badge-portfolio-tech">React</span>
+                          <span class="badge badge-portfolio-tech">Bootstrap 5</span>
+                          <span class="badge badge-portfolio-tech">Chart.js</span>
+                          <span class="badge badge-portfolio-tech">CSS Grid</span>
+                        </div>
+                        <div>
+                          <a href="#" class="btn btn-view-project">View Project <i
+                              class="bi bi-arrow-up-right ms-1"></i></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2: Nova Shop -->
+              <div class="carousel-item">
+                <div class="portfolio-large-card">
+                  <div class="row g-0 align-items-center h-100">
+                    <!-- Left: Large Image Area -->
+                    <div class="col-lg-7 p-0 h-100">
+                      <div class="portfolio-image-wrapper">
+                        <img src="web_design_showcase.png" alt="Nova E-commerce Platform" class="portfolio-img"
+                          style="filter: hue-rotate(90deg) saturate(1.2);">
+                      </div>
+                    </div>
+                    <!-- Right: Content Area -->
+                    <div class="col-lg-5 p-0 h-100">
+                      <div class="portfolio-content-wrapper p-4 p-md-5 d-flex flex-column justify-content-center h-100">
+                        <span class="portfolio-category mb-2">E-Commerce</span>
+                        <h3 class="display-6 fw-bold mb-3 text-white">Nova E-commerce Shop</h3>
+                        <p class="mb-4 text-secondary">
+                          A clean, minimalist online storefront featuring custom interactive slide-out cart drawers,
+                          smooth checkout flows, and complete SEO schema configurations.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                          <span class="badge badge-portfolio-tech">Next.js</span>
+                          <span class="badge badge-portfolio-tech">Tailwind CSS</span>
+                          <span class="badge badge-portfolio-tech">GraphQL</span>
+                          <span class="badge badge-portfolio-tech">Stripe API</span>
+                        </div>
+                        <div>
+                          <a href="#" class="btn btn-view-project">View Project <i
+                              class="bi bi-arrow-up-right ms-1"></i></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3: Prism Glass -->
+              <div class="carousel-item">
+                <div class="portfolio-large-card">
+                  <div class="row g-0 align-items-center h-100">
+                    <!-- Left: Large Image Area -->
+                    <div class="col-lg-7 p-0 h-100">
+                      <div class="portfolio-image-wrapper">
+                        <img src="web_design_showcase.png" alt="Prism Creative Studio" class="portfolio-img"
+                          style="filter: hue-rotate(220deg) saturate(1.2);">
+                      </div>
+                    </div>
+                    <!-- Right: Content Area -->
+                    <div class="col-lg-5 p-0 h-100">
+                      <div class="portfolio-content-wrapper p-4 p-md-5 d-flex flex-column justify-content-center h-100">
+                        <span class="portfolio-category mb-2">Agency Website</span>
+                        <h3 class="display-6 fw-bold mb-3 text-white">Prism Creative Studio</h3>
+                        <p class="mb-4 text-secondary">
+                          A premium portfolio design showcase for digital art directors and 3D visual artists. Utilizes
+                          highly frosted glass cards, grid filters, and horizontal scrolling timelines.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                          <span class="badge badge-portfolio-tech">HTML5</span>
+                          <span class="badge badge-portfolio-tech">Vanilla CSS3</span>
+                          <span class="badge badge-portfolio-tech">GSAP Scroll</span>
+                          <span class="badge badge-portfolio-tech">SVG Filters</span>
+                        </div>
+                        <div>
+                          <a href="#" class="btn btn-view-project">View Project <i
+                              class="bi bi-arrow-up-right ms-1"></i></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Upgraded CTA & Contact Section (Senior UI/UX Layout) -->
+      <section class="content-section" id="about">
+        <div class="container">
+          <div class="row g-5 align-items-center">
+            
+            <!-- Left Side: Agency Pitch & Core Pillars -->
+            <div class="col-lg-6">
+              <!-- Glassmorphic Badge -->
+              <div class="badge-glassmorphism rounded-pill px-3 py-2 mb-4">
+                <span class="badge-dot"></span>
+                <span>✦ Let's Collaborate</span>
+              </div>
+              
+              <h2 class="display-5 fw-bold text-white mb-4 leading-tight">
+                We bring your digital <span class="text-highlight-purple">visions</span> to life.
+              </h2>
+              <p class="text-secondary mb-4 fs-5" style="max-width: 500px;">
+                A boutique creative studio at the intersection of aesthetic brilliance and engineering precision. We partner with ambitious brands to construct interfaces that leave a lasting mark.
+              </p>
+              
+              <!-- Core Pillars -->
+              <div class="mt-4 pt-2">
+                <!-- Pillar 1 -->
+                <div class="cta-feature-item">
+                  <div class="cta-feature-icon-box">
+                    <i class="bi bi-diamond-half"></i>
+                  </div>
+                  <div>
+                    <h3 class="cta-feature-title">Aesthetic Precision</h3>
+                    <p class="cta-feature-text">High-end glassmorphic components designed for perfect contrast and readability.</p>
+                  </div>
+                </div>
+                
+                <!-- Pillar 2 -->
+                <div class="cta-feature-item">
+                  <div class="cta-feature-icon-box">
+                    <i class="bi bi-lightning-charge"></i>
+                  </div>
+                  <div>
+                    <h3 class="cta-feature-title">Engineered for Speed</h3>
+                    <p class="cta-feature-text">Clean, modular HTML5/CSS3 layouts optimized for responsiveness and SEO.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Right Side: Interaction Inquiry Card -->
+            <div class="col-lg-6" id="contact">
+              <div class="contact-card-glass p-4 p-md-5">
+                <h3 class="h3 fw-bold text-white mb-2">Start a Project</h3>
+                <p class="text-secondary small mb-4">Tell us about your goals, and let's craft something exceptional.</p>
+                
+                <form onsubmit="event.preventDefault(); alert('Thank you! Our studio director will contact you within 24 hours.'); this.reset();">
+                  <!-- Name Input -->
+                  <div class="form-glass-group">
+                    <input type="text" class="form-control form-glass-input" id="contact-name" placeholder="What should we call you?" required>
+                  </div>
+                  
+                  <!-- Email Input -->
+                  <div class="form-glass-group">
+                    <input type="email" class="form-control form-glass-input" id="contact-email" placeholder="Your email address" required>
+                  </div>
+                  
+                  <!-- Project Brief -->
+                  <div class="form-glass-group">
+                    <textarea class="form-control form-glass-input" id="contact-message" rows="4" placeholder="Tell us about your project..." required></textarea>
+                  </div>
+                  
+                  <!-- Premium Action Button -->
+                  <button type="submit" class="btn btn-submit-contact">
+                    Send Inquiry <i class="bi bi-arrow-right ms-2"></i>
+                  </button>
+                </form>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Senior UI/UX Multi-Column Footer -->
+    <footer class="footer-wrapper">
+      <div class="footer-top">
+        <div class="container">
+          <div class="row g-4 justify-content-between">
+            
+            <!-- Brand Column -->
+            <div class="col-lg-4 col-md-6">
+              <a class="footer-brand-logo" href="#">
+                <span class="brand-icon">✦</span>
+                <span class="brand-gradient">AURA</span>
+              </a>
+              <p class="footer-brand-tagline">
+                Designing and building premium, high-impact glassmorphic user interfaces optimized for speed and conversion.
+              </p>
+              <!-- Social Icons -->
+              <ul class="footer-social-list">
+                <li><a href="#" class="footer-social-icon" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a></li>
+                <li><a href="#" class="footer-social-icon" aria-label="Dribbble"><i class="bi bi-dribbble"></i></a></li>
+                <li><a href="#" class="footer-social-icon" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+                <li><a href="#" class="footer-social-icon" aria-label="GitHub"><i class="bi bi-github"></i></a></li>
+              </ul>
+            </div>
+            
+            <!-- Studio Directory Links -->
+            <div class="col-lg-2 col-md-3 col-6">
+              <h4 class="footer-title">Studio</h4>
+              <ul class="footer-links-list">
+                <li><a href="#home" class="footer-link">Home</a></li>
+                <li><a href="#services" class="footer-link">Services</a></li>
+                <li><a href="#process" class="footer-link">Process</a></li>
+                <li><a href="#portfolio" class="footer-link">Featured Work</a></li>
+              </ul>
+            </div>
+            
+            <!-- Capabilities/Expertise Links -->
+            <div class="col-lg-2 col-md-3 col-6">
+              <h4 class="footer-title">Expertise</h4>
+              <ul class="footer-links-list">
+                <li><a href="#" class="footer-link">UI/UX Systems</a></li>
+                <li><a href="#" class="footer-link">Web Design</a></li>
+                <li><a href="#" class="footer-link">Custom Development</a></li>
+                <li><a href="#" class="footer-link">Template Kits</a></li>
+              </ul>
+            </div>
+            
+            <!-- Newsletter / Stay Tuned -->
+            <div class="col-lg-3 col-md-6">
+              <h4 class="footer-title">Stay Tuned</h4>
+              <p class="text-secondary small mb-3">Join our newsletter to receive free Figma templates and frontend modules.</p>
+              <form onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+                <div class="footer-newsletter-group">
+                  <input type="email" class="form-control footer-newsletter-input" placeholder="Your email address" required>
+                  <button type="submit" class="footer-newsletter-btn" aria-label="Subscribe">
+                    <i class="bi bi-chevron-right"></i>
+                  </button>
+                </div>
+              </form>
+              <div class="footer-subscriber-info">
+                <span class="footer-subscriber-dot"></span>
+                <span>Join 2,400+ creators</span>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      
+      <!-- Footer Copyright Bar -->
+      <div class="footer-bottom">
+        <div class="container">
+          <div class="row align-items-center justify-content-between">
+            <div class="col-md-6 text-center text-md-start">
+              <p class="footer-bottom-text">&copy; 2026 AURA Studio. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+              <ul class="footer-bottom-links">
+                <li><a href="#" class="footer-bottom-link">Privacy Policy</a></li>
+                <li><a href="#" class="footer-bottom-link">Terms of Service</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div> <!-- End .page-wrapper -->
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <!-- GSAP & ScrollTrigger Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Process Section ScrollTrigger Script -->
+  <script src="process.js"></script>
+
+  <!-- Interactive Demo Script -->
+  <script>
+    // Smoothly swap active states upon clicking links for showcase purposes
+    document.querySelectorAll('.navbar-custom .nav-link').forEach(link => {
+      link.addEventListener('click', function (e) {
+        // Only trigger active class toggle if it is internal page hash navigation
+        if (this.getAttribute('href').startsWith('#')) {
+          document.querySelectorAll('.navbar-custom .nav-link').forEach(item => {
+            item.classList.remove('active');
+          });
+          this.classList.add('active');
+
+          // Close offcanvas drawer on mobile after clicking a link
+          const offcanvasEl = document.getElementById('navbarOffcanvas');
+          const offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvasEl);
+          if (offcanvasInstance) {
+            offcanvasInstance.hide();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
