@@ -7,11 +7,14 @@ gsap.registerPlugin(ScrollTrigger);
 function splitTextIntoLetters(selector) {
   const elements = document.querySelectorAll(selector);
   elements.forEach(element => {
-    splitElementNode(element);
+    if (!element.getAttribute("aria-label")) {
+      element.setAttribute("aria-label", element.textContent.replace(/\s+/g, " ").trim());
+    }
+    splitElementNode(element, { index: 0 });
   });
 }
 
-function splitElementNode(node) {
+function splitElementNode(node, state = { index: 0 }) {
   const children = Array.from(node.childNodes);
   
   children.forEach(child => {
@@ -36,6 +39,8 @@ function splitElementNode(node) {
             charSpan.textContent = char;
             charSpan.className = "split-char";
             charSpan.style.display = "inline-block";
+            charSpan.setAttribute("data-char", char);
+            charSpan.style.setProperty("--char-index", state.index++);
             
             const maskSpan = document.createElement("span");
             maskSpan.className = "split-mask";
@@ -60,8 +65,111 @@ function splitElementNode(node) {
       
       node.replaceChild(fragment, child);
     } else if (child.nodeType === Node.ELEMENT_NODE) {
-      splitElementNode(child);
+      splitElementNode(child, state);
     }
+  });
+}
+
+// ==========================================
+// Section Animation ScrollTrigger Configurator
+// ==========================================
+function setupSectionScrollAnimation(triggerSelector, badgeSelector, headingSelector, paragraphSelector, extraElementsSelector = null, extraAnimationType = "slide") {
+  const triggerEl = document.querySelector(triggerSelector);
+  if (!triggerEl) return;
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: triggerEl,
+      start: "top 80%", // Animates when top of section reaches 80% height of viewport
+      end: "bottom 20%", // Animates out when bottom of section passes 20% height of viewport
+      toggleActions: "play none none reverse"
+    }
+  });
+
+  const badge = badgeSelector ? document.querySelector(badgeSelector) : null;
+  const headingChars = headingSelector ? document.querySelectorAll(`${headingSelector} .split-char`) : [];
+  const paragraphChars = paragraphSelector ? document.querySelectorAll(`${paragraphSelector} .split-char`) : [];
+  const extraElements = extraElementsSelector ? document.querySelectorAll(extraElementsSelector) : [];
+
+  if (badge) {
+    tl.fromTo(badge,
+      { scale: 0.8, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" },
+      0
+    );
+  }
+
+  if (headingChars.length > 0) {
+    tl.fromTo(headingChars,
+      { yPercent: 100, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.012, ease: "power2.out" },
+      badge ? 0.15 : 0
+    );
+  }
+
+  if (paragraphChars.length > 0) {
+    tl.fromTo(paragraphChars,
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.5, stagger: 0.008, ease: "sine.out" },
+      badge ? 0.25 : 0.1
+    );
+  }
+
+  if (extraElements.length > 0) {
+    if (extraAnimationType === "flip") {
+      tl.fromTo(extraElements,
+        { rotationX: -90, transformPerspective: 1000, opacity: 0 },
+        { rotationX: 0, opacity: 1, duration: 0.8, ease: "power2.out", stagger: 0.1 },
+        badge ? 0.35 : 0.2
+      );
+    } else {
+      tl.fromTo(extraElements,
+        { y: 60, scale: 0.95, opacity: 0 },
+        { y: 0, scale: 1, opacity: 1, duration: 0.8, ease: "power3.out", stagger: 0.08 },
+        badge ? 0.35 : 0.2
+      );
+    }
+  }
+}
+
+// ==========================================
+// Stats Numerical Counter Up Configurator
+// ==========================================
+function setupStatsCounterAnimation() {
+  const statNumbers = document.querySelectorAll(".stat-number");
+  
+  statNumbers.forEach(el => {
+    const originalText = el.textContent.trim();
+    // Parse the number, prefix, and suffix
+    const match = originalText.match(/^([^0-9]*)([0-9]+)([^0-9]*)$/);
+    if (!match) return;
+
+    const prefix = match[1];
+    const targetValue = parseInt(match[2], 10);
+    const suffix = match[3];
+
+    // Clear content and set start value
+    el.textContent = prefix + "0" + suffix;
+
+    const counterObj = { value: 0 };
+
+    gsap.to(counterObj, {
+      value: targetValue,
+      duration: 2.0,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: "#stats",
+        start: "top 85%", // Triggers when the top of the stats section reaches 85% of viewport
+        toggleActions: "play none none reverse"
+      },
+      onUpdate: () => {
+        el.textContent = prefix + Math.floor(counterObj.value) + suffix;
+      },
+      onComplete: () => {
+        // Ensure exact final text is set at the end
+        el.textContent = originalText;
+      }
+    });
   });
 }
 
@@ -78,45 +186,62 @@ document.addEventListener("DOMContentLoaded", () => {
   splitTextIntoLetters("#about h2.leading-tight");
   splitTextIntoLetters("#hero-paragraph");
 
+  // Split section paragraphs into letters as well
+  splitTextIntoLetters("#services-paragraph");
+  splitTextIntoLetters("#process-paragraph");
+  splitTextIntoLetters("#industries-paragraph");
+  splitTextIntoLetters("#about .text-secondary.fs-5");
+
+  // Split button texts for hover animation
+  splitTextIntoLetters(".btn-contact");
+  splitTextIntoLetters(".btn-hero-primary");
+  splitTextIntoLetters(".btn-hero-secondary");
+  splitTextIntoLetters(".btn-view-project");
+  splitTextIntoLetters(".btn-submit-contact");
+
   // Set initial invisible states immediately on load to prevent any flash of content
   gsap.set("#custom-glass-nav", { y: -400, opacity: 0 });
+  
+  // Hero section initial states
   gsap.set("#hero-badge", { scale: 0.8, opacity: 0 });
-  gsap.set("#hero-heading", { y: 0, opacity: 1 });
-  gsap.set("#hero-heading .split-char", { yPercent: 100 });
-  gsap.set("#hero-paragraph", { y: 0, opacity: 1 });
-  gsap.set("#hero-paragraph .split-char", { y: 40, color: "#00FF66", opacity: 0 });
+  gsap.set("#hero-heading .split-char", { yPercent: 100, opacity: 0 });
+  gsap.set("#hero-paragraph .split-char", { y: 40, opacity: 0 });
   gsap.set("#hero-actions .btn", { y: 25, opacity: 0 });
 
-  // Setup ScrollTrigger for non-hero main headings
-  const otherHeadings = [
-    "#services-heading",
-    "#process-heading",
-    "#industries-heading",
-    ".portfolio-section-title",
-    "#about h2.leading-tight"
-  ];
-
-  otherHeadings.forEach(selector => {
-    const el = document.querySelector(selector);
-    if (!el) return;
-
-    // Set initial state of letters to hidden/translated down
-    gsap.set(el.querySelectorAll(".split-char"), { yPercent: 100 });
-    gsap.set(el, { opacity: 1, y: 0 }); // ensure parent matches visibility
-
-    gsap.to(el.querySelectorAll(".split-char"), {
-      scrollTrigger: {
-        trigger: el,
-        start: "top bottom-=80px",
-        toggleActions: "play none none none"
-      },
-      yPercent: 0,
-      duration: 0.85,
-      stagger: 0.015,
-      ease: "power3.out",
-      clearProps: "transform"
-    });
+  // Other sections initial states to prevent FOUC
+  const badges = ["#services-badge", "#process-badge", "#industries-badge", "#portfolio-badge", "#about .badge-glassmorphism"];
+  badges.forEach(sel => {
+    const el = document.querySelector(sel);
+    if (el) gsap.set(el, { scale: 0.8, opacity: 0 });
   });
+
+  const headings = ["#services-heading", "#process-heading", "#industries-heading", ".portfolio-section-title", "#about h2.leading-tight"];
+  headings.forEach(sel => {
+    const el = document.querySelector(sel);
+    if (el) gsap.set(el.querySelectorAll(".split-char"), { yPercent: 100, opacity: 0 });
+  });
+
+  const paragraphs = ["#services-paragraph", "#process-paragraph", "#industries-paragraph", "#about .text-secondary.fs-5"];
+  paragraphs.forEach(sel => {
+    const el = document.querySelector(sel);
+    if (el) gsap.set(el.querySelectorAll(".split-char"), { y: 30, opacity: 0 });
+  });
+
+  // Cards and containers initial states to prevent FOUC
+  gsap.set(".services-large-card", { y: 60, scale: 0.95, opacity: 0 });
+  gsap.set(".industry-card", { rotationX: -90, transformPerspective: 1000, opacity: 0 });
+  gsap.set(".portfolio-large-card", { y: 60, scale: 0.95, opacity: 0 });
+  gsap.set([".contact-card-glass", ".cta-feature-item"], { y: 60, scale: 0.95, opacity: 0 });
+
+  // Setup ScrollTrigger animations for all other sections
+  setupSectionScrollAnimation("#services", "#services-badge", "#services-heading", "#services-paragraph", ".services-large-card");
+  setupSectionScrollAnimation("#process", "#process-badge", "#process-heading", "#process-paragraph");
+  setupSectionScrollAnimation("#industries", "#industries-badge", "#industries-heading", "#industries-paragraph", ".industry-card", "flip");
+  setupSectionScrollAnimation("#portfolio", "#portfolio-badge", ".portfolio-section-title", null, ".portfolio-large-card");
+  setupSectionScrollAnimation("#about", "#about .badge-glassmorphism", "#about h2.leading-tight", "#about .text-secondary.fs-5", ".contact-card-glass, .cta-feature-item");
+
+  // Setup stats counter animation
+  setupStatsCounterAnimation();
 
   const preloader = document.getElementById("preloader");
   const percentText = document.querySelector(".preloader-percent");
@@ -215,21 +340,21 @@ function playEntryAnimation() {
   // 3. Slide up hero heading letters in a wave
   entryTl.to("#hero-heading .split-char", {
     yPercent: 0,
-    duration: 0.85,
-    stagger: 0.015,
+    opacity: 1,
+    duration: 0.8,
+    stagger: 0.012,
     ease: "power2.out",
     clearProps: "transform"
   });
 
-  // 4. Slide up paragraph letters with color fade (sine.out stagger)
+  // 4. Slide up paragraph letters
   entryTl.to("#hero-paragraph .split-char", {
     y: 0,
-    color: "#8c8c9e",
     opacity: 1,
     duration: 0.6,
-    stagger: { each: 0.012, from: "start" },
+    stagger: 0.008,
     ease: "sine.out",
-    clearProps: "transform,color"
+    clearProps: "transform"
   });
 
   // 5. Stagger buttons
@@ -252,8 +377,8 @@ const timelineItems = gsap.utils.toArray(".timeline-item");
 const processCards = gsap.utils.toArray(".process-card");
 
 mm.add("(min-width: 992px)", () => {
-  // Desktop Setup: Set initial states without y offset
-  gsap.set(".process-card:not(:first-child)", { opacity: 0, y: 0, pointerEvents: "none" });
+  // Desktop Setup: Set initial states
+  gsap.set(".process-card:not(:first-child)", { opacity: 0, y: 60, pointerEvents: "none" });
   gsap.set(".process-card:first-child", { opacity: 1, y: 0, pointerEvents: "auto" });
 
   // Initial timeline items state (except the first active one)
@@ -279,6 +404,7 @@ mm.add("(min-width: 992px)", () => {
       end: "+=2000",         // Duration of pin in scroll pixels
       pin: true,             // Pin the entire process section
       scrub: 0.5,            // Smooth animation scrub
+      anticipatePin: 1,      // Anticipate pin to prevent layout shifts
       invalidateOnRefresh: true, // Recalculate on window resize
     }
   });
@@ -293,30 +419,30 @@ mm.add("(min-width: 992px)", () => {
     const nextTimeline = timelineItems[i];
     const labelName = `step-${i}`;
 
-    // Fade out previous card (stay in place, y: 0)
+    // Slide up and fade out previous card
     tl.to(prevCard, {
       opacity: 0,
-      y: 0,
+      y: -60,
       pointerEvents: "none",
-      duration: 1
+      duration: 0.5
     }, labelName);
 
-    // Fade in next card (stay in place, y: 0)
+    // Slide up and fade in next card (slightly offset to overlap beautifully)
     tl.to(nextCard, {
       opacity: 1,
       y: 0,
       pointerEvents: "auto",
-      duration: 1
-    }, labelName);
+      duration: 0.8
+    }, `${labelName}+=0.2`);
 
     // Fade in next timeline nav (previous visited ones are left untouched so they stay active!)
-    tl.to(nextTimeline, { opacity: 1, duration: 0.5 }, labelName);
-    tl.to(nextTimeline.querySelector(".timeline-number"), { color: "#b080ff", duration: 0.5 }, labelName);
-    tl.to(nextTimeline.querySelector(".timeline-label"), { color: "#ffffff", duration: 0.5 }, labelName);
+    tl.to(nextTimeline, { opacity: 1, duration: 0.4 }, labelName);
+    tl.to(nextTimeline.querySelector(".timeline-number"), { color: "#b080ff", duration: 0.4 }, labelName);
+    tl.to(nextTimeline.querySelector(".timeline-label"), { color: "#ffffff", duration: 0.4 }, labelName);
     tl.to(nextTimeline.querySelector(".timeline-dot"), { 
       backgroundColor: "#b080ff", 
       boxShadow: "0 0 8px #b080ff, 0 0 15px rgba(176, 128, 255, 0.6)", 
-      duration: 0.5 
+      duration: 0.4 
     }, labelName);
   }
 
