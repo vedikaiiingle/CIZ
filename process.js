@@ -1,6 +1,31 @@
 // Register GSAP ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 
+// Initialize Lenis Smooth Scroll only on desktop to allow native inertia scrolling on mobile
+let lenis;
+if (window.innerWidth >= 992) {
+  lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // easeOutExpo
+    smoothWheel: true,
+    wheelMultiplier: 1,
+  });
+
+  // Update ScrollTrigger on Lenis scroll events
+  lenis.on('scroll', ScrollTrigger.update);
+
+  // Connect Lenis to the GSAP ticker
+  gsap.ticker.add((time) => {
+    lenis.raf(time * 1000);
+  });
+
+  // Disable lag smoothing to keep calculations tight
+  gsap.ticker.lagSmoothing(0);
+
+  // Expose lenis globally
+  window.lenis = lenis;
+}
+
 // ==========================================
 // Text Splitting Utilities (Monospace/Words/Letters wrapping)
 // ==========================================
@@ -19,9 +44,12 @@ function splitElementNode(node, state = { index: 0 }) {
   
   children.forEach(child => {
     if (child.nodeType === Node.TEXT_NODE) {
-      // Normalize whitespace: collapse consecutive spaces/newlines and trim edges
-      const cleanText = child.textContent.replace(/\s+/g, " ").trim();
-      if (cleanText === "") return;
+      // Normalize whitespace: collapse consecutive spaces/newlines without trimming edges to preserve spaces between tags
+      const cleanText = child.textContent.replace(/\s+/g, " ");
+      if (cleanText === " " || cleanText === "") {
+        node.replaceChild(document.createTextNode(" "), child);
+        return;
+      }
       
       const fragment = document.createDocumentFragment();
       const words = cleanText.split(" ");
@@ -199,49 +227,57 @@ document.addEventListener("DOMContentLoaded", () => {
   splitTextIntoLetters(".btn-view-project");
   splitTextIntoLetters(".btn-submit-contact");
 
-  // Set initial invisible states immediately on load to prevent any flash of content
-  gsap.set("#custom-glass-nav", { y: -400, opacity: 0 });
-  
-  // Hero section initial states
-  gsap.set("#hero-badge", { scale: 0.8, opacity: 0 });
-  gsap.set("#hero-heading .split-char", { yPercent: 100, opacity: 0 });
-  gsap.set("#hero-paragraph .split-char", { y: 40, opacity: 0 });
-  gsap.set("#hero-actions .btn", { y: 25, opacity: 0 });
+  const isDesktop = window.innerWidth >= 992;
 
-  // Other sections initial states to prevent FOUC
-  const badges = ["#services-badge", "#process-badge", "#industries-badge", "#portfolio-badge", "#about .badge-glassmorphism"];
-  badges.forEach(sel => {
-    const el = document.querySelector(sel);
-    if (el) gsap.set(el, { scale: 0.8, opacity: 0 });
-  });
+  if (isDesktop) {
+    // Set initial invisible states immediately on load to prevent any flash of content
+    gsap.set("#custom-glass-nav", { y: -400, opacity: 0 });
+    
+    // Hero section initial states
+    gsap.set("#hero-badge", { scale: 0.8, opacity: 0 });
+    gsap.set("#hero-heading .split-char", { yPercent: 100, opacity: 0 });
+    gsap.set("#hero-paragraph .split-char", { y: 40, opacity: 0 });
+    gsap.set("#hero-actions .btn", { y: 25, opacity: 0 });
 
-  const headings = ["#services-heading", "#process-heading", "#industries-heading", ".portfolio-section-title", "#about h2.leading-tight"];
-  headings.forEach(sel => {
-    const el = document.querySelector(sel);
-    if (el) gsap.set(el.querySelectorAll(".split-char"), { yPercent: 100, opacity: 0 });
-  });
+    // Other sections initial states to prevent FOUC
+    const badges = ["#services-badge", "#process-badge", "#industries-badge", "#portfolio-badge", "#about .badge-glassmorphism"];
+    badges.forEach(sel => {
+      const el = document.querySelector(sel);
+      if (el) gsap.set(el, { scale: 0.8, opacity: 0 });
+    });
 
-  const paragraphs = ["#services-paragraph", "#process-paragraph", "#industries-paragraph", "#about .text-secondary.fs-5"];
-  paragraphs.forEach(sel => {
-    const el = document.querySelector(sel);
-    if (el) gsap.set(el.querySelectorAll(".split-char"), { y: 30, opacity: 0 });
-  });
+    const headings = ["#services-heading", "#process-heading", "#industries-heading", ".portfolio-section-title", "#about h2.leading-tight"];
+    headings.forEach(sel => {
+      const el = document.querySelector(sel);
+      if (el) gsap.set(el.querySelectorAll(".split-char"), { yPercent: 100, opacity: 0 });
+    });
 
-  // Cards and containers initial states to prevent FOUC
-  gsap.set(".services-large-card", { y: 60, scale: 0.95, opacity: 0 });
-  gsap.set(".industry-card", { rotationX: -90, transformPerspective: 1000, opacity: 0 });
-  gsap.set(".portfolio-large-card", { y: 60, scale: 0.95, opacity: 0 });
-  gsap.set([".contact-card-glass", ".cta-feature-item"], { y: 60, scale: 0.95, opacity: 0 });
+    const paragraphs = ["#services-paragraph", "#process-paragraph", "#industries-paragraph", "#about .text-secondary.fs-5"];
+    paragraphs.forEach(sel => {
+      const el = document.querySelector(sel);
+      if (el) gsap.set(el.querySelectorAll(".split-char"), { y: 30, opacity: 0 });
+    });
 
-  // Setup ScrollTrigger animations for all other sections
-  setupSectionScrollAnimation("#services", "#services-badge", "#services-heading", "#services-paragraph", ".services-large-card");
-  setupSectionScrollAnimation("#process", "#process-badge", "#process-heading", "#process-paragraph");
-  setupSectionScrollAnimation("#industries", "#industries-badge", "#industries-heading", "#industries-paragraph", ".industry-card", "flip");
-  setupSectionScrollAnimation("#portfolio", "#portfolio-badge", ".portfolio-section-title", null, ".portfolio-large-card");
-  setupSectionScrollAnimation("#about", "#about .badge-glassmorphism", "#about h2.leading-tight", "#about .text-secondary.fs-5", ".contact-card-glass, .cta-feature-item");
+    // Cards and containers initial states to prevent FOUC
+    gsap.set(".services-large-card", { y: 60, scale: 0.95, opacity: 0 });
+    gsap.set(".industry-card", { rotationX: -90, transformPerspective: 1000, opacity: 0 });
+    gsap.set(".portfolio-large-card", { y: 60, scale: 0.95, opacity: 0 });
+    gsap.set([".contact-card-glass", ".cta-feature-item"], { y: 60, scale: 0.95, opacity: 0 });
 
-  // Setup stats counter animation
-  setupStatsCounterAnimation();
+    // Setup ScrollTrigger animations for all other sections
+    setupSectionScrollAnimation("#services", "#services-badge", "#services-heading", "#services-paragraph", ".services-large-card");
+    setupSectionScrollAnimation("#process", "#process-badge", "#process-heading", "#process-paragraph");
+    setupSectionScrollAnimation("#industries", "#industries-badge", "#industries-heading", "#industries-paragraph", ".industry-card", "flip");
+    setupSectionScrollAnimation("#portfolio", "#portfolio-badge", ".portfolio-section-title", null, ".portfolio-large-card");
+    setupSectionScrollAnimation("#about", "#about .badge-glassmorphism", "#about h2.leading-tight", "#about .text-secondary.fs-5", ".contact-card-glass, .cta-feature-item");
+
+    // Setup stats counter animation
+    setupStatsCounterAnimation();
+
+    // Sort and refresh triggers to sync everything correctly
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+  }
 
   const preloader = document.getElementById("preloader");
   const percentText = document.querySelector(".preloader-percent");
@@ -259,8 +295,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       document.body.classList.remove("loading");
       
-      // Play page entry animation
-      playEntryAnimation();
+      // Play page entry animation only on desktop
+      if (isDesktop) {
+        playEntryAnimation();
+      }
     }
   });
 
@@ -311,12 +349,50 @@ document.addEventListener("DOMContentLoaded", () => {
     duration: 0.75,
     ease: "power3.inOut"
   }, "-=0.2");
+
+  // Handle smooth scrolling for all anchor links using Lenis (replaces CSS smooth scrolling which glitches ScrollTrigger)
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener("click", function(e) {
+      const targetId = this.getAttribute("href");
+      if (targetId === "#") return;
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        
+        // Let's close Bootstrap offcanvas drawer on mobile if open
+        const offcanvasEl = document.getElementById('navbarOffcanvas');
+        if (offcanvasEl) {
+          const offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvasEl);
+          if (offcanvasInstance) {
+            offcanvasInstance.hide();
+          }
+        }
+        
+        // Scroll using Lenis with navbar offset
+        if (window.lenis) {
+          window.lenis.scrollTo(targetEl, {
+            offset: -90,
+            duration: 1.2
+          });
+        } else {
+          // Native smooth scroll fallback for mobile with navbar offset
+          const navbarHeight = 90;
+          const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({
+            top: elementPosition - navbarHeight,
+            behavior: "smooth"
+          });
+        }
+      }
+    });
+  });
 });
 
 function playEntryAnimation() {
   const entryTl = gsap.timeline({
     onComplete: () => {
-      // Refresh ScrollTrigger to ensure correct offsets after layout rendering
+      // Sort and refresh ScrollTrigger to ensure correct offsets after layout rendering
+      ScrollTrigger.sort();
       ScrollTrigger.refresh();
     }
   });
@@ -377,6 +453,26 @@ const timelineItems = gsap.utils.toArray(".timeline-item");
 const processCards = gsap.utils.toArray(".process-card");
 
 mm.add("(min-width: 992px)", () => {
+  // Services Section: Scroll-driven horizontal scroll
+  const servicesTrack = document.querySelector(".services-track");
+  const servicesContainer = document.querySelector(".services-scroll-container");
+  if (servicesTrack && servicesContainer) {
+    gsap.to(servicesTrack, {
+      x: () => -(servicesTrack.scrollWidth - servicesContainer.clientWidth),
+      ease: "none",
+      scrollTrigger: {
+        trigger: "#services",
+        start: "top top",
+        end: () => `+=${servicesTrack.scrollWidth - servicesContainer.clientWidth}`,
+        pin: true,
+        scrub: true,
+        invalidateOnRefresh: true,
+        preventOverlaps: true,
+        fastScrollEnd: true
+      }
+    });
+  }
+
   // Desktop Setup: Set initial states
   gsap.set(".process-card:not(:first-child)", { opacity: 0, y: 60, pointerEvents: "none" });
   gsap.set(".process-card:first-child", { opacity: 1, y: 0, pointerEvents: "auto" });
@@ -403,9 +499,10 @@ mm.add("(min-width: 992px)", () => {
       start: "top top+=100", // Start pinning when process header is near the top
       end: "+=2000",         // Duration of pin in scroll pixels
       pin: true,             // Pin the entire process section
-      scrub: 0.5,            // Smooth animation scrub
-      anticipatePin: 1,      // Anticipate pin to prevent layout shifts
+      scrub: true,           // Instant catch-up
       invalidateOnRefresh: true, // Recalculate on window resize
+      preventOverlaps: true,
+      fastScrollEnd: true
     }
   });
 

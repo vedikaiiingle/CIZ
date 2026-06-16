@@ -125,7 +125,7 @@
         id="home">
         <div class="container">
           <div class="row justify-content-center">
-            <div class="col-lg-8 d-flex flex-column align-items-center p-0">
+            <div class="col-lg-8 d-flex flex-column align-items-center px-3 px-lg-0">
 
               <!-- Glassmorphism Badge -->
               <div class="badge-glassmorphism rounded-pill px-3 py-2 mb-4" id="hero-badge">
@@ -177,22 +177,11 @@
             </p>
           </div>
 
-          <!-- Carousel Wrapper (1 card visible at one time) -->
-          <div id="servicesCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
-
-            <!-- Carousel Indicators (Dots) -->
-            <div class="carousel-indicators custom-indicators" id="services-carousel-dots">
-              <button type="button" data-bs-target="#servicesCarousel" data-bs-slide-to="0" class="active"
-                aria-current="true" aria-label="Slide 1"></button>
-              <button type="button" data-bs-target="#servicesCarousel" data-bs-slide-to="1"
-                aria-label="Slide 2"></button>
-              <button type="button" data-bs-target="#servicesCarousel" data-bs-slide-to="2"
-                aria-label="Slide 3"></button>
-            </div>
-
-            <div class="carousel-inner" id="services-carousel-items">
-              <!-- Slide 1: Web Design (Active) -->
-              <div class="carousel-item active">
+          <!-- Services Scroll Container -->
+          <div class="services-scroll-container">
+            <div class="services-track">
+              <!-- Card 1: Web Design -->
+              <div class="services-track-card">
                 <div class="services-large-card">
                   <div class="row g-0 align-items-center h-100">
                     <!-- Left Side: Image -->
@@ -220,8 +209,8 @@
                 </div>
               </div>
 
-              <!-- Slide 2: UI/UX Design -->
-              <div class="carousel-item">
+              <!-- Card 2: UI/UX Design -->
+              <div class="services-track-card">
                 <div class="services-large-card">
                   <div class="row g-0 align-items-center h-100">
                     <!-- Left Side: Image -->
@@ -237,8 +226,7 @@
                         <h3 class="display-6 fw-bold text-white mb-3">UI/UX Design</h3>
                         <p class="text-secondary mb-4">
                           Designing modern, user-centric interfaces. We establish user flows, wireframes, and
-                          interactive
-                          mockups that deliver delightful experiences.
+                          interactive mockups that deliver delightful experiences.
                         </p>
                         <ul class="sub-points-list">
                           <li>Wireframing & prototyping</li>
@@ -251,8 +239,8 @@
                 </div>
               </div>
 
-              <!-- Slide 3: Web Development -->
-              <div class="carousel-item">
+              <!-- Card 3: Web Development -->
+              <div class="services-track-card">
                 <div class="services-large-card">
                   <div class="row g-0 align-items-center h-100">
                     <!-- Left Side: Image -->
@@ -281,18 +269,6 @@
                 </div>
               </div>
             </div>
-
-            <!-- Controls (Hidden on Mobile) -->
-            <button class="carousel-control-prev custom-control" type="button" data-bs-target="#servicesCarousel"
-              data-bs-slide="prev">
-              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next custom-control" type="button" data-bs-target="#servicesCarousel"
-              data-bs-slide="next">
-              <span class="carousel-control-next-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Next</span>
-            </button>
           </div>
         </div>
       </section>
@@ -903,6 +879,9 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"></script>
+
+  <!-- Lenis Smooth Scroll Library -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 
   <!-- GSAP & ScrollTrigger Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
