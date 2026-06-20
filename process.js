@@ -205,6 +205,14 @@ function setupStatsCounterAnimation() {
 // Preloader & Landing Page Entry Timeline
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
+  // Clear preloader bypass flag when clicking logo links to trigger loading animation on reload
+  const logoLinks = document.querySelectorAll("#navbar-brand-logo, .footer-brand-logo");
+  logoLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      sessionStorage.removeItem("preloader_loaded");
+    });
+  });
+
   // Split headings text into letters before starting animations
   splitTextIntoLetters("#hero-heading");
   splitTextIntoLetters("#services-heading");
@@ -230,6 +238,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const isDesktop = window.innerWidth >= 992;
 
   if (isDesktop) {
+    // Make split text containers visible (their characters are hidden individually by inline styles)
+    const splitContainers = [
+      "#hero-heading", "#services-heading", "#process-heading", "#industries-heading", 
+      ".portfolio-section-title", "#about h2.leading-tight", "#hero-paragraph",
+      "#services-paragraph", "#process-paragraph", "#industries-paragraph", "#about .text-secondary.fs-5"
+    ];
+    gsap.set(splitContainers, { opacity: 1 });
+
     // Set initial invisible states immediately on load to prevent any flash of content
     gsap.set("#custom-glass-nav", { y: -400, opacity: 0 });
     
@@ -262,14 +278,55 @@ document.addEventListener("DOMContentLoaded", () => {
     gsap.set(".services-large-card", { y: 60, scale: 0.95, opacity: 0 });
     gsap.set(".industry-card", { rotationX: -90, transformPerspective: 1000, opacity: 0 });
     gsap.set(".portfolio-large-card", { y: 60, scale: 0.95, opacity: 0 });
-    gsap.set([".contact-card-glass", ".cta-feature-item"], { y: 60, scale: 0.95, opacity: 0 });
+    gsap.set(["#about .contact-card-glass", "#about .cta-feature-item"], { y: 60, scale: 0.95, opacity: 0 });
+
+    // Contact page specific elements initial states
+    if (document.querySelector("#contact-main")) {
+      gsap.set(["#contact-main .contact-card-glass", ".contact-map-card"], { y: 60, scale: 0.95, opacity: 0 });
+      gsap.set(".info-box-card", { y: 60, scale: 0.95, opacity: 0 });
+    }
+
+    // Portfolio page specific elements initial states
+    if (document.querySelector("#portfolio-main")) {
+      gsap.set(".filter-btn", { scale: 0.8, opacity: 0 });
+      gsap.set(".portfolio-grid-card", { y: 60, scale: 0.95, opacity: 0 });
+    }
+
+    // FAQ page specific elements initial states
+    if (document.querySelector("#faq-main")) {
+      gsap.set(".faq-accordion-item", { y: 60, scale: 0.95, opacity: 0 });
+      gsap.set(".info-box-card", { y: 60, scale: 0.95, opacity: 0 });
+    }
+
+    // Planner page specific elements initial states
+    if (document.querySelector("#planner-main")) {
+      gsap.set(".planner-estimator-card", { y: 60, scale: 0.95, opacity: 0 });
+    }
 
     // Setup ScrollTrigger animations for all other sections
     setupSectionScrollAnimation("#services", "#services-badge", "#services-heading", "#services-paragraph", ".services-large-card");
     setupSectionScrollAnimation("#process", "#process-badge", "#process-heading", "#process-paragraph");
     setupSectionScrollAnimation("#industries", "#industries-badge", "#industries-heading", "#industries-paragraph", ".industry-card", "flip");
     setupSectionScrollAnimation("#portfolio", "#portfolio-badge", ".portfolio-section-title", null, ".portfolio-large-card");
-    setupSectionScrollAnimation("#about", "#about .badge-glassmorphism", "#about h2.leading-tight", "#about .text-secondary.fs-5", ".contact-card-glass, .cta-feature-item");
+    setupSectionScrollAnimation("#about", "#about .badge-glassmorphism", "#about h2.leading-tight", "#about .text-secondary.fs-5", "#about .contact-card-glass, #about .cta-feature-item");
+
+    if (document.querySelector("#contact-main")) {
+      setupSectionScrollAnimation("#contact-main", null, null, null, "#contact-main .contact-card-glass, .contact-map-card");
+      setupSectionScrollAnimation(".info-boxes-section", null, null, null, ".info-box-card");
+    }
+
+    if (document.querySelector("#portfolio-main")) {
+      setupSectionScrollAnimation("#portfolio-main", null, null, null, ".filter-btn, .portfolio-grid-card");
+    }
+
+    if (document.querySelector("#faq-main")) {
+      setupSectionScrollAnimation("#faq-main", null, null, null, ".faq-accordion-item");
+      setupSectionScrollAnimation(".info-boxes-section", null, null, null, ".info-box-card");
+    }
+
+    if (document.querySelector("#planner-main")) {
+      setupSectionScrollAnimation("#planner-main", "#hero-badge", "#hero-heading", "#hero-paragraph", ".planner-estimator-card");
+    }
 
     // Setup stats counter animation
     setupStatsCounterAnimation();
@@ -281,74 +338,110 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const preloader = document.getElementById("preloader");
   const percentText = document.querySelector(".preloader-percent");
-  const progressBar = document.querySelector(".preloader-line");
+  const progressBar = document.querySelector(".preloader-fill");
   const letters = document.querySelectorAll(".preloader-brand .letter");
   const preloaderIcon = document.querySelector(".preloader-icon");
-  const preloaderCard = document.querySelector(".glassmorphism-preloader");
+  const preloaderCard = document.querySelector(".glassmorphism-preloader-circular");
 
-  // Create preloader timeline
-  const loadTl = gsap.timeline({
-    onComplete: () => {
-      // Remove preloader from view and interaction
-      if (preloader) {
-        preloader.style.display = "none";
-      }
-      document.body.classList.remove("loading");
-      
-      // Play page entry animation only on desktop
-      if (isDesktop) {
-        playEntryAnimation();
-      }
+  // Detect page refresh/reload on the homepage
+  const isHomepage = window.location.pathname === "/" || window.location.pathname.endsWith("index.html") || window.location.pathname === "";
+  const isReload = performance.getEntriesByType("navigation")[0]?.type === "reload";
+  if (isHomepage && isReload) {
+    sessionStorage.removeItem("preloader_loaded");
+  }
+
+  // If there is no preloader markup on the current page (e.g. subpages), bypass immediately
+  if (!preloader) {
+    sessionStorage.setItem("preloader_loaded", "true");
+    document.body.classList.remove("loading");
+    if (isDesktop) {
+      playEntryAnimation();
     }
-  });
+    return;
+  }
 
-  // 1. Initial configuration
-  gsap.set(letters, { opacity: 0, y: 20 });
-  
-  // 2. Animate brand letters rising & fading in
-  loadTl.to(letters, {
-    opacity: 1,
-    y: 0,
-    stagger: 0.12,
-    duration: 0.7,
-    ease: "power2.out"
-  });
+  const hasVisited = sessionStorage.getItem("preloader_loaded");
 
-  // 3. Rotate the star icon infinitely (standalone so it doesn't block timeline completion)
-  gsap.to(preloaderIcon, {
-    rotation: 360,
-    duration: 2.2,
-    ease: "power1.inOut",
-    repeat: -1
-  });
-
-  // 4. Interpolate progress value and bar width
-  const counterVal = { value: 0 };
-  loadTl.to(counterVal, {
-    value: 100,
-    duration: 2.0,
-    ease: "power2.out",
-    onUpdate: () => {
-      const current = Math.round(counterVal.value);
-      if (percentText) percentText.textContent = `${current}%`;
-      if (progressBar) progressBar.style.width = `${current}%`;
+  if (hasVisited) {
+    preloader.style.display = "none";
+    document.body.classList.remove("loading");
+    
+    // Play page entry animation only on desktop
+    if (isDesktop) {
+      playEntryAnimation();
     }
-  }, 0.1);
+  } else {
+    // Create preloader timeline
+    const loadTl = gsap.timeline({
+      onComplete: () => {
+        // Remove preloader from view and interaction
+        if (preloader) {
+          preloader.style.display = "none";
+        }
+        document.body.classList.remove("loading");
+        
+        // Save visit to sessionStorage
+        sessionStorage.setItem("preloader_loaded", "true");
 
-  // 5. Fade out preloader content
-  loadTl.to([preloaderCard, ".preloader-bg-orbs"], {
-    opacity: 0,
-    y: -20,
-    duration: 0.5,
-    ease: "power2.in"
-  });
+        // Play page entry animation only on desktop
+        if (isDesktop) {
+          playEntryAnimation();
+        }
+      }
+    });
 
-  // 6. Slide overlay panel away upward
-  loadTl.to(preloader, {
-    yPercent: -100,
-    duration: 0.75,
-    ease: "power3.inOut"
-  }, "-=0.2");
+    // 1. Initial configuration
+    gsap.set(letters, { opacity: 0, y: 20 });
+    
+    // 2. Animate brand letters rising & fading in
+    loadTl.to(letters, {
+      opacity: 1,
+      y: 0,
+      stagger: 0.12,
+      duration: 0.7,
+      ease: "power2.out"
+    });
+
+    // 3. Rotate the star icon infinitely (standalone so it doesn't block timeline completion)
+    gsap.to(preloaderIcon, {
+      rotation: 360,
+      duration: 2.2,
+      ease: "power1.inOut",
+      repeat: -1
+    });
+
+    // 4. Interpolate progress value and circle dashoffset
+    const counterVal = { value: 0 };
+    loadTl.to(counterVal, {
+      value: 100,
+      duration: 2.0,
+      ease: "power2.out",
+      onUpdate: () => {
+        const current = Math.round(counterVal.value);
+        if (percentText) percentText.textContent = `${current}%`;
+        if (progressBar) {
+          const circumference = 376.99;
+          const offset = circumference - (current / 100) * circumference;
+          progressBar.style.strokeDashoffset = offset;
+        }
+      }
+    }, 0.1);
+
+    // 5. Fade out preloader content
+    loadTl.to([preloaderCard, ".preloader-bg-orbs"], {
+      opacity: 0,
+      y: -20,
+      duration: 0.5,
+      ease: "power2.in"
+    });
+
+    // 6. Slide overlay panel away upward
+    loadTl.to(preloader, {
+      yPercent: -100,
+      duration: 0.75,
+      ease: "power3.inOut"
+    }, "-=0.2");
+  }
 
   // Handle smooth scrolling for all anchor links using Lenis (replaces CSS smooth scrolling which glitches ScrollTrigger)
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -557,11 +650,58 @@ mm.add("(min-width: 992px)", () => {
       });
     });
   });
+
+  // Planner Section: Scroll-driven step transitions (pins estimator card on the right)
+  const plannerStepsWrapper = document.querySelector(".planner-steps-wrapper");
+  const plannerCards = gsap.utils.toArray(".planner-step-card");
+  
+  if (plannerStepsWrapper && plannerCards.length > 0) {
+    // Set initial stacked states
+    gsap.set(".planner-step-card:not(:first-child)", { opacity: 0, y: 60, pointerEvents: "none" });
+    gsap.set(".planner-step-card:first-child", { opacity: 1, y: 0, pointerEvents: "auto" });
+
+    const plannerTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#planner-main",
+        start: "top top+=110", // Pin when section reaches navbar top offset
+        end: "+=1500",         // Duration of scroll pin
+        pin: true,             // Pin entire section containing both columns
+        scrub: true,           // Link animation to scroll position
+        invalidateOnRefresh: true,
+        preventOverlaps: true,
+        fastScrollEnd: true
+      }
+    });
+
+    const totalSteps = plannerCards.length;
+    for (let i = 1; i < totalSteps; i++) {
+      const prevCard = plannerCards[i - 1];
+      const nextCard = plannerCards[i];
+      const labelName = `step-${i}`;
+
+      // Fade out and translate up the previous step card
+      plannerTl.to(prevCard, {
+        opacity: 0,
+        y: -60,
+        pointerEvents: "none",
+        duration: 0.5
+      }, labelName);
+
+      // Fade in and translate to normal the next step card
+      plannerTl.to(nextCard, {
+        opacity: 1,
+        y: 0,
+        pointerEvents: "auto",
+        duration: 0.8
+      }, `${labelName}+=0.2`);
+    }
+  }
 });
 
 mm.add("(max-width: 991.98px)", () => {
   // Mobile / Tablet: Clear any leftover desktop inline styles from GSAP
   gsap.set(".process-card", { clearProps: "all" });
+  gsap.set([".planner-step-card", ".planner-steps-wrapper", ".planner-estimator-card"], { clearProps: "all" });
   gsap.set(".timeline-item", { clearProps: "all" });
   gsap.set(".timeline-number", { clearProps: "all" });
   gsap.set(".timeline-label", { clearProps: "all" });
@@ -621,5 +761,77 @@ window.addEventListener("scroll", () => {
       nav.classList.remove("navbar-scrolled");
     }
   }
+});
+
+// ==========================================
+// Custom Liquid Cursor Follower JavaScript Setup
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  // Only initialize cursor on desktop devices with hover support
+  const isDesktopCursor = window.innerWidth >= 992 && window.matchMedia("(hover: hover)").matches;
+  if (!isDesktopCursor) return;
+
+  // Create cursor follower elements dynamically
+  const follower = document.createElement("div");
+  follower.className = "custom-cursor-follower";
+  const dot = document.createElement("div");
+  dot.className = "custom-cursor-dot";
+  document.body.appendChild(follower);
+  document.body.appendChild(dot);
+
+  // Set initial invisible states
+  gsap.set([follower, dot], { opacity: 0 });
+
+  // Use quickSetter for maximum coordinates performance
+  const setFollowerX = gsap.quickSetter(follower, "x", "px");
+  const setFollowerY = gsap.quickSetter(follower, "y", "px");
+  const setDotX = gsap.quickSetter(dot, "x", "px");
+  const setDotY = gsap.quickSetter(dot, "y", "px");
+
+  // Track position
+  window.addEventListener("mousemove", (e) => {
+    // Show cursor on first movement
+    gsap.set([follower, dot], { opacity: 1 });
+
+    // Move inner dot instantly
+    setDotX(e.clientX);
+    setDotY(e.clientY);
+
+    // Move outer follower with smooth inertia lag
+    gsap.to(follower, {
+      x: e.clientX,
+      y: e.clientY,
+      duration: 0.35,
+      ease: "power2.out",
+      overwrite: "auto"
+    });
+  });
+
+  // Fade out cursor when mouse leaves the window, restore on return
+  document.addEventListener("mouseleave", () => {
+    gsap.to([follower, dot], { opacity: 0, duration: 0.2 });
+  });
+
+  document.addEventListener("mouseenter", () => {
+    gsap.to([follower, dot], { opacity: 1, duration: 0.2 });
+  });
+
+  // Selectors for interactive hover elements to expand the cursor
+  const hoverSelectors = "a, button, input[type='submit'], .filter-btn, .faq-accordion-header, .services-large-card, .industry-card, .portfolio-large-card, .portfolio-grid-card, .info-box-card, .contact-card-glass, .process-timeline .timeline-item, .planner-service-card, .form-glass-checkbox-row, .form-glass-range";
+
+  // Event-delegated listeners to scale cursor components on hover
+  document.addEventListener("mouseover", (e) => {
+    if (e.target.closest(hoverSelectors)) {
+      follower.classList.add("hovering");
+      dot.classList.add("hovering");
+    }
+  });
+
+  document.addEventListener("mouseout", (e) => {
+    if (!e.target.closest(hoverSelectors)) {
+      follower.classList.remove("hovering");
+      dot.classList.remove("hovering");
+    }
+  });
 });
 

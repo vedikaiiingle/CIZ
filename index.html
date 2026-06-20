@@ -17,6 +17,12 @@
 
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="styles.css">
+
+  <script>
+    if (sessionStorage.getItem("preloader_loaded")) {
+      document.documentElement.classList.add("preloader-bypass");
+    }
+  </script>
 </head>
 
 <body class="loading">
@@ -27,20 +33,30 @@
       <div class="preloader-orb preloader-orb-1"></div>
       <div class="preloader-orb preloader-orb-2"></div>
     </div>
-    <div class="preloader-content glassmorphism-preloader">
-      <div class="preloader-logo">
-        <span class="preloader-icon">✦</span>
-        <div class="preloader-brand">
-          <span class="letter">A</span>
-          <span class="letter">U</span>
-          <span class="letter">R</span>
-          <span class="letter">A</span>
+    <div class="preloader-content glassmorphism-preloader-circular">
+      <div class="preloader-circular-wrapper">
+        <svg class="preloader-svg" viewBox="0 0 140 140" width="140" height="140">
+          <circle class="preloader-track" cx="70" cy="70" r="60" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="3" />
+          <circle class="preloader-fill" cx="70" cy="70" r="60" fill="none" stroke="url(#preloader-gradient)" stroke-width="3"
+            stroke-dasharray="376.99" stroke-dashoffset="376.99" stroke-linecap="round" transform="rotate(-90 70 70)" />
+          <defs>
+            <linearGradient id="preloader-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f2fe" />
+              <stop offset="100%" stop-color="#8B5CF6" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="preloader-center-content">
+          <span class="preloader-icon">✦</span>
+          <div class="preloader-brand">
+            <span class="letter">A</span>
+            <span class="letter">U</span>
+            <span class="letter">R</span>
+            <span class="letter">A</span>
+          </div>
+          <div class="preloader-percent">0%</div>
         </div>
       </div>
-      <div class="preloader-line-container">
-        <div class="preloader-line"></div>
-      </div>
-      <div class="preloader-percent">0%</div>
     </div>
   </div>
 
@@ -70,7 +86,7 @@
         </button>
 
         <!-- Logo (right side on mobile, left side on desktop) -->
-        <a class="navbar-brand order-lg-first" href="#" id="navbar-brand-logo">
+        <a class="navbar-brand order-lg-first" href="index.html" id="navbar-brand-logo">
           <span class="brand-icon">✦</span>
           <span class="brand-gradient">AURA</span>
         </a>
@@ -98,13 +114,19 @@
                 <a class="nav-link" href="#services" id="nav-link-services">Services</a>
               </li>
               <li class="nav-item">
+                <a class="nav-link" href="portfolio.html" id="nav-link-portfolio">Portfolio</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="planner.html" id="nav-link-planner">Planner</a>
+              </li>
+              <li class="nav-item">
                 <a class="nav-link" href="#about" id="nav-link-about">About Us</a>
               </li>
             </ul>
 
             <!-- Right: Contact Us Button -->
             <div class="d-flex align-items-center" id="nav-cta-wrapper">
-              <a href="#contact" class="btn btn-contact" id="btn-contact-us">Contact Us</a>
+              <a href="contact.html" class="btn btn-contact" id="btn-contact-us">Contact Us</a>
             </div>
           </div>
         </div>
@@ -146,9 +168,9 @@
 
               <!-- Action Buttons in Center -->
               <div class="d-flex gap-3 justify-content-center" id="hero-actions">
-                <a href="#contact" class="btn btn-hero-primary px-4 py-3" id="btn-start-project">Start a
+                <a href="planner.html" class="btn btn-hero-primary px-4 py-3" id="btn-start-project">Start a
                   Project</a>
-                <a href="#portfolio" class="btn btn-hero-secondary px-4 py-3" id="btn-view-work">View Our
+                <a href="portfolio.html" class="btn btn-hero-secondary px-4 py-3" id="btn-view-work">View Our
                   Work</a>
               </div>
 
@@ -795,7 +817,7 @@
             
             <!-- Brand Column -->
             <div class="col-lg-4 col-md-6">
-              <a class="footer-brand-logo" href="#">
+              <a class="footer-brand-logo" href="index.html">
                 <span class="brand-icon">✦</span>
                 <span class="brand-gradient">AURA</span>
               </a>
@@ -818,7 +840,9 @@
                 <li><a href="#home" class="footer-link">Home</a></li>
                 <li><a href="#services" class="footer-link">Services</a></li>
                 <li><a href="#process" class="footer-link">Process</a></li>
-                <li><a href="#portfolio" class="footer-link">Featured Work</a></li>
+                <li><a href="portfolio.html" class="footer-link">Featured Work</a></li>
+                <li><a href="planner.html" class="footer-link">Project Planner</a></li>
+                <li><a href="faq.html" class="footer-link">FAQ</a></li>
               </ul>
             </div>
             

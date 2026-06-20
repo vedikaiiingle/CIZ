@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - AURA Studio</title>
+  <meta name="description"
+    content="Frequently Asked Questions about AURA Studio. Find answers regarding our timeline, services, design systems, and capabilities.">
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    if (sessionStorage.getItem("preloader_loaded")) {
+      document.documentElement.classList.add("preloader-bypass");
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- Decorative Background Orbs for glassmorphism demonstration -->
+  <div class="bg-visual-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Navbar Section -->
+  <header class="navbar-wrapper" id="main-header">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom" id="custom-glass-nav">
+      <!-- Background element for glassmorphism to prevent containing block constraints on mobile drawer -->
+      <div class="navbar-glass-bg"></div>
+
+      <div class="container-fluid px-2 px-md-3 d-flex justify-content-between align-items-center">
+
+        <!-- Toggle button (visible on mobile, left side) -->
+        <button class="navbar-toggler custom-toggler order-first" type="button" data-bs-toggle="offcanvas"
+          data-bs-target="#navbarOffcanvas" aria-controls="navbarOffcanvas" aria-label="Toggle navigation"
+          id="navbar-hamburger">
+          <span class="toggler-line line-1"></span>
+          <span class="toggler-line line-2"></span>
+        </button>
+
+        <!-- Logo (right side on mobile, left side on desktop) -->
+        <a class="navbar-brand order-lg-first" href="index.html" id="navbar-brand-logo">
+          <span class="brand-icon">✦</span>
+          <span class="brand-gradient">AURA</span>
+        </a>
+
+        <!-- Offcanvas Drawer (slides from left on mobile, renders inline on desktop) -->
+        <div class="offcanvas-lg offcanvas-start flex-grow-1" id="navbarOffcanvas" tabindex="-1"
+          aria-labelledby="navbarOffcanvasLabel">
+          <!-- Header only visible on mobile offcanvas -->
+          <div class="offcanvas-header d-flex d-lg-none justify-content-end align-items-center">
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+              data-bs-target="#navbarOffcanvas" aria-label="Close" id="navbar-close-btn"></button>
+          </div>
+
+          <!-- Body of the menu -->
+          <div class="offcanvas-body">
+            <!-- Middle: Navigation Elements -->
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0" id="nav-items-list">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#home" id="nav-link-home">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#process" id="nav-link-process">Process</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#services" id="nav-link-services">Services</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="portfolio.html" id="nav-link-portfolio">Portfolio</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="planner.html" id="nav-link-planner">Planner</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#about" id="nav-link-about">About Us</a>
+              </li>
+            </ul>
+
+            <!-- Right: Contact Us Button -->
+            <div class="d-flex align-items-center" id="nav-cta-wrapper">
+              <a href="contact.html" class="btn btn-contact" id="btn-contact-us">Contact Us</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Wrapper to prevent mobile horizontal overflow -->
+  <div class="page-wrapper" id="site-wrapper">
+
+    <!-- Main Showcase Content -->
+    <main>
+
+      <!-- FAQ Header Section -->
+      <section class="contact-header-section text-center">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-8 d-flex flex-column align-items-center px-3 px-lg-0">
+              
+              <!-- Glassmorphism Badge -->
+              <div class="badge-glassmorphism rounded-pill px-3 py-2 mb-4" id="hero-badge">
+                <span>✦ FAQ</span>
+              </div>
+
+              <!-- Page Heading -->
+              <h1 class="display-3 fw-bold mb-4 hero-title" id="hero-heading">
+                Common Questions
+              </h1>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main FAQ Accordion Section -->
+      <section class="py-5" id="faq-main">
+        <div class="container">
+          <div class="faq-accordion-container">
+            
+            <!-- Accordion Item 1 -->
+            <div class="faq-accordion-item">
+              <button class="faq-accordion-header">
+                What is AURA Studio's design process?
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <div class="faq-accordion-content">
+                <div class="faq-accordion-content-inner">
+                  Our working process is built on four core phases: Discovery & Strategy, UI/UX Design, custom responsive frontend Development, and thorough post-deployment Testing. We collaborate closely with you at every milestone to ensure the results perfectly capture your brand identity.
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion Item 2 -->
+            <div class="faq-accordion-item">
+              <button class="faq-accordion-header">
+                How long does a typical website project take?
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <div class="faq-accordion-content">
+                <div class="faq-accordion-content-inner">
+                  Most custom agency design and development projects range between 4 to 8 weeks. Simple landers can be completed faster, while larger enterprise platforms with database integrations or Web3 capabilities may take slightly longer. We set clear roadmaps during discovery.
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion Item 3 -->
+            <div class="faq-accordion-item">
+              <button class="faq-accordion-header">
+                Are the glassmorphic designs fully mobile responsive?
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <div class="faq-accordion-content">
+                <div class="faq-accordion-content-inner">
+                  Absolutely! Every page, modal, and accordion item we build is fully optimized for fluid responsiveness. We test heavily on screens of all sizes (desktops, tablets, and phones) and implement touch gestures and optimized offcanvas navigation drawers for mobile.
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion Item 4 -->
+            <div class="faq-accordion-item">
+              <button class="faq-accordion-header">
+                Can we update content after launching the site?
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <div class="faq-accordion-content">
+                <div class="faq-accordion-content-inner">
+                  Yes. We integrate customizable content management engines or build modular frameworks so your team can easily update text, assets, and blog articles. We also provide complete support plans for post-launch maintenance.
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion Item 5 -->
+            <div class="faq-accordion-item">
+              <button class="faq-accordion-header">
+                What technologies do you specialize in?
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <div class="faq-accordion-content">
+                <div class="faq-accordion-content-inner">
+                  We specialize in custom frontend development using Next.js, React, Vue, HTML5, and CSS3, alongside robust backend infrastructures. We also integrate animations using GSAP and build Web3 and Solidity smart contracts if required.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Info Boxes Section (Address, Mobile, Email) -->
+      <section class="info-boxes-section">
+        <div class="container">
+          <div class="row g-4">
+            
+            <!-- Box 1: Address -->
+            <div class="col-md-4">
+              <div class="info-box-card">
+                <div class="info-box-icon-wrapper">
+                  <i class="bi bi-geo-alt"></i>
+                </div>
+                <h4 class="info-box-title">Our Office</h4>
+                <p class="info-box-content">
+                  100 Van Ness Ave,<br>
+                  San Francisco, CA 94102
+                </p>
+              </div>
+            </div>
+            
+            <!-- Box 2: Mobile Number -->
+            <div class="col-md-4">
+              <div class="info-box-card">
+                <div class="info-box-icon-wrapper">
+                  <i class="bi bi-telephone"></i>
+                </div>
+                <h4 class="info-box-title">Phone Number</h4>
+                <p class="info-box-content">
+                  <a href="tel:+14155550199" class="info-box-link">+1 (415) 555-0199</a><br>
+                  Mon - Fri, 9am - 6pm PST
+                </p>
+              </div>
+            </div>
+            
+            <!-- Box 3: Email Address -->
+            <div class="col-md-4">
+              <div class="info-box-card">
+                <div class="info-box-icon-wrapper">
+                  <i class="bi bi-envelope"></i>
+                </div>
+                <h4 class="info-box-title">Email Address</h4>
+                <p class="info-box-content">
+                  <a href="mailto:hello@aurastudio.com" class="info-box-link">hello@aurastudio.com</a><br>
+                  <a href="mailto:support@aurastudio.com" class="info-box-link">support@aurastudio.com</a>
+                </p>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Multi-Column Footer -->
+    <footer class="footer-wrapper">
+      <div class="footer-top">
+        <div class="container">
+          <div class="row g-4 justify-content-between">
+            
+            <!-- Brand Column -->
+            <div class="col-lg-4 col-md-6">
+              <a class="footer-brand-logo" href="index.html">
+                <span class="brand-icon">✦</span>
+                <span class="brand-gradient">AURA</span>
+              </a>
+              <p class="footer-brand-tagline">
+                Designing and building premium, high-impact glassmorphic user interfaces optimized for speed and conversion.
+              </p>
+              <!-- Social Icons -->
+              <ul class="footer-social-list">
+                <li><a href="#" class="footer-social-icon" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a></li>
+                <li><a href="#" class="footer-social-icon" aria-label="Dribbble"><i class="bi bi-dribbble"></i></a></li>
+                <li><a href="#" class="footer-social-icon" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+                <li><a href="#" class="footer-social-icon" aria-label="GitHub"><i class="bi bi-github"></i></a></li>
+              </ul>
+            </div>
+            
+            <!-- Studio Directory Links -->
+            <div class="col-lg-2 col-md-3 col-6">
+              <h4 class="footer-title">Studio</h4>
+              <ul class="footer-links-list">
+                <li><a href="index.html#home" class="footer-link">Home</a></li>
+                <li><a href="index.html#services" class="footer-link">Services</a></li>
+                <li><a href="index.html#process" class="footer-link">Process</a></li>
+                <li><a href="portfolio.html" class="footer-link">Featured Work</a></li>
+                <li><a href="planner.html" class="footer-link">Project Planner</a></li>
+                <li><a href="faq.html" class="footer-link">FAQ</a></li>
+              </ul>
+            </div>
+            
+            <!-- Capabilities/Expertise Links -->
+            <div class="col-lg-2 col-md-3 col-6">
+              <h4 class="footer-title">Expertise</h4>
+              <ul class="footer-links-list">
+                <li><a href="#" class="footer-link">UI/UX Systems</a></li>
+                <li><a href="#" class="footer-link">Web Design</a></li>
+                <li><a href="#" class="footer-link">Custom Development</a></li>
+                <li><a href="#" class="footer-link">Template Kits</a></li>
+              </ul>
+            </div>
+            
+            <!-- Newsletter -->
+            <div class="col-lg-3 col-md-6">
+              <h4 class="footer-title">Stay Tuned</h4>
+              <p class="text-secondary small mb-3">Join our newsletter to receive free Figma templates and frontend modules.</p>
+              <form onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+                <div class="footer-newsletter-group">
+                  <input type="email" class="form-control footer-newsletter-input" placeholder="Your email address" required>
+                  <button type="submit" class="footer-newsletter-btn" aria-label="Subscribe">
+                    <i class="bi bi-chevron-right"></i>
+                  </button>
+                </div>
+              </form>
+              <div class="footer-subscriber-info">
+                <span class="footer-subscriber-dot"></span>
+                <span>Join 2,400+ creators</span>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      
+      <!-- Footer Copyright Bar -->
+      <div class="footer-bottom">
+        <div class="container">
+          <div class="row align-items-center justify-content-between">
+            <div class="col-md-6 text-center text-md-start">
+              <p class="footer-bottom-text">&copy; 2026 AURA Studio. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+              <ul class="footer-bottom-links">
+                <li><a href="#" class="footer-bottom-link">Privacy Policy</a></li>
+                <li><a href="#" class="footer-bottom-link">Terms of Service</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div> <!-- End .page-wrapper -->
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <!-- Lenis Smooth Scroll Library -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- GSAP & ScrollTrigger Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Process Section ScrollTrigger Script -->
+  <script src="process.js"></script>
+
+  <!-- Interactive Demo Script -->
+  <script>
+    // Close offcanvas drawer on mobile after clicking a link
+    document.querySelectorAll('.navbar-custom .nav-link').forEach(link => {
+      link.addEventListener('click', function (e) {
+        const offcanvasEl = document.getElementById('navbarOffcanvas');
+        const offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvasEl);
+        if (offcanvasInstance) {
+          offcanvasInstance.hide();
+        }
+      });
+    });
+
+    // FAQ Accordion Toggle functionality with height transition and scrolltrigger support
+    document.addEventListener("DOMContentLoaded", () => {
+      const headers = document.querySelectorAll(".faq-accordion-header");
+
+      headers.forEach(header => {
+        header.addEventListener("click", () => {
+          const item = header.parentElement;
+          const content = item.querySelector(".faq-accordion-content");
+          const isActive = item.classList.contains("active");
+
+          // Close other accordion items
+          document.querySelectorAll(".faq-accordion-item").forEach(otherItem => {
+            if (otherItem !== item) {
+              otherItem.classList.remove("active");
+              otherItem.querySelector(".faq-accordion-content").style.maxHeight = null;
+            }
+          });
+
+          // Toggle current item
+          if (isActive) {
+            item.classList.remove("active");
+            content.style.maxHeight = null;
+          } else {
+            item.classList.add("active");
+            content.style.maxHeight = content.scrollHeight + "px";
+          }
+
+          // Trigger ScrollTrigger refresh in case layout shifts
+          setTimeout(() => {
+            if (window.ScrollTrigger) {
+              ScrollTrigger.refresh();
+            }
+          }, 300);
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
