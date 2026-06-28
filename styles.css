@@ -2058,7 +2058,9 @@ body.loading {
   #services-paragraph,
   #process-paragraph,
   #industries-paragraph,
-  #about .text-secondary.fs-5 {
+  #about .text-secondary.fs-5,
+  #error-heading,
+  #error-paragraph {
     opacity: 0;
   }
 }
@@ -2936,4 +2938,139 @@ body.loading {
 
 .btn-submit-estimate:active {
   transform: translateY(0);
+}
+
+/* ==========================================
+   AURA Premium Glassmorphic Toast Notifications
+   ========================================== */
+#aura-toast-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 420px;
+  width: calc(100% - 40px);
+  pointer-events: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.aura-toast {
+  pointer-events: auto;
+  background: rgba(15, 15, 25, 0.82);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65), 0 0 50px rgba(139, 92, 246, 0.05);
+  transform: scale(0.9) translateY(20px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.aura-toast.show {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.aura-toast-icon {
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.aura-toast-content {
+  flex-grow: 1;
+}
+
+.aura-toast-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.aura-toast-message {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.4;
+}
+
+.aura-toast-close {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 1.2rem;
+  padding: 0;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.3s ease;
+  margin-top: 2px;
+}
+
+.aura-toast-close:hover {
+  color: #ffffff;
+}
+
+/* Success Variant */
+.aura-toast.success {
+  border-left: 4px solid #10b981;
+  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15), 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+.aura-toast.success .aura-toast-icon {
+  color: #10b981;
+}
+
+/* Error Variant */
+.aura-toast.error {
+  border-left: 4px solid #ef4444;
+  box-shadow: 0 20px 40px rgba(239, 68, 68, 0.15), 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+.aura-toast.error .aura-toast-icon {
+  color: #ef4444;
+}
+
+/* Info / Loading Variant */
+.aura-toast.info {
+  border-left: 4px solid #00f2fe;
+  box-shadow: 0 20px 40px rgba(0, 242, 254, 0.15), 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+.aura-toast.info .aura-toast-icon {
+  color: #00f2fe;
+}
+
+/* Spinner for AURA centered toast notifications (loading state) */
+.aura-toast-spinner {
+  display: inline-block;
+  font-size: 1.35rem;
+  color: #00f2fe;
+  animation: aura-spin 1.5s infinite linear;
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+  line-height: 1;
+}
+
+/* Spinner for AURA buttons on click */
+.aura-btn-spinner {
+  display: inline-block;
+  font-size: 1.1rem;
+  color: inherit;
+  animation: aura-spin 1.5s infinite linear;
+  margin-right: 8px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+@keyframes aura-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }

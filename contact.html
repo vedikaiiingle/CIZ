@@ -56,7 +56,7 @@
         </button>
 
         <!-- Logo (right side on mobile, left side on desktop) -->
-        <a class="navbar-brand order-lg-first" href="index.html" id="navbar-brand-logo">
+        <a class="navbar-brand order-lg-first" href="./" id="navbar-brand-logo">
           <span class="brand-icon">✦</span>
           <span class="brand-gradient">AURA</span>
         </a>
@@ -75,22 +75,16 @@
             <!-- Middle: Navigation Elements -->
             <ul class="navbar-nav mx-auto mb-2 mb-lg-0" id="nav-items-list">
               <li class="nav-item">
-                <a class="nav-link" href="index.html#home" id="nav-link-home">Home</a>
+                <a class="nav-link" href="./#home" id="nav-link-home">Home</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="index.html#process" id="nav-link-process">Process</a>
+                <a class="nav-link" href="./#process" id="nav-link-process">Process</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="index.html#services" id="nav-link-services">Services</a>
+                <a class="nav-link" href="./#services" id="nav-link-services">Services</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="portfolio.html" id="nav-link-portfolio">Portfolio</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="planner.html" id="nav-link-planner">Planner</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="index.html#about" id="nav-link-about">About Us</a>
+                <a class="nav-link" href="./#about" id="nav-link-about">About Us</a>
               </li>
             </ul>
 
@@ -143,25 +137,25 @@
                 <h3 class="h3 fw-bold text-white mb-2">Send Us a Message</h3>
                 <p class="text-secondary small mb-4">Tell us about your goals, and let's craft something exceptional.</p>
                 
-                <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent successfully. Our team will contact you within 24 hours.'); this.reset();">
+                <form class="js-contact-form">
                   <!-- Name Input -->
                   <div class="form-glass-group">
-                    <input type="text" class="form-control form-glass-input" id="contact-name" placeholder="What should we call you?" required>
+                    <input type="text" class="form-control form-glass-input" id="contact-name" name="name" placeholder="What should we call you?" required>
                   </div>
                   
                   <!-- Email Input -->
                   <div class="form-glass-group">
-                    <input type="email" class="form-control form-glass-input" id="contact-email" placeholder="Your email address" required>
+                    <input type="email" class="form-control form-glass-input" id="contact-email" name="email" placeholder="Your email address" required>
                   </div>
                   
                   <!-- Subject Input -->
                   <div class="form-glass-group">
-                    <input type="text" class="form-control form-glass-input" id="contact-subject" placeholder="Subject / Project Type" required>
+                    <input type="text" class="form-control form-glass-input" id="contact-subject" name="subject" placeholder="Subject / Project Type" required>
                   </div>
                   
                   <!-- Project Brief -->
                   <div class="form-glass-group">
-                    <textarea class="form-control form-glass-input" id="contact-message" rows="5" placeholder="Tell us about your project or inquiry..." required></textarea>
+                    <textarea class="form-control form-glass-input" id="contact-message" name="message" rows="5" placeholder="Tell us about your project or inquiry..." required></textarea>
                   </div>
                   
                   <!-- Premium Action Button -->
@@ -244,7 +238,7 @@
             
             <!-- Brand Column -->
             <div class="col-lg-4 col-md-6">
-              <a class="footer-brand-logo" href="index.html">
+              <a class="footer-brand-logo" href="./">
                 <span class="brand-icon">✦</span>
                 <span class="brand-gradient">AURA</span>
               </a>
@@ -264,12 +258,11 @@
             <div class="col-lg-2 col-md-3 col-6">
               <h4 class="footer-title">Studio</h4>
               <ul class="footer-links-list">
-                <li><a href="index.html#home" class="footer-link">Home</a></li>
-                <li><a href="index.html#services" class="footer-link">Services</a></li>
-                <li><a href="index.html#process" class="footer-link">Process</a></li>
-                <li><a href="portfolio.html" class="footer-link">Featured Work</a></li>
-                <li><a href="planner.html" class="footer-link">Project Planner</a></li>
-                <li><a href="faq.html" class="footer-link">FAQ</a></li>
+                <li><a href="./#home" class="footer-link">Home</a></li>
+                <li><a href="./#services" class="footer-link">Services</a></li>
+                <li><a href="./#process" class="footer-link">Process</a></li>
+                <li><a href="portfolio" class="footer-link">Featured Work</a></li>
+                <li><a href="faq" class="footer-link">FAQ</a></li>
               </ul>
             </div>
             
@@ -288,9 +281,9 @@
             <div class="col-lg-3 col-md-6">
               <h4 class="footer-title">Stay Tuned</h4>
               <p class="text-secondary small mb-3">Join our newsletter to receive free Figma templates and frontend modules.</p>
-              <form onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+              <form class="js-newsletter-form">
                 <div class="footer-newsletter-group">
-                  <input type="email" class="form-control footer-newsletter-input" placeholder="Your email address" required>
+                  <input type="email" class="form-control footer-newsletter-input" name="email" placeholder="Your email address" required>
                   <button type="submit" class="footer-newsletter-btn" aria-label="Subscribe">
                     <i class="bi bi-chevron-right"></i>
                   </button>

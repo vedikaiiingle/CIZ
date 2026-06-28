@@ -1,3 +1,7 @@
+// Web3Forms Configuration: Enter your Access Key here to receive email notifications.
+// Obtain a free access key instantly at https://web3forms.com/
+const WEB3FORMS_ACCESS_KEY = "a702ba0d-4b06-4b19-9de1-5be958209e7b";
+
 // Register GSAP ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,6 +31,62 @@ if (window.innerWidth >= 992) {
 }
 
 // ==========================================
+// Toast Notification Utility Function
+// ==========================================
+function showToast(title, message, type = "info") {
+  let container = document.getElementById("aura-toast-container");
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "aura-toast-container";
+    document.body.appendChild(container);
+  }
+
+  const toast = document.createElement("div");
+  toast.className = `aura-toast ${type}`;
+
+  let iconHtml = "✦";
+  if (type === "success") {
+    iconHtml = '<i class="bi bi-check-circle-fill"></i>';
+  } else if (type === "error") {
+    iconHtml = '<i class="bi bi-exclamation-triangle-fill"></i>';
+  } else if (type === "info") {
+    iconHtml = '<span class="aura-toast-spinner">✦</span>';
+  }
+
+  toast.innerHTML = `
+    <div class="aura-toast-icon">${iconHtml}</div>
+    <div class="aura-toast-content">
+      <div class="aura-toast-title">${title}</div>
+      <div class="aura-toast-message">${message}</div>
+    </div>
+    <button class="aura-toast-close" aria-label="Close">&times;</button>
+  `;
+
+  container.appendChild(toast);
+
+  requestAnimationFrame(() => {
+    toast.classList.add("show");
+  });
+
+  const closeBtn = toast.querySelector(".aura-toast-close");
+  closeBtn.addEventListener("click", () => {
+    toast.classList.remove("show");
+    setTimeout(() => toast.remove(), 400);
+  });
+
+  if (type !== "info") {
+    setTimeout(() => {
+      if (toast.parentNode) {
+        toast.classList.remove("show");
+        setTimeout(() => toast.remove(), 400);
+      }
+    }, 5000);
+  }
+
+  return toast;
+}
+
+// ==========================================
 // Text Splitting Utilities (Monospace/Words/Letters wrapping)
 // ==========================================
 function splitTextIntoLetters(selector) {
@@ -41,7 +101,7 @@ function splitTextIntoLetters(selector) {
 
 function splitElementNode(node, state = { index: 0 }) {
   const children = Array.from(node.childNodes);
-  
+
   children.forEach(child => {
     if (child.nodeType === Node.TEXT_NODE) {
       // Normalize whitespace: collapse consecutive spaces/newlines without trimming edges to preserve spaces between tags
@@ -50,17 +110,17 @@ function splitElementNode(node, state = { index: 0 }) {
         node.replaceChild(document.createTextNode(" "), child);
         return;
       }
-      
+
       const fragment = document.createDocumentFragment();
       const words = cleanText.split(" ");
-      
+
       words.forEach((wordText, wordIdx) => {
         if (wordText !== "") {
           const wordSpan = document.createElement("span");
           wordSpan.className = "split-word";
           wordSpan.style.display = "inline-block";
           wordSpan.style.whiteSpace = "nowrap";
-          
+
           for (let i = 0; i < wordText.length; i++) {
             const char = wordText[i];
             const charSpan = document.createElement("span");
@@ -69,19 +129,19 @@ function splitElementNode(node, state = { index: 0 }) {
             charSpan.style.display = "inline-block";
             charSpan.setAttribute("data-char", char);
             charSpan.style.setProperty("--char-index", state.index++);
-            
+
             const maskSpan = document.createElement("span");
             maskSpan.className = "split-mask";
             maskSpan.style.display = "inline-block";
             maskSpan.style.overflow = "hidden";
             maskSpan.style.verticalAlign = "bottom";
             maskSpan.appendChild(charSpan);
-            
+
             wordSpan.appendChild(maskSpan);
           }
           fragment.appendChild(wordSpan);
         }
-        
+
         if (wordIdx < words.length - 1) {
           const spaceSpan = document.createElement("span");
           spaceSpan.innerHTML = "&nbsp;";
@@ -90,7 +150,7 @@ function splitElementNode(node, state = { index: 0 }) {
           fragment.appendChild(spaceSpan);
         }
       });
-      
+
       node.replaceChild(fragment, child);
     } else if (child.nodeType === Node.ELEMENT_NODE) {
       splitElementNode(child, state);
@@ -165,7 +225,7 @@ function setupSectionScrollAnimation(triggerSelector, badgeSelector, headingSele
 // ==========================================
 function setupStatsCounterAnimation() {
   const statNumbers = document.querySelectorAll(".stat-number");
-  
+
   statNumbers.forEach(el => {
     const originalText = el.textContent.trim();
     // Parse the number, prefix, and suffix
@@ -227,6 +287,8 @@ document.addEventListener("DOMContentLoaded", () => {
   splitTextIntoLetters("#process-paragraph");
   splitTextIntoLetters("#industries-paragraph");
   splitTextIntoLetters("#about .text-secondary.fs-5");
+  splitTextIntoLetters("#error-heading");
+  splitTextIntoLetters("#error-paragraph");
 
   // Split button texts for hover animation
   splitTextIntoLetters(".btn-contact");
@@ -240,15 +302,16 @@ document.addEventListener("DOMContentLoaded", () => {
   if (isDesktop) {
     // Make split text containers visible (their characters are hidden individually by inline styles)
     const splitContainers = [
-      "#hero-heading", "#services-heading", "#process-heading", "#industries-heading", 
+      "#hero-heading", "#services-heading", "#process-heading", "#industries-heading",
       ".portfolio-section-title", "#about h2.leading-tight", "#hero-paragraph",
-      "#services-paragraph", "#process-paragraph", "#industries-paragraph", "#about .text-secondary.fs-5"
+      "#services-paragraph", "#process-paragraph", "#industries-paragraph", "#about .text-secondary.fs-5",
+      "#error-heading", "#error-paragraph"
     ];
     gsap.set(splitContainers, { opacity: 1 });
 
     // Set initial invisible states immediately on load to prevent any flash of content
     gsap.set("#custom-glass-nav", { y: -400, opacity: 0 });
-    
+
     // Hero section initial states
     gsap.set("#hero-badge", { scale: 0.8, opacity: 0 });
     gsap.set("#hero-heading .split-char", { yPercent: 100, opacity: 0 });
@@ -298,10 +361,12 @@ document.addEventListener("DOMContentLoaded", () => {
       gsap.set(".info-box-card", { y: 60, scale: 0.95, opacity: 0 });
     }
 
-    // Planner page specific elements initial states
-    if (document.querySelector("#planner-main")) {
-      gsap.set(".planner-estimator-card", { y: 60, scale: 0.95, opacity: 0 });
+    // 404 page specific elements initial states
+    if (document.querySelector("#error-404-main")) {
+      gsap.set("#error-404-main .contact-card-glass", { y: 60, scale: 0.95, opacity: 0 });
     }
+
+
 
     // Setup ScrollTrigger animations for all other sections
     setupSectionScrollAnimation("#services", "#services-badge", "#services-heading", "#services-paragraph", ".services-large-card");
@@ -324,9 +389,11 @@ document.addEventListener("DOMContentLoaded", () => {
       setupSectionScrollAnimation(".info-boxes-section", null, null, null, ".info-box-card");
     }
 
-    if (document.querySelector("#planner-main")) {
-      setupSectionScrollAnimation("#planner-main", "#hero-badge", "#hero-heading", "#hero-paragraph", ".planner-estimator-card");
+    if (document.querySelector("#error-404-main")) {
+      setupSectionScrollAnimation("#error-404-main", "#error-badge", "#error-heading", "#error-paragraph", "#error-404-main .contact-card-glass");
     }
+
+
 
     // Setup stats counter animation
     setupStatsCounterAnimation();
@@ -365,7 +432,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (hasVisited) {
     preloader.style.display = "none";
     document.body.classList.remove("loading");
-    
+
     // Play page entry animation only on desktop
     if (isDesktop) {
       playEntryAnimation();
@@ -379,7 +446,7 @@ document.addEventListener("DOMContentLoaded", () => {
           preloader.style.display = "none";
         }
         document.body.classList.remove("loading");
-        
+
         // Save visit to sessionStorage
         sessionStorage.setItem("preloader_loaded", "true");
 
@@ -392,7 +459,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 1. Initial configuration
     gsap.set(letters, { opacity: 0, y: 20 });
-    
+
     // 2. Animate brand letters rising & fading in
     loadTl.to(letters, {
       opacity: 1,
@@ -445,13 +512,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Handle smooth scrolling for all anchor links using Lenis (replaces CSS smooth scrolling which glitches ScrollTrigger)
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener("click", function(e) {
+    anchor.addEventListener("click", function (e) {
       const targetId = this.getAttribute("href");
       if (targetId === "#") return;
       const targetEl = document.querySelector(targetId);
       if (targetEl) {
         e.preventDefault();
-        
+
         // Let's close Bootstrap offcanvas drawer on mobile if open
         const offcanvasEl = document.getElementById('navbarOffcanvas');
         if (offcanvasEl) {
@@ -460,7 +527,7 @@ document.addEventListener("DOMContentLoaded", () => {
             offcanvasInstance.hide();
           }
         }
-        
+
         // Scroll using Lenis with navbar offset
         if (window.lenis) {
           window.lenis.scrollTo(targetEl, {
@@ -580,9 +647,9 @@ mm.add("(min-width: 992px)", () => {
   gsap.set(".timeline-item:first-child", { opacity: 1 });
   gsap.set(".timeline-item:first-child .timeline-number", { color: "#b080ff" });
   gsap.set(".timeline-item:first-child .timeline-label", { color: "#ffffff" });
-  gsap.set(".timeline-item:first-child .timeline-dot", { 
-    backgroundColor: "#b080ff", 
-    boxShadow: "0 0 8px #b080ff, 0 0 15px rgba(176, 128, 255, 0.6)" 
+  gsap.set(".timeline-item:first-child .timeline-dot", {
+    backgroundColor: "#b080ff",
+    boxShadow: "0 0 8px #b080ff, 0 0 15px rgba(176, 128, 255, 0.6)"
   });
 
   // Create ScrollTrigger timeline
@@ -601,7 +668,7 @@ mm.add("(min-width: 992px)", () => {
 
   // Build timeline transitions for step 1 to 4
   const totalSteps = processCards.length;
-  
+
   // Transition steps
   for (let i = 1; i < totalSteps; i++) {
     const prevCard = processCards[i - 1];
@@ -629,10 +696,10 @@ mm.add("(min-width: 992px)", () => {
     tl.to(nextTimeline, { opacity: 1, duration: 0.4 }, labelName);
     tl.to(nextTimeline.querySelector(".timeline-number"), { color: "#b080ff", duration: 0.4 }, labelName);
     tl.to(nextTimeline.querySelector(".timeline-label"), { color: "#ffffff", duration: 0.4 }, labelName);
-    tl.to(nextTimeline.querySelector(".timeline-dot"), { 
-      backgroundColor: "#b080ff", 
-      boxShadow: "0 0 8px #b080ff, 0 0 15px rgba(176, 128, 255, 0.6)", 
-      duration: 0.4 
+    tl.to(nextTimeline.querySelector(".timeline-dot"), {
+      backgroundColor: "#b080ff",
+      boxShadow: "0 0 8px #b080ff, 0 0 15px rgba(176, 128, 255, 0.6)",
+      duration: 0.4
     }, labelName);
   }
 
@@ -643,7 +710,7 @@ mm.add("(min-width: 992px)", () => {
       const end = tl.scrollTrigger.end;
       const scrollRange = end - start;
       const scrollPos = start + (scrollRange / (totalSteps - 1)) * index + 5; // Add offset to guarantee trigger is hit
-      
+
       window.scrollTo({
         top: scrollPos,
         behavior: "smooth"
@@ -651,57 +718,12 @@ mm.add("(min-width: 992px)", () => {
     });
   });
 
-  // Planner Section: Scroll-driven step transitions (pins estimator card on the right)
-  const plannerStepsWrapper = document.querySelector(".planner-steps-wrapper");
-  const plannerCards = gsap.utils.toArray(".planner-step-card");
-  
-  if (plannerStepsWrapper && plannerCards.length > 0) {
-    // Set initial stacked states
-    gsap.set(".planner-step-card:not(:first-child)", { opacity: 0, y: 60, pointerEvents: "none" });
-    gsap.set(".planner-step-card:first-child", { opacity: 1, y: 0, pointerEvents: "auto" });
 
-    const plannerTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#planner-main",
-        start: "top top+=110", // Pin when section reaches navbar top offset
-        end: "+=1500",         // Duration of scroll pin
-        pin: true,             // Pin entire section containing both columns
-        scrub: true,           // Link animation to scroll position
-        invalidateOnRefresh: true,
-        preventOverlaps: true,
-        fastScrollEnd: true
-      }
-    });
-
-    const totalSteps = plannerCards.length;
-    for (let i = 1; i < totalSteps; i++) {
-      const prevCard = plannerCards[i - 1];
-      const nextCard = plannerCards[i];
-      const labelName = `step-${i}`;
-
-      // Fade out and translate up the previous step card
-      plannerTl.to(prevCard, {
-        opacity: 0,
-        y: -60,
-        pointerEvents: "none",
-        duration: 0.5
-      }, labelName);
-
-      // Fade in and translate to normal the next step card
-      plannerTl.to(nextCard, {
-        opacity: 1,
-        y: 0,
-        pointerEvents: "auto",
-        duration: 0.8
-      }, `${labelName}+=0.2`);
-    }
-  }
 });
 
 mm.add("(max-width: 991.98px)", () => {
   // Mobile / Tablet: Clear any leftover desktop inline styles from GSAP
   gsap.set(".process-card", { clearProps: "all" });
-  gsap.set([".planner-step-card", ".planner-steps-wrapper", ".planner-estimator-card"], { clearProps: "all" });
   gsap.set(".timeline-item", { clearProps: "all" });
   gsap.set(".timeline-number", { clearProps: "all" });
   gsap.set(".timeline-label", { clearProps: "all" });
@@ -712,7 +734,7 @@ mm.add("(max-width: 991.98px)", () => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const step = entry.target.getAttribute("data-step");
-        
+
         const currentStepNum = parseInt(step);
         timelineItems.forEach(item => {
           const itemStepNum = parseInt(item.getAttribute("data-step"));
@@ -736,7 +758,7 @@ mm.add("(max-width: 991.98px)", () => {
 
   // Support mobile timeline navigation clicks
   timelineItems.forEach(item => {
-    item.addEventListener("click", function() {
+    item.addEventListener("click", function () {
       const step = this.getAttribute("data-step");
       const targetCard = document.getElementById(`process-card-${step}`);
       if (targetCard) {
@@ -817,7 +839,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Selectors for interactive hover elements to expand the cursor
-  const hoverSelectors = "a, button, input[type='submit'], .filter-btn, .faq-accordion-header, .services-large-card, .industry-card, .portfolio-large-card, .portfolio-grid-card, .info-box-card, .contact-card-glass, .process-timeline .timeline-item, .planner-service-card, .form-glass-checkbox-row, .form-glass-range";
+  const hoverSelectors = "a, button, input[type='submit'], .filter-btn, .faq-accordion-header, .services-large-card, .industry-card, .portfolio-large-card, .portfolio-grid-card, .info-box-card, .contact-card-glass, .process-timeline .timeline-item";
 
   // Event-delegated listeners to scale cursor components on hover
   document.addEventListener("mouseover", (e) => {
@@ -832,6 +854,138 @@ document.addEventListener("DOMContentLoaded", () => {
       follower.classList.remove("hovering");
       dot.classList.remove("hovering");
     }
+  });
+
+  // ==========================================
+  // Web3Forms AJAX Form Submissions Handlers
+  // ==========================================
+
+  // 1. Contact / Inquiry Forms
+  const contactForms = document.querySelectorAll(".js-contact-form");
+  contactForms.forEach(form => {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === "YOUR_ACCESS_KEY_HERE") {
+        showToast("Configuration Error", "Please configure your Web3Forms Access Key in process.js", "error");
+        return;
+      }
+
+      // Save submit button content and disable it
+      const submitBtn = form.querySelector('[type="submit"]');
+      let originalBtnContent = "";
+      if (submitBtn) {
+        originalBtnContent = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<span class="aura-btn-spinner">✦</span> Sending...';
+        submitBtn.disabled = true;
+      }
+
+      const formData = new FormData(form);
+      formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+
+      const isIndexPage = window.location.pathname.endsWith("index.html") || window.location.pathname.endsWith("/") || window.location.pathname === "";
+      const subject = form.querySelector('[name="subject"]')?.value || (isIndexPage ? "Start a Project - Homepage Inquiry" : "New Studio Inquiry");
+      formData.append("subject", subject);
+      formData.append("from_name", "AURA Studio Client");
+
+      const loadingToast = showToast("Sending...", "Forwarding your inquiry to our studio...", "info");
+
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      })
+        .then(async (response) => {
+          loadingToast.classList.remove("show");
+          setTimeout(() => loadingToast.remove(), 400);
+
+          if (submitBtn) {
+            submitBtn.innerHTML = originalBtnContent;
+            submitBtn.disabled = false;
+          }
+
+          if (response.ok) {
+            showToast("Success!", "Thank you! Your message has been sent successfully. Our team will contact you within 24 hours.", "success");
+            form.reset();
+          } else {
+            const json = await response.json();
+            showToast("Failed to Send", json.message || "Something went wrong. Please try again later.", "error");
+          }
+        })
+        .catch((err) => {
+          loadingToast.classList.remove("show");
+          setTimeout(() => loadingToast.remove(), 400);
+
+          if (submitBtn) {
+            submitBtn.innerHTML = originalBtnContent;
+            submitBtn.disabled = false;
+          }
+
+          showToast("Error", "Network connection error. Please check your connectivity and try again.", "error");
+        });
+    });
+  });
+
+  // 2. Newsletter Subscription Forms
+  const newsletterForms = document.querySelectorAll(".js-newsletter-form");
+  newsletterForms.forEach(form => {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === "YOUR_ACCESS_KEY_HERE") {
+        showToast("Configuration Error", "Please configure your Web3Forms Access Key in process.js", "error");
+        return;
+      }
+
+      // Save submit button content and disable it
+      const submitBtn = form.querySelector('[type="submit"]');
+      let originalBtnContent = "";
+      if (submitBtn) {
+        originalBtnContent = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm text-info" role="status" aria-hidden="true" style="width: 1rem; height: 1rem; border-width: 0.15em;"></span>';
+        submitBtn.disabled = true;
+      }
+
+      const formData = new FormData(form);
+      formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+      formData.append("subject", "New Newsletter Subscription");
+      formData.append("from_name", "AURA Studio Newsletter");
+      formData.append("message", `New subscriber: ${formData.get("email")} has subscribed to the AURA Studio newsletter.`);
+
+      const loadingToast = showToast("Subscribing...", "Adding your email to our newsletter list...", "info");
+
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      })
+        .then(async (response) => {
+          loadingToast.classList.remove("show");
+          setTimeout(() => loadingToast.remove(), 400);
+
+          if (submitBtn) {
+            submitBtn.innerHTML = originalBtnContent;
+            submitBtn.disabled = false;
+          }
+
+          if (response.ok) {
+            showToast("Subscribed!", "Thank you for subscribing to AURA Studio newsletter!", "success");
+            form.reset();
+          } else {
+            const json = await response.json();
+            showToast("Subscription Failed", json.message || "Something went wrong. Please try again later.", "error");
+          }
+        })
+        .catch((err) => {
+          loadingToast.classList.remove("show");
+          setTimeout(() => loadingToast.remove(), 400);
+
+          if (submitBtn) {
+            submitBtn.innerHTML = originalBtnContent;
+            submitBtn.disabled = false;
+          }
+
+          showToast("Error", "Network connection error. Please try again.", "error");
+        });
+    });
   });
 });
 
