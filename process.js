@@ -34,15 +34,15 @@ if (window.innerWidth >= 992) {
 // Toast Notification Utility Function
 // ==========================================
 function showToast(title, message, type = "info") {
-  let container = document.getElementById("aura-toast-container");
+  let container = document.getElementById("ciz-toast-container");
   if (!container) {
     container = document.createElement("div");
-    container.id = "aura-toast-container";
+    container.id = "ciz-toast-container";
     document.body.appendChild(container);
   }
 
   const toast = document.createElement("div");
-  toast.className = `aura-toast ${type}`;
+  toast.className = `ciz-toast ${type}`;
 
   let iconHtml = "✦";
   if (type === "success") {
@@ -50,16 +50,16 @@ function showToast(title, message, type = "info") {
   } else if (type === "error") {
     iconHtml = '<i class="bi bi-exclamation-triangle-fill"></i>';
   } else if (type === "info") {
-    iconHtml = '<span class="aura-toast-spinner">✦</span>';
+    iconHtml = '<span class="ciz-toast-spinner">✦</span>';
   }
 
   toast.innerHTML = `
-    <div class="aura-toast-icon">${iconHtml}</div>
-    <div class="aura-toast-content">
-      <div class="aura-toast-title">${title}</div>
-      <div class="aura-toast-message">${message}</div>
+    <div class="ciz-toast-icon">${iconHtml}</div>
+    <div class="ciz-toast-content">
+      <div class="ciz-toast-title">${title}</div>
+      <div class="ciz-toast-message">${message}</div>
     </div>
-    <button class="aura-toast-close" aria-label="Close">&times;</button>
+    <button class="ciz-toast-close" aria-label="Close">&times;</button>
   `;
 
   container.appendChild(toast);
@@ -68,7 +68,7 @@ function showToast(title, message, type = "info") {
     toast.classList.add("show");
   });
 
-  const closeBtn = toast.querySelector(".aura-toast-close");
+  const closeBtn = toast.querySelector(".ciz-toast-close");
   closeBtn.addEventListener("click", () => {
     toast.classList.remove("show");
     setTimeout(() => toast.remove(), 400);
@@ -612,7 +612,7 @@ let mm = gsap.matchMedia();
 const timelineItems = gsap.utils.toArray(".timeline-item");
 const processCards = gsap.utils.toArray(".process-card");
 
-mm.add("(min-width: 992px)", () => {
+mm.add("(min-width: 992px) and (orientation: landscape)", () => {
   // Services Section: Scroll-driven horizontal scroll
   const servicesTrack = document.querySelector(".services-track");
   const servicesContainer = document.querySelector(".services-scroll-container");
@@ -721,7 +721,7 @@ mm.add("(min-width: 992px)", () => {
 
 });
 
-mm.add("(max-width: 991.98px)", () => {
+mm.add("(max-width: 991.98px), (orientation: portrait)", () => {
   // Mobile / Tablet: Clear any leftover desktop inline styles from GSAP
   gsap.set(".process-card", { clearProps: "all" });
   gsap.set(".timeline-item", { clearProps: "all" });
@@ -876,7 +876,7 @@ document.addEventListener("DOMContentLoaded", () => {
       let originalBtnContent = "";
       if (submitBtn) {
         originalBtnContent = submitBtn.innerHTML;
-        submitBtn.innerHTML = '<span class="aura-btn-spinner">✦</span> Sending...';
+        submitBtn.innerHTML = '<span class="ciz-btn-spinner">✦</span> Sending...';
         submitBtn.disabled = true;
       }
 
@@ -886,7 +886,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const isIndexPage = window.location.pathname.endsWith("index.html") || window.location.pathname.endsWith("/") || window.location.pathname === "";
       const subject = form.querySelector('[name="subject"]')?.value || (isIndexPage ? "Start a Project - Homepage Inquiry" : "New Studio Inquiry");
       formData.append("subject", subject);
-      formData.append("from_name", "AURA Studio Client");
+      formData.append("from_name", "CIZ Studio Client");
 
       const loadingToast = showToast("Sending...", "Forwarding your inquiry to our studio...", "info");
 
@@ -948,8 +948,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const formData = new FormData(form);
       formData.append("access_key", WEB3FORMS_ACCESS_KEY);
       formData.append("subject", "New Newsletter Subscription");
-      formData.append("from_name", "AURA Studio Newsletter");
-      formData.append("message", `New subscriber: ${formData.get("email")} has subscribed to the AURA Studio newsletter.`);
+      formData.append("from_name", "CIZ Studio Newsletter");
+      formData.append("message", `New subscriber: ${formData.get("email")} has subscribed to the CIZ Studio newsletter.`);
 
       const loadingToast = showToast("Subscribing...", "Adding your email to our newsletter list...", "info");
 
@@ -967,7 +967,7 @@ document.addEventListener("DOMContentLoaded", () => {
           }
 
           if (response.ok) {
-            showToast("Subscribed!", "Thank you for subscribing to AURA Studio newsletter!", "success");
+            showToast("Subscribed!", "Thank you for subscribing to CIZ Studio newsletter!", "success");
             form.reset();
           } else {
             const json = await response.json();

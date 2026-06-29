@@ -578,6 +578,24 @@ body.offcanvas-open {
   }
 }
 
+@media (max-width: 575.98px) {
+  .navbar-wrapper {
+    top: 15px;
+    padding: 0 16px;
+  }
+
+  #hero-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 290px;
+    gap: 12px !important;
+  }
+
+  #hero-actions .btn {
+    width: 100% !important;
+  }
+}
+
 /* Services Horizontal Scroll layout */
 .services-scroll-container {
   width: 100%;
@@ -657,7 +675,7 @@ body.offcanvas-open {
 }
 
 /* Responsive adjustments for desktop */
-@media (min-width: 992px) {
+@media (min-width: 992px) and (orientation: landscape) {
   #services {
     height: 100vh;
     min-height: 750px;
@@ -880,7 +898,16 @@ body.offcanvas-open {
 }
 
 /* Responsive rules for Process Section */
-@media (max-width: 991.98px) {
+@media (max-width: 991.98px), (orientation: portrait) {
+  .content-section {
+    padding: 40px 0;
+  }
+
+  #home.content-section {
+    padding-top: 135px !important;
+    padding-bottom: 15px !important;
+  }
+
   .process-sticky-left {
     position: relative;
     top: 0;
@@ -931,7 +958,7 @@ body.offcanvas-open {
 }
 
 /* Desktop Pinning Stacking Layout */
-@media (min-width: 992px) {
+@media (min-width: 992px) and (orientation: landscape) {
   .process-cards {
     position: relative;
     height: 480px;
@@ -2941,9 +2968,9 @@ body.loading {
 }
 
 /* ==========================================
-   AURA Premium Glassmorphic Toast Notifications
+   CIZ Premium Glassmorphic Toast Notifications
    ========================================== */
-#aura-toast-container {
+#ciz-toast-container {
   position: fixed;
   top: 50%;
   left: 50%;
@@ -2959,7 +2986,7 @@ body.loading {
   justify-content: center;
 }
 
-.aura-toast {
+.ciz-toast {
   pointer-events: auto;
   background: rgba(15, 15, 25, 0.82);
   backdrop-filter: blur(25px);
@@ -2976,12 +3003,12 @@ body.loading {
   transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.aura-toast.show {
+.ciz-toast.show {
   transform: scale(1) translateY(0);
   opacity: 1;
 }
 
-.aura-toast-icon {
+.ciz-toast-icon {
   font-size: 1.25rem;
   display: flex;
   align-items: center;
@@ -2989,24 +3016,24 @@ body.loading {
   margin-top: 2px;
 }
 
-.aura-toast-content {
+.ciz-toast-content {
   flex-grow: 1;
 }
 
-.aura-toast-title {
+.ciz-toast-title {
   font-weight: 700;
   font-size: 0.95rem;
   color: #ffffff;
   margin-bottom: 4px;
 }
 
-.aura-toast-message {
+.ciz-toast-message {
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.7);
   line-height: 1.4;
 }
 
-.aura-toast-close {
+.ciz-toast-close {
   background: transparent;
   border: none;
   color: rgba(255, 255, 255, 0.4);
@@ -3018,59 +3045,59 @@ body.loading {
   margin-top: 2px;
 }
 
-.aura-toast-close:hover {
+.ciz-toast-close:hover {
   color: #ffffff;
 }
 
 /* Success Variant */
-.aura-toast.success {
+.ciz-toast.success {
   border-left: 4px solid #10b981;
   box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15), 0 10px 20px rgba(0, 0, 0, 0.3);
 }
-.aura-toast.success .aura-toast-icon {
+.ciz-toast.success .ciz-toast-icon {
   color: #10b981;
 }
 
 /* Error Variant */
-.aura-toast.error {
+.ciz-toast.error {
   border-left: 4px solid #ef4444;
   box-shadow: 0 20px 40px rgba(239, 68, 68, 0.15), 0 10px 20px rgba(0, 0, 0, 0.3);
 }
-.aura-toast.error .aura-toast-icon {
+.ciz-toast.error .ciz-toast-icon {
   color: #ef4444;
 }
 
 /* Info / Loading Variant */
-.aura-toast.info {
+.ciz-toast.info {
   border-left: 4px solid #00f2fe;
   box-shadow: 0 20px 40px rgba(0, 242, 254, 0.15), 0 10px 20px rgba(0, 0, 0, 0.3);
 }
-.aura-toast.info .aura-toast-icon {
+.ciz-toast.info .ciz-toast-icon {
   color: #00f2fe;
 }
 
-/* Spinner for AURA centered toast notifications (loading state) */
-.aura-toast-spinner {
+/* Spinner for CIZ centered toast notifications (loading state) */
+.ciz-toast-spinner {
   display: inline-block;
   font-size: 1.35rem;
   color: #00f2fe;
-  animation: aura-spin 1.5s infinite linear;
+  animation: ciz-spin 1.5s infinite linear;
   text-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
   line-height: 1;
 }
 
-/* Spinner for AURA buttons on click */
-.aura-btn-spinner {
+/* Spinner for CIZ buttons on click */
+.ciz-btn-spinner {
   display: inline-block;
   font-size: 1.1rem;
   color: inherit;
-  animation: aura-spin 1.5s infinite linear;
+  animation: ciz-spin 1.5s infinite linear;
   margin-right: 8px;
   line-height: 1;
   vertical-align: middle;
 }
 
-@keyframes aura-spin {
+@keyframes ciz-spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
