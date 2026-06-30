@@ -384,9 +384,6 @@ body.offcanvas-open {
   letter-spacing: -1.5px;
   line-height: 1.15;
   color: #ffffff !important;
-  background: linear-gradient(180deg, #ffffff 0%, #a3a3c2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   text-shadow: 0 4px 30px rgba(255, 255, 255, 0.15);
   margin-bottom: 24px !important;
 }
@@ -398,6 +395,7 @@ body.offcanvas-open {
   margin-left: auto;
   margin-right: auto;
   line-height: 1.8;
+  color: #ffffff !important;
 }
 
 /* Hero Action Buttons (No Hover Effects, Rounded Pills, matching outline weight) */
@@ -1771,13 +1769,13 @@ body.loading .bg-visual-orbs {
   color: inherit !important;
 }
 
-/* Apply gradient text properties directly to split characters instead of inheritance */
+/* Keep hero title characters solid white, not a gradient */
 .hero-title .split-char {
-  background: linear-gradient(180deg, #ffffff 0%, #a3a3c2 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: initial !important;
+  color: #ffffff !important;
   display: inline-block;
 }
 
@@ -3136,4 +3134,12 @@ body.loading .bg-visual-orbs {
 @keyframes ciz-spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+
+/* Section description paragraphs solid white color */
+#services-paragraph,
+#process-paragraph,
+#industries-paragraph,
+#about p.fs-5 {
+  color: #ffffff !important;
 }
