@@ -375,6 +375,27 @@ body.offcanvas-open {
   min-height: auto !important;
   padding-top: 160px !important;
   padding-bottom: 40px !important;
+  position: relative;
+  overflow: hidden;
+}
+
+#home .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Hero background video style */
+.hero-bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.28; /* Lighter opacity for more visibility */
+  filter: saturate(0.8) blur(1px); /* Premium aesthetic touch */
 }
 
 /* Hero Title with modern typography and linear gradient text fill */
@@ -637,6 +658,11 @@ body.offcanvas-open {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.services-large-card:hover .card-img-left {
+  transform: scale(1.08);
 }
 
 .card-content-right {
@@ -844,6 +870,11 @@ body.offcanvas-open {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.process-card:hover .process-card-img {
+  transform: scale(1.08);
 }
 
 /* Right Content Area (Fully left-aligned) */
@@ -1168,7 +1199,7 @@ body.offcanvas-open {
 
 @media (min-width: 992px) {
   .portfolio-large-card:hover .portfolio-img {
-    transform: scale(1.04);
+    transform: scale(1.08);
   }
 }
 

@@ -311,6 +311,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Set initial invisible states immediately on load to prevent any flash of content
     gsap.set("#custom-glass-nav", { y: -400, opacity: 0 });
+    gsap.set(".hero-bg-video", { opacity: 0 });
 
     // Hero section initial states
     gsap.set("#hero-badge", { scale: 0.8, opacity: 0 });
@@ -567,6 +568,13 @@ function playEntryAnimation() {
     duration: 0.7,
     ease: "bounce.out"
   });
+
+  // Fade in background video after navbar starts appearing
+  entryTl.to(".hero-bg-video", {
+    opacity: 0.28,
+    duration: 1.5,
+    ease: "power2.out"
+  }, "-=0.35");
 
   // 2. Pop hero badge
   entryTl.to("#hero-badge", {
