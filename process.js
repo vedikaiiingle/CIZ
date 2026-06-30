@@ -506,7 +506,10 @@ document.addEventListener("DOMContentLoaded", () => {
     loadTl.to(preloader, {
       yPercent: -100,
       duration: 0.75,
-      ease: "power3.inOut"
+      ease: "power3.inOut",
+      onStart: () => {
+        document.body.classList.remove("loading");
+      }
     }, "-=0.2");
   }
 
@@ -988,4 +991,91 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+// ==========================================
+// Portfolio Carousel Cards Height Equalizer
+// ==========================================
+function equalizePortfolioLargeCards() {
+  const cards = document.querySelectorAll('.portfolio-large-card');
+  if (cards.length === 0) return;
+
+  // 1. Reset heights to allow natural content height calculation
+  cards.forEach(card => {
+    card.style.height = 'auto';
+    const row = card.querySelector('.row');
+    if (row) {
+      row.style.height = 'auto';
+    }
+    const content = card.querySelector('.portfolio-content-wrapper');
+    if (content) {
+      content.style.height = 'auto';
+    }
+  });
+
+  // 2. Temporarily display all carousel items to measure their natural height.
+  // In Bootstrap Carousel, inactive items are display: none, which gives offsetHeight = 0.
+  const carouselItems = document.querySelectorAll('#portfolioCarousel .carousel-item');
+  const originalStyles = [];
+
+  carouselItems.forEach(item => {
+    originalStyles.push({
+      element: item,
+      display: item.style.display,
+      position: item.style.position,
+      visibility: item.style.visibility,
+      opacity: item.style.opacity
+    });
+
+    // Force visible for measurement without rendering on screen
+    item.style.setProperty('display', 'block', 'important');
+    item.style.position = 'absolute';
+    item.style.visibility = 'hidden';
+    item.style.opacity = '0';
+  });
+
+  // 3. Find the maximum height
+  let maxHeight = 0;
+  cards.forEach(card => {
+    const height = card.offsetHeight;
+    if (height > maxHeight) {
+      maxHeight = height;
+    }
+  });
+
+  // 4. Restore original styles
+  originalStyles.forEach(style => {
+    style.element.style.display = style.display;
+    style.element.style.position = style.position;
+    style.element.style.visibility = style.visibility;
+    style.element.style.opacity = style.opacity;
+  });
+
+  // 5. Apply the maximum height to all cards
+  const isDesktop = window.innerWidth >= 992;
+  const baseMinHeight = isDesktop ? 400 : 0; // Maintain premium size on desktop
+  const targetHeight = Math.max(maxHeight, baseMinHeight);
+
+  cards.forEach(card => {
+    card.style.height = targetHeight + 'px';
+    const row = card.querySelector('.row');
+    if (row) {
+      row.style.height = '100%';
+    }
+    const content = card.querySelector('.portfolio-content-wrapper');
+    if (content) {
+      content.style.height = '100%';
+    }
+  });
+
+  // 6. Refresh ScrollTrigger because changing card heights shifts content layout below it!
+  if (window.ScrollTrigger) {
+    ScrollTrigger.refresh();
+  }
+}
+
+// Register event listeners
+document.addEventListener('DOMContentLoaded', equalizePortfolioLargeCards);
+window.addEventListener('load', equalizePortfolioLargeCards);
+window.addEventListener('resize', equalizePortfolioLargeCards);
+
 
