@@ -190,8 +190,8 @@
                 </div>
                 <h4 class="info-box-title">Our Office</h4>
                 <p class="info-box-content">
-                  100 Van Ness Ave,<br>
-                  San Francisco, CA 94102
+                  Shrinand Residency,<br>
+                  Ramol, Ahmedabad, India
                 </p>
               </div>
             </div>
@@ -218,8 +218,8 @@
                 </div>
                 <h4 class="info-box-title">Email Address</h4>
                 <p class="info-box-content">
-                  <a href="mailto:hello@cizstudio.com" class="info-box-link">hello@cizstudio.com</a><br>
-                  <a href="mailto:support@cizstudio.com" class="info-box-link">support@cizstudio.com</a>
+                  <a href="mailto:vdkingle11@gmail.com" class="info-box-link">vdkingle11@gmail.com</a><br>
+                  <a href="mailto:shraddhachauhan1807@gmail.com" class="info-box-link">shraddhachauhan1807@gmail.com</a>
                 </p>
               </div>
             </div>
@@ -354,13 +354,13 @@
 
     // Initialize Leaflet Map
     document.addEventListener("DOMContentLoaded", () => {
-      // Coordinates for San Francisco City Hall
-      const sfCoords = [37.7749, -122.4194]; 
+      // Coordinates for Shrinand Residency, Ramol, Ahmedabad, India
+      const locationCoords = [22.9795, 72.6581]; 
       
       const map = L.map('contact-map', {
         scrollWheelZoom: true, // Enable zooming with scroll wheel directly
         zoomControl: true
-      }).setView(sfCoords, 14);
+      }).setView(locationCoords, 15);
 
       // Add Standard OpenStreetMap tile layer (normal colorful theme mapping)
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -376,9 +376,9 @@
         iconAnchor: [15, 15]
       });
 
-      L.marker(sfCoords, { icon: customIcon })
+      L.marker(locationCoords, { icon: customIcon })
         .addTo(map)
-        .bindPopup('<b style="color: #ffffff;">CIZ Studio HQ</b><br><span style="color: #bbbbbb;">100 Van Ness Ave, SF</span>')
+        .bindPopup('<b style="color: #ffffff;">Shrinand Residency</b><br><span style="color: #cccccc;">Ramol, Ahmedabad, India</span>')
         .openPopup();
     });
   </script>
