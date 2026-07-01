@@ -395,7 +395,6 @@ body.offcanvas-open {
   z-index: 1;
   pointer-events: none;
   opacity: 0.28; /* Lighter opacity for more visibility */
-  filter: saturate(0.8) blur(1px); /* Premium aesthetic touch */
 }
 
 /* Hero Title with modern typography and linear gradient text fill */
@@ -565,14 +564,16 @@ body.offcanvas-open {
     padding: 24px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 20px;
     height: calc(100% - 60px);
+    overflow-y: auto;
   }
 
   .navbar-nav {
     flex-direction: column;
     width: 100%;
-    margin-bottom: 30px;
+    margin-bottom: 0;
   }
 
   .navbar-custom .navbar-nav .nav-link {
@@ -590,10 +591,14 @@ body.offcanvas-open {
     transform: none;
   }
 
+  #nav-cta-wrapper {
+    width: 100%;
+    margin-top: 10px;
+  }
+
   .btn-contact {
     width: 100%;
-    margin-top: auto;
-    /* Push contact button to the bottom of the drawer */
+    margin-top: 0;
   }
 }
 

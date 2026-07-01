@@ -273,33 +273,32 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Split headings text into letters before starting animations
-  splitTextIntoLetters("#hero-heading");
-  splitTextIntoLetters("#services-heading");
-  splitTextIntoLetters("#process-heading");
-  splitTextIntoLetters("#industries-heading");
-  splitTextIntoLetters(".portfolio-section-title");
-  splitTextIntoLetters("#about h2.leading-tight");
-  splitTextIntoLetters("#hero-paragraph");
-
-  // Split section paragraphs into letters as well
-  splitTextIntoLetters("#services-paragraph");
-  splitTextIntoLetters("#process-paragraph");
-  splitTextIntoLetters("#industries-paragraph");
-  splitTextIntoLetters("#about .text-secondary.fs-5");
-  splitTextIntoLetters("#error-heading");
-  splitTextIntoLetters("#error-paragraph");
-
-  // Split button texts for hover animation
-  splitTextIntoLetters(".btn-contact");
-  splitTextIntoLetters(".btn-hero-primary");
-  splitTextIntoLetters(".btn-hero-secondary");
-  splitTextIntoLetters(".btn-view-project");
-  splitTextIntoLetters(".btn-submit-contact");
-
   const isDesktop = window.innerWidth >= 992;
 
   if (isDesktop) {
+    // Split headings text into letters before starting animations
+    splitTextIntoLetters("#hero-heading");
+    splitTextIntoLetters("#services-heading");
+    splitTextIntoLetters("#process-heading");
+    splitTextIntoLetters("#industries-heading");
+    splitTextIntoLetters(".portfolio-section-title");
+    splitTextIntoLetters("#about h2.leading-tight");
+    splitTextIntoLetters("#hero-paragraph");
+
+    // Split section paragraphs into letters as well
+    splitTextIntoLetters("#services-paragraph");
+    splitTextIntoLetters("#process-paragraph");
+    splitTextIntoLetters("#industries-paragraph");
+    splitTextIntoLetters("#about .text-secondary.fs-5");
+    splitTextIntoLetters("#error-heading");
+    splitTextIntoLetters("#error-paragraph");
+
+    // Split button texts for hover animation
+    splitTextIntoLetters(".btn-contact");
+    splitTextIntoLetters(".btn-hero-primary");
+    splitTextIntoLetters(".btn-hero-secondary");
+    splitTextIntoLetters(".btn-view-project");
+    splitTextIntoLetters(".btn-submit-contact");
     // Make split text containers visible (their characters are hidden individually by inline styles)
     const splitContainers = [
       "#hero-heading", "#services-heading", "#process-heading", "#industries-heading",
@@ -821,23 +820,42 @@ document.addEventListener("DOMContentLoaded", () => {
   const setDotX = gsap.quickSetter(dot, "x", "px");
   const setDotY = gsap.quickSetter(dot, "y", "px");
 
+  let mouse = { x: 0, y: 0 };
+  let followerPos = { x: 0, y: 0 };
+  let hasMoved = false;
+
   // Track position
   window.addEventListener("mousemove", (e) => {
-    // Show cursor on first movement
-    gsap.set([follower, dot], { opacity: 1 });
+    if (!hasMoved) {
+      // Show cursor on first movement
+      gsap.set([follower, dot], { opacity: 1 });
+      followerPos.x = e.clientX;
+      followerPos.y = e.clientY;
+      hasMoved = true;
+    }
+
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
 
     // Move inner dot instantly
-    setDotX(e.clientX);
-    setDotY(e.clientY);
+    setDotX(mouse.x);
+    setDotY(mouse.y);
+  });
 
-    // Move outer follower with smooth inertia lag
-    gsap.to(follower, {
-      x: e.clientX,
-      y: e.clientY,
-      duration: 0.35,
-      ease: "power2.out",
-      overwrite: "auto"
-    });
+  // Smoothly interpolate the outer follower on every animation frame (avoiding expensive tweens on mousemove)
+  gsap.ticker.add(() => {
+    if (!hasMoved) return;
+
+    // Linearly interpolate the follower position towards the mouse position
+    // Delta ratio adjusts the interpolation speed based on device refresh rate (e.g. 60Hz vs 120Hz)
+    const ease = 0.15;
+    const dt = 1.0 - Math.pow(1.0 - ease, gsap.ticker.deltaRatio());
+    
+    followerPos.x += (mouse.x - followerPos.x) * dt;
+    followerPos.y += (mouse.y - followerPos.y) * dt;
+
+    setFollowerX(followerPos.x);
+    setFollowerY(followerPos.y);
   });
 
   // Fade out cursor when mouse leaves the window, restore on return

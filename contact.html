@@ -84,7 +84,7 @@
                 <a class="nav-link" href="index.html#services" id="nav-link-services">Services</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="index.html#about" id="nav-link-about">About Us</a>
+                <a class="nav-link" href="about.html" id="nav-link-about">About Us</a>
               </li>
             </ul>
 
@@ -352,8 +352,8 @@
       });
     });
 
-    // Initialize Leaflet Map
     document.addEventListener("DOMContentLoaded", () => {
+      // Initialize Leaflet Map
       // Coordinates for Shrinand Residency, Ramol, Ahmedabad, India
       const locationCoords = [22.9795, 72.6581]; 
       
@@ -380,6 +380,7 @@
         .addTo(map)
         .bindPopup('<b style="color: #ffffff;">Shrinand Residency</b><br><span style="color: #cccccc;">Ramol, Ahmedabad, India</span>')
         .openPopup();
+
     });
   </script>
 </body>
