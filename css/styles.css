@@ -182,7 +182,7 @@ html.preloader-bypass body.loading {
 }
 
 /* Floating Navbar Wrapper - Fixed position to remain visible at the top of the viewport */
-.navbar-wrapper {
+/* .navbar-wrapper {
   position: fixed;
   top: 25px;
   left: 0;
@@ -191,38 +191,38 @@ html.preloader-bypass body.loading {
   display: flex;
   justify-content: center;
   padding: 0 15px;
-}
+} */
 
 /* Prevent Bootstrap offcanvas from shifting page elements */
-body.offcanvas-open {
+/* body.offcanvas-open {
   padding-right: 0 !important;
-}
+} */
 
 /* Custom Responsive Navbar */
-.navbar-custom {
+/* .navbar-custom {
   position: relative;
   width: 100%;
   max-width: 1100px;
   border-radius: var(--border-radius-desktop);
   padding: 10px 24px !important;
-  background: transparent !important;
+  background: transparent !important; */
 
   /* Border outline configuration */
-  border: 1.5px solid transparent;
-  transition: all 0.45s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  /* border: 1.5px solid transparent;
+  transition: all 0.45s cubic-bezier(0.25, 0.8, 0.25, 1) !important; */
 
   /* Subtle static glow shadow around the transparent navbar */
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4), 0 0 12px rgba(255, 255, 255, 0.15);
-}
+  /* box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4), 0 0 12px rgba(255, 255, 255, 0.15);
+} */
 
-.navbar-custom.navbar-scrolled {
+/* .navbar-custom.navbar-scrolled {
   padding: 6px 20px !important;
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.65), 0 0 16px rgba(139, 92, 246, 0.15);
   border-color: rgba(255, 255, 255, 0.08);
-}
+} */
 
 /* Sibling element for background blur, preventing containing block layout bugs on mobile drawer */
-.navbar-glass-bg {
+/* .navbar-glass-bg {
   position: absolute;
   top: 0;
   left: 0;
@@ -234,9 +234,9 @@ body.offcanvas-open {
   -webkit-backdrop-filter: blur(16px) saturate(180%);
   z-index: -1;
   pointer-events: none;
-}
+} */
 
-.navbar-custom::before {
+/* .navbar-custom::before {
   content: '';
   position: absolute;
   top: -1.5px;
@@ -244,18 +244,18 @@ body.offcanvas-open {
   right: -1.5px;
   bottom: -1.5px;
   border-radius: inherit;
-  padding: 1.5px;
+  padding: 1.5px; */
   /* Grey and white gradient to stay clearly visible across the entire website */
-  background: linear-gradient(135deg, #666666 0%, #ffffff 50%, #666666 100%);
+  /* background: linear-gradient(135deg, #666666 0%, #ffffff 50%, #666666 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
   z-index: -1;
-}
+} */
 
 /* Brand Logo (No Hover Effect) */
-.navbar-custom .navbar-brand {
+/* .navbar-custom .navbar-brand {
   font-weight: 700;
   font-size: 1.4rem;
   letter-spacing: 1.5px;
@@ -276,10 +276,10 @@ body.offcanvas-open {
   color: #00f2fe;
   font-size: 1.25rem;
   margin-right: 8px;
-}
+} */
 
 /* Navigation Links (Smooth hover, Active State Dot) */
-.navbar-custom .navbar-nav .nav-link {
+/* .navbar-custom .navbar-nav .nav-link {
   color: rgba(255, 255, 255, 0.65) !important;
   font-size: 0.95rem;
   font-weight: 500;
@@ -293,15 +293,15 @@ body.offcanvas-open {
   color: #ffffff !important;
   background: none !important;
   text-decoration: none !important;
-}
+} */
 
 /* Active State Styles */
-.navbar-custom .navbar-nav .nav-link.active {
+/* .navbar-custom .navbar-nav .nav-link.active {
   color: #ffffff !important;
-}
+} */
 
 /* Active State Dot Indicator */
-.navbar-custom .navbar-nav .nav-link.active::after {
+/* .navbar-custom .navbar-nav .nav-link.active::after {
   content: '';
   position: absolute;
   bottom: -4px;
@@ -311,7 +311,401 @@ body.offcanvas-open {
   height: 5px;
   background-color: var(--active-color);
   border-radius: 50%;
+} */
+
+
+    /* =========================
+   CARD NAVBAR
+========================= */
+
+.card-nav-container {
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 1150px);
+  z-index: 9999;
+  box-sizing: border-box;
 }
+
+.card-nav {
+  display: block;
+  height: 68px;
+  padding: 0;
+  background: rgba(8, 12, 28, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* top bar */
+.card-nav-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.75rem 0.65rem 1rem;
+  z-index: 5;
+}
+
+/* hamburger */
+.hamburger-menu {
+  height: 100%;
+  min-width: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.hamburger-line {
+  width: 28px;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.hamburger-menu.open .hamburger-line:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.hamburger-menu.open .hamburger-line:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* logo */
+.logo-container {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-icon {
+  color: #9f7aea;
+  font-size: 1rem;
+}
+
+.brand-gradient {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: linear-gradient(90deg, #ffffff, #8be9fd, #b388ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* CTA */
+.card-nav-cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 12px;
+  text-decoration: none;
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  color: #fff;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-nav-cta-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.25);
+  color: #fff;
+}
+
+/* expandable content */
+.card-nav-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 68px;
+  bottom: 0;
+  padding: 0.75rem;
+  display: flex;
+  gap: 12px;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.card-nav.open .card-nav-content {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+}
+
+/* cards */
+.nav-card {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform: translateY(45px);
+  opacity: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+  min-height: 180px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.card-nav.open .nav-card {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.card-nav.open .nav-card:nth-child(1) {
+  transition-delay: 0.05s;
+}
+.card-nav.open .nav-card:nth-child(2) {
+  transition-delay: 0.12s;
+}
+.card-nav.open .nav-card:nth-child(3) {
+  transition-delay: 0.19s;
+}
+
+/* card colors */
+.card-one {
+  background: linear-gradient(180deg, rgba(88, 101, 242, 0.25), rgba(88, 101, 242, 0.12));
+  border: 1px solid rgba(140, 158, 255, 0.18);
+  color: #fff;
+}
+
+.card-two {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.24), rgba(16, 185, 129, 0.1));
+  border: 1px solid rgba(110, 231, 183, 0.16);
+  color: #fff;
+}
+
+.card-three {
+  background: linear-gradient(180deg, rgba(236, 72, 153, 0.24), rgba(236, 72, 153, 0.1));
+  border: 1px solid rgba(244, 114, 182, 0.16);
+  color: #fff;
+}
+
+.nav-card-label {
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.nav-card-links {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  font-size: 0.98rem;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.nav-card-link::before {
+  content: "↗";
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.nav-card-link:hover {
+  opacity: 0.78;
+  transform: translateX(2px);
+  color: #fff;
+}
+
+/* open state height */
+.card-nav.open {
+  height: 300px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+/* =========================
+   MOBILE / TABLET FIX
+========================= */
+@media (max-width: 991px) {
+  .card-nav-container {
+    width: 94%;
+    top: 0.8rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .card-nav {
+    height: 64px;
+    overflow: hidden;
+  }
+
+  /* when open, let content decide height */
+  .card-nav.open {
+    height: auto;
+    min-height: 64px;
+  }
+
+  .card-nav-top {
+    position: relative;
+    height: 64px;
+    padding: 0.65rem 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hamburger-menu {
+    order: 2;
+    flex-shrink: 0;
+  }
+
+  .logo-container {
+    position: static;
+    transform: none;
+    order: 1;
+    max-width: calc(100% - 60px);
+  }
+
+  .card-nav-cta-button {
+    display: none;
+  }
+
+  /* IMPORTANT FIX */
+  .card-nav-content {
+    position: static;          /* was causing layout issue */
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    padding: 0.65rem;
+    padding-top: 0.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .card-nav.open .card-nav-content {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-card {
+    width: 100%;
+    min-height: auto;
+    height: auto;
+    padding: 14px 14px 12px;
+    border-radius: 14px;
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  .card-nav.open .nav-card {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .nav-card-label {
+    font-size: 1rem;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .nav-card-links {
+    gap: 6px;
+  }
+
+  .nav-card-link {
+    font-size: 0.92rem;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+}
+
+/* iPhone SE / very small phones */
+@media (max-width: 480px) {
+  .card-nav-container {
+    width: 95%;
+    top: 0.65rem;
+  }
+
+  .card-nav-top {
+    padding: 0.55rem 0.75rem;
+  }
+
+  .brand-gradient {
+    font-size: 0.95rem;
+  }
+
+  .brand-icon {
+    font-size: 0.9rem;
+  }
+
+  .hamburger-line {
+    width: 22px;
+  }
+
+  .nav-card {
+    padding: 12px;
+  }
+
+  .nav-card-label {
+    font-size: 0.95rem;
+  }
+
+  
+  .nav-card-link {
+    font-size: 0.88rem;
+  }
+}
+
+/* small mobile */
+@media (max-width: 576px) {
+  .brand-gradient {
+    font-size: 1.05rem;
+  }
+
+  .hamburger-line {
+    width: 24px;
+  }
+
+  .card-nav-container {
+    width: 94%;
+  }
+}
+  
 
 /* Contact Us Button (No Hover Effects, Transparent Bg) */
 .btn-contact {
