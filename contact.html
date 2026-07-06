@@ -140,32 +140,39 @@
                 <h3 class="h3 fw-bold text-white mb-2">Send Us a Message</h3>
                 <p class="text-secondary small mb-4">Tell us about your goals, and let's craft something exceptional.</p>
                 
-                <form class="js-contact-form">
-                  <!-- Name Input -->
-                  <div class="form-glass-group">
-                    <input type="text" class="form-control form-glass-input" id="contact-name" name="name" placeholder="What should we call you?" required>
-                  </div>
-                  
-                  <!-- Email Input -->
-                  <div class="form-glass-group">
-                    <input type="email" class="form-control form-glass-input" id="contact-email" name="email" placeholder="Your email address" required>
-                  </div>
-                  
-                  <!-- Subject Input -->
-                  <div class="form-glass-group">
-                    <input type="text" class="form-control form-glass-input" id="contact-subject" name="subject" placeholder="Subject / Project Type" required>
-                  </div>
-                  
-                  <!-- Project Brief -->
-                  <div class="form-glass-group">
-                    <textarea class="form-control form-glass-input" id="contact-message" name="message" rows="5" placeholder="Tell us about your project or inquiry..." required></textarea>
-                  </div>
-                  
-                  <!-- Premium Action Button -->
-                  <button type="submit" class="btn btn-submit-contact">
-                    Send Message <i class="bi bi-arrow-right ms-2"></i>
-                  </button>
-                </form>
+                <form class="js-contact-form" action="https://formspree.io/f/mgojqovn" method="POST">
+  <!-- Page source -->
+  <input type="hidden" name="page" value="Contact Page">
+
+  <!-- Name Input -->
+  <div class="form-glass-group">
+    <input type="text" class="form-control form-glass-input" id="contact-name" name="name"
+      placeholder="What should we call you?" required>
+  </div>
+
+  <!-- Email Input -->
+  <div class="form-glass-group">
+    <input type="email" class="form-control form-glass-input" id="contact-email" name="email"
+      placeholder="Your email address" required>
+  </div>
+
+  <!-- Subject Input -->
+  <div class="form-glass-group">
+    <input type="text" class="form-control form-glass-input" id="contact-subject" name="subject"
+      placeholder="Subject / Project Type" required>
+  </div>
+
+  <!-- Project Brief -->
+  <div class="form-glass-group">
+    <textarea class="form-control form-glass-input" id="contact-message" name="message" rows="5"
+      placeholder="Tell us about your project or inquiry..." required></textarea>
+  </div>
+
+  <!-- Premium Action Button -->
+  <button type="submit" class="btn btn-submit-contact">
+    Send Message <i class="bi bi-arrow-right ms-2"></i>
+  </button>
+</form>
               </div>
             </div>
             
@@ -284,7 +291,7 @@
             <div class="col-lg-3 col-md-6">
               <h4 class="footer-title">Stay Tuned</h4>
               <p class="text-secondary small mb-3">Join our newsletter to receive free Figma templates and frontend modules.</p>
-              <form class="js-newsletter-form">
+              <form class="js-newsletter-form" >
                 <div class="footer-newsletter-group">
                   <input type="email" class="form-control footer-newsletter-input" name="email" placeholder="Your email address" required>
                   <button type="submit" class="footer-newsletter-btn" aria-label="Subscribe">
