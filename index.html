@@ -24,7 +24,7 @@
     }
   </script>
 
- 
+
 </head>
 
 <body class="loading">
@@ -75,38 +75,38 @@
   <!-- Navbar Section -->
   <!-- <header class="navbar-wrapper" id="main-header">
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom" id="custom-glass-nav">-->
-      <!-- Background element for glassmorphism to prevent containing block constraints on mobile drawer -->
-      <!-- <div class="navbar-glass-bg"></div> -->
+  <!-- Background element for glassmorphism to prevent containing block constraints on mobile drawer -->
+  <!-- <div class="navbar-glass-bg"></div> -->
 
-      <!-- <div class="container-fluid px-2 px-md-3 d-flex justify-content-between align-items-center"> -->
+  <!-- <div class="container-fluid px-2 px-md-3 d-flex justify-content-between align-items-center"> -->
 
-        <!-- Toggle button (visible on mobile, left side) -->
-        <!-- <button class="navbar-toggler custom-toggler order-first" type="button" data-bs-toggle="offcanvas"
+  <!-- Toggle button (visible on mobile, left side) -->
+  <!-- <button class="navbar-toggler custom-toggler order-first" type="button" data-bs-toggle="offcanvas"
           data-bs-target="#navbarOffcanvas" aria-controls="navbarOffcanvas" aria-label="Toggle navigation"
           id="navbar-hamburger">
           <span class="toggler-line line-1"></span>
           <span class="toggler-line line-2"></span>
         </button> -->
 
-        <!-- Logo (right side on mobile, left side on desktop) -->
-        <!-- <a class="navbar-brand order-lg-first" href="index.html" id="navbar-brand-logo">
+  <!-- Logo (right side on mobile, left side on desktop) -->
+  <!-- <a class="navbar-brand order-lg-first" href="index.html" id="navbar-brand-logo">
           <span class="brand-icon">✦</span>
           <span class="brand-gradient">CIZ</span>
         </a> -->
 
-        <!-- Offcanvas Drawer (slides from left on mobile, renders inline on desktop) -->
-        <!-- <div class="offcanvas-lg offcanvas-start flex-grow-1" id="navbarOffcanvas" tabindex="-1"
+  <!-- Offcanvas Drawer (slides from left on mobile, renders inline on desktop) -->
+  <!-- <div class="offcanvas-lg offcanvas-start flex-grow-1" id="navbarOffcanvas" tabindex="-1"
           aria-labelledby="navbarOffcanvasLabel"> -->
-          <!-- Header only visible on mobile offcanvas -->
-          <!-- <div class="offcanvas-header d-flex d-lg-none justify-content-end align-items-center">
+  <!-- Header only visible on mobile offcanvas -->
+  <!-- <div class="offcanvas-header d-flex d-lg-none justify-content-end align-items-center">
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
               data-bs-target="#navbarOffcanvas" aria-label="Close" id="navbar-close-btn"></button>
           </div> -->
 
-          <!-- Body of the menu -->
-          <!-- <div class="offcanvas-body"> -->
-            <!-- Middle: Navigation Elements -->
-            <!-- <ul class="navbar-nav mx-auto mb-2 mb-lg-0" id="nav-items-list">
+  <!-- Body of the menu -->
+  <!-- <div class="offcanvas-body"> -->
+  <!-- Middle: Navigation Elements -->
+  <!-- <ul class="navbar-nav mx-auto mb-2 mb-lg-0" id="nav-items-list">
               <li class="nav-item">
                 <a class="nav-link active" aria-current="page" href="#home" id="nav-link-home">Home</a>
               </li>
@@ -122,8 +122,8 @@
               </li>
             </ul> -->
 
-            <!-- Right: Contact Us Button -->
-            <!-- <div class="d-flex align-items-center" id="nav-cta-wrapper">
+  <!-- Right: Contact Us Button -->
+  <!-- <div class="d-flex align-items-center" id="nav-cta-wrapper">
               <a href="contact.html" class="btn btn-contact" id="btn-contact-us">Contact Us</a>
             </div>
           </div>
@@ -134,66 +134,60 @@
   </header>  -->
 
   <header class="card-nav-container" id="main-header">
-  <nav class="card-nav" id="cardNav">
-    <!-- Top Bar -->
-    <div class="card-nav-top">
-      <!-- Hamburger -->
-      <div
-        class="hamburger-menu"
-        id="hamburgerMenu"
-        role="button"
-        aria-label="Open menu"
-        aria-expanded="false"
-        tabindex="0"
-      >
-        <div class="hamburger-line"></div>
-        <div class="hamburger-line"></div>
+    <nav class="card-nav" id="cardNav">
+      <!-- Top Bar -->
+      <div class="card-nav-top">
+        <!-- Hamburger -->
+        <div class="hamburger-menu" id="hamburgerMenu" role="button" aria-label="Open menu" aria-expanded="false"
+          tabindex="0">
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+        </div>
+
+        <!-- Logo -->
+        <a href="index.html" class="logo-container">
+          <span class="brand-icon">✦</span>
+          <span class="brand-gradient">CIZ</span>
+        </a>
+
+        <!-- CTA Button -->
+        <a href="contact.html" class="card-nav-cta-button">Contact Us</a>
       </div>
 
-      <!-- Logo -->
-      <a href="index.html" class="logo-container">
-        <span class="brand-icon">✦</span>
-        <span class="brand-gradient">CIZ</span>
-      </a>
+      <!-- Expandable Card Menu -->
+      <div class="card-nav-content" id="cardNavContent" aria-hidden="true">
+        <!-- Card 1 -->
+        <div class="nav-card card-one">
+          <div class="nav-card-label">Home</div>
+          <div class="nav-card-links">
+            <a class="nav-card-link" href="index.html#home">Home</a>
+            <a class="nav-card-link" href="index.html#process">Process</a>
+            <a class="nav-card-link" href="index.html#services">Services</a>
+          </div>
+        </div>
 
-      <!-- CTA Button -->
-      <a href="contact.html" class="card-nav-cta-button">Contact Us</a>
-    </div>
+        <!-- Card 2 -->
+        <div class="nav-card card-two">
+          <div class="nav-card-label">Company</div>
+          <div class="nav-card-links">
+            <a class="nav-card-link" href="about.html">About Us</a>
+            <a class="nav-card-link" href="portfolio.html">Portfolio</a>
+            <a class="nav-card-link" href="faq.html">FAQ</a>
+          </div>
+        </div>
 
-    <!-- Expandable Card Menu -->
-    <div class="card-nav-content" id="cardNavContent" aria-hidden="true">
-      <!-- Card 1 -->
-      <div class="nav-card card-one">
-        <div class="nav-card-label">Home</div>
-        <div class="nav-card-links">
-          <a class="nav-card-link" href="index.html#home">Home</a>
-          <a class="nav-card-link" href="index.html#process">Process</a>
-          <a class="nav-card-link" href="index.html#services">Services</a>
+        <!-- Card 3 -->
+        <div class="nav-card card-three">
+          <div class="nav-card-label">Connect</div>
+          <div class="nav-card-links">
+            <a class="nav-card-link" href="contact.html">Contact</a>
+            <a class="nav-card-link" href="mailto:hello@ciz.com">Email Us</a>
+            <a class="nav-card-link" href="#footer">Let’s Talk</a>
+          </div>
         </div>
       </div>
-
-      <!-- Card 2 -->
-      <div class="nav-card card-two">
-        <div class="nav-card-label">Company</div>
-        <div class="nav-card-links">
-          <a class="nav-card-link" href="about.html">About Us</a>
-          <a class="nav-card-link" href="portfolio.html">Portfolio</a>
-          <a class="nav-card-link" href="faq.html">FAQ</a>
-        </div>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="nav-card card-three">
-        <div class="nav-card-label">Connect</div>
-        <div class="nav-card-links">
-          <a class="nav-card-link" href="contact.html">Contact</a>
-          <a class="nav-card-link" href="mailto:hello@ciz.com">Email Us</a>
-          <a class="nav-card-link" href="#footer">Let’s Talk</a>
-        </div>
-      </div>
-    </div>
-  </nav>
-</header>
+    </nav>
+  </header>
 
   <!-- Page Wrapper to prevent mobile horizontal overflow -->
   <div class="page-wrapper" id="site-wrapper">
@@ -857,30 +851,53 @@
                 <p class="text-secondary small mb-4">Tell us about your goals, and let's craft something exceptional.
                 </p>
 
-                <form class="js-contact-form">
-                  <!-- Name Input -->
-                  <div class="form-glass-group">
+                <!-- <form class="js-contact-form"> -->
+                <!-- Name Input -->
+                <!-- <div class="form-glass-group">
                     <input type="text" class="form-control form-glass-input" id="contact-name" name="name"
                       placeholder="What should we call you?" required>
-                  </div>
+                  </div> -->
 
-                  <!-- Email Input -->
-                  <div class="form-glass-group">
+                <!-- Email Input -->
+                <!-- <div class="form-glass-group">
                     <input type="email" class="form-control form-glass-input" id="contact-email" name="email"
                       placeholder="Your email address" required>
-                  </div>
+                  </div> -->
 
-                  <!-- Project Brief -->
-                  <div class="form-glass-group">
+                <!-- Project Brief -->
+                <!-- <div class="form-glass-group">
                     <textarea class="form-control form-glass-input" id="contact-message" name="message" rows="4"
                       placeholder="Tell us about your project..." required></textarea>
-                  </div>
+                  </div> -->
 
-                  <!-- Premium Action Button -->
-                  <button type="submit" class="btn btn-submit-contact">
+                <!-- Premium Action Button -->
+                <!-- <button type="submit" class="btn btn-submit-contact">
                     Send Inquiry <i class="bi bi-arrow-right ms-2"></i>
                   </button>
-                </form>
+                </form> -->
+
+                <form class="js-contact-form" action="https://formspree.io/f/mgojqovn" method="POST">
+  <div class="form-glass-group">
+    <input type="text" class="form-control form-glass-input" id="contact-name" name="name"
+      placeholder="What should we call you?" required>
+  </div>
+
+  <div class="form-glass-group">
+    <input type="email" class="form-control form-glass-input" id="contact-email" name="email"
+      placeholder="Your email address" required>
+  </div>
+
+  <div class="form-glass-group">
+    <textarea class="form-control form-glass-input" id="contact-message" name="message" rows="4"
+      placeholder="Tell us about your project..." required></textarea>
+  </div>
+
+  <input type="hidden" name="_subject" value="New Portfolio Inquiry">
+
+  <button type="submit" class="btn btn-submit-contact">
+    Send Inquiry <i class="bi bi-arrow-right ms-2"></i>
+  </button>
+</form>
               </div>
             </div>
 
@@ -1020,58 +1037,58 @@
       });
     });
   </script>
-<!-- Navbar script -->
-   <script> const cardNav = document.getElementById("cardNav");
-  const hamburgerMenu = document.getElementById("hamburgerMenu");
-  const cardNavContent = document.getElementById("cardNavContent");
+  <!-- Navbar script -->
+  <script> const cardNav = document.getElementById("cardNav");
+    const hamburgerMenu = document.getElementById("hamburgerMenu");
+    const cardNavContent = document.getElementById("cardNavContent");
 
-  function toggleCardNav() {
-    const isOpen = cardNav.classList.contains("open");
+    function toggleCardNav() {
+      const isOpen = cardNav.classList.contains("open");
 
-    if (isOpen) {
-      cardNav.classList.remove("open");
-      hamburgerMenu.classList.remove("open");
-      hamburgerMenu.setAttribute("aria-expanded", "false");
-      cardNavContent.setAttribute("aria-hidden", "true");
-    } else {
-      cardNav.classList.add("open");
-      hamburgerMenu.classList.add("open");
-      hamburgerMenu.setAttribute("aria-expanded", "true");
-      cardNavContent.setAttribute("aria-hidden", "false");
+      if (isOpen) {
+        cardNav.classList.remove("open");
+        hamburgerMenu.classList.remove("open");
+        hamburgerMenu.setAttribute("aria-expanded", "false");
+        cardNavContent.setAttribute("aria-hidden", "true");
+      } else {
+        cardNav.classList.add("open");
+        hamburgerMenu.classList.add("open");
+        hamburgerMenu.setAttribute("aria-expanded", "true");
+        cardNavContent.setAttribute("aria-hidden", "false");
+      }
     }
-  }
 
-  hamburgerMenu.addEventListener("click", toggleCardNav);
+    hamburgerMenu.addEventListener("click", toggleCardNav);
 
-  hamburgerMenu.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      toggleCardNav();
-    }
-  });
+    hamburgerMenu.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleCardNav();
+      }
+    });
 
-  // close on outside click
-  document.addEventListener("click", function (e) {
-    if (!cardNav.contains(e.target)) {
-      cardNav.classList.remove("open");
-      hamburgerMenu.classList.remove("open");
-      hamburgerMenu.setAttribute("aria-expanded", "false");
-      cardNavContent.setAttribute("aria-hidden", "true");
-    }
-  });
-
-  // optional: close when nav link clicked on mobile
-  document.querySelectorAll(".nav-card-link").forEach(link => {
-    link.addEventListener("click", () => {
-      if (window.innerWidth <= 991) {
+    // close on outside click
+    document.addEventListener("click", function (e) {
+      if (!cardNav.contains(e.target)) {
         cardNav.classList.remove("open");
         hamburgerMenu.classList.remove("open");
         hamburgerMenu.setAttribute("aria-expanded", "false");
         cardNavContent.setAttribute("aria-hidden", "true");
       }
     });
-  });
-</script>
+
+    // optional: close when nav link clicked on mobile
+    document.querySelectorAll(".nav-card-link").forEach(link => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth <= 991) {
+          cardNav.classList.remove("open");
+          hamburgerMenu.classList.remove("open");
+          hamburgerMenu.setAttribute("aria-expanded", "false");
+          cardNavContent.setAttribute("aria-hidden", "true");
+        }
+      });
+    });
+  </script>
 
 </body>
 
