@@ -8,6 +8,9 @@
   <meta name="description"
     content="Frequently Asked Questions about CIZ Studio. Find answers regarding our timeline, services, design systems, and capabilities.">
 
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
   <!-- Bootstrap 5.3.3 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -54,7 +57,6 @@
 
       <!-- Logo -->
       <a href="index.html" class="logo-container">
-        <span class="brand-icon">✦</span>
         <span class="brand-gradient">CIZ</span>
       </a>
 
@@ -251,92 +253,126 @@
 
     </main>
 
-    <!-- Multi-Column Footer -->
-    <footer class="footer-wrapper">
-      <div class="footer-top">
-        <div class="container">
-          <div class="row g-4 justify-content-between">
-            
-            <!-- Brand Column -->
-            <div class="col-lg-4 col-md-6">
-              <a class="footer-brand-logo" href="index.html">
-                <span class="brand-icon">✦</span>
-                <span class="brand-gradient">CIZ</span>
+<footer class="cosmoq-footer footer-wrapper">
+  <!-- huge background word -->
+  <div class="footer-bg-word">CIZ</div>
+
+  <!-- glow lights -->
+  <div class="footer-glow footer-glow-left"></div>
+  <div class="footer-glow footer-glow-center"></div>
+  <div class="footer-glow footer-glow-right"></div>
+
+  <div class="footer-top">
+    <div class="container">
+      <div class="row g-4 justify-content-between position-relative">
+
+        <!-- Brand Column -->
+        <div class="col-lg-4 col-md-6">
+          <a class="footer-brand-logo" href="index.html">
+            <span class="brand-gradient">CIZ</span>
+          </a>
+
+          <p class="footer-brand-tagline">
+            Designing and building premium, high-impact glassmorphic user interfaces optimized for speed and conversion.
+          </p>
+
+          <ul class="footer-social-list">
+            <li>
+              <a href="#" class="footer-social-icon" aria-label="X (Twitter)">
+                <i class="bi bi-twitter-x"></i>
               </a>
-              <p class="footer-brand-tagline">
-                Designing and building premium, high-impact glassmorphic user interfaces optimized for speed and conversion.
-              </p>
-              <!-- Social Icons -->
-              <ul class="footer-social-list">
-                <li><a href="#" class="footer-social-icon" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a></li>
-                <li><a href="#" class="footer-social-icon" aria-label="Dribbble"><i class="bi bi-dribbble"></i></a></li>
-                <li><a href="#" class="footer-social-icon" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
-                <li><a href="#" class="footer-social-icon" aria-label="GitHub"><i class="bi bi-github"></i></a></li>
-              </ul>
+            </li>
+            <li>
+              <a href="#" class="footer-social-icon" aria-label="Dribbble">
+                <i class="bi bi-dribbble"></i>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="footer-social-icon" aria-label="LinkedIn">
+                <i class="bi bi-linkedin"></i>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="footer-social-icon" aria-label="GitHub">
+                <i class="bi bi-github"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Studio -->
+        <div class="col-lg-2 col-md-3 col-6">
+          <h4 class="footer-title">Studio</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html#home" class="footer-link">Home</a></li>
+            <li><a href="index.html#services" class="footer-link">Services</a></li>
+            <li><a href="index.html#process" class="footer-link">Process</a></li>
+            <li><a href="portfolio.html" class="footer-link">Featured Work</a></li>
+            <li><a href="faq.html" class="footer-link">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Expertise -->
+        <div class="col-lg-2 col-md-3 col-6">
+          <h4 class="footer-title">Expertise</h4>
+          <ul class="footer-links-list">
+            <li><a href="#" class="footer-link">UI/UX Systems</a></li>
+            <li><a href="#" class="footer-link">Web Design</a></li>
+            <li><a href="#" class="footer-link">Custom Development</a></li>
+            <li><a href="#" class="footer-link">Template Kits</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-title">Stay Tuned</h4>
+          <p class="footer-newsletter-text">
+            Join our newsletter to receive free Figma templates and frontend modules.
+          </p>
+
+          <form class="js-newsletter-form">
+            <div class="footer-newsletter-group">
+              <input
+                type="email"
+                class="footer-newsletter-input"
+                name="email"
+                placeholder="Your email address"
+                required
+              />
+              <button type="submit" class="footer-newsletter-btn" aria-label="Subscribe">
+                <i class="bi bi-chevron-right"></i>
+              </button>
             </div>
-            
-            <!-- Studio Directory Links -->
-            <div class="col-lg-2 col-md-3 col-6">
-              <h4 class="footer-title">Studio</h4>
-              <ul class="footer-links-list">
-                <li><a href="index.html#home" class="footer-link">Home</a></li>
-                <li><a href="index.html#services" class="footer-link">Services</a></li>
-                <li><a href="index.html#process" class="footer-link">Process</a></li>
-                <li><a href="portfolio.html" class="footer-link">Featured Work</a></li>
-                <li><a href="faq.html" class="footer-link">FAQ</a></li>
-              </ul>
-            </div>
-            
-            <!-- Capabilities/Expertise Links -->
-            <div class="col-lg-2 col-md-3 col-6">
-              <h4 class="footer-title">Expertise</h4>
-              <ul class="footer-links-list">
-                <li><a href="#" class="footer-link">UI/UX Systems</a></li>
-                <li><a href="#" class="footer-link">Web Design</a></li>
-                <li><a href="#" class="footer-link">Custom Development</a></li>
-                <li><a href="#" class="footer-link">Template Kits</a></li>
-              </ul>
-            </div>
-            
-            <!-- Newsletter -->
-            <div class="col-lg-3 col-md-6">
-              <h4 class="footer-title">Stay Tuned</h4>
-              <p class="text-secondary small mb-3">Join our newsletter to receive free Figma templates and frontend modules.</p>
-              <form class="js-newsletter-form">
-                <div class="footer-newsletter-group">
-                  <input type="email" class="form-control footer-newsletter-input" name="email" placeholder="Your email address" required>
-                  <button type="submit" class="footer-newsletter-btn" aria-label="Subscribe">
-                    <i class="bi bi-chevron-right"></i>
-                  </button>
-                </div>
-              </form>
-              <div class="footer-subscriber-info">
-                <span class="footer-subscriber-dot"></span>
-                <span>Join 2,400+ creators</span>
-              </div>
-            </div>
-            
+          </form>
+
+          <div class="footer-subscriber-info">
+            <span class="footer-subscriber-dot"></span>
+            <span>Join 2,400+ creators</span>
           </div>
         </div>
+
       </div>
-      
-      <!-- Footer Copyright Bar -->
-      <div class="footer-bottom">
-        <div class="container">
-          <div class="row align-items-center justify-content-between">
-            <div class="col-md-6 text-center text-md-start">
-              <p class="footer-bottom-text">&copy; 2026 CIZ Studio. All rights reserved.</p>
-            </div>
-            <div class="col-md-6 text-center text-md-end">
-              <ul class="footer-bottom-links">
-                <li><a href="#" class="footer-bottom-link">Privacy Policy</a></li>
-                <li><a href="#" class="footer-bottom-link">Terms of Service</a></li>
-              </ul>
-            </div>
-          </div>
+    </div>
+  </div>
+
+  <!-- Bottom -->
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="row align-items-center justify-content-between gy-3">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="footer-bottom-text mb-0">&copy; 2026 CIZ Studio. All rights reserved.</p>
+        </div>
+
+        <div class="col-md-6 text-center text-md-end">
+          <ul class="footer-bottom-links">
+            <li><a href="#" class="footer-bottom-link">Privacy Policy</a></li>
+            <li><a href="#" class="footer-bottom-link">Terms of Service</a></li>
+          </ul>
         </div>
       </div>
-    </footer>
+    </div>
+  </div>
+</footer>
 
   </div> <!-- End .page-wrapper -->
 

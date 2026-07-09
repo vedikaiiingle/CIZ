@@ -1162,4 +1162,106 @@ document.addEventListener('DOMContentLoaded', equalizePortfolioLargeCards);
 window.addEventListener('load', equalizePortfolioLargeCards);
 window.addEventListener('resize', equalizePortfolioLargeCards);
 
+// ==========================================
+// Enhanced Footer Dynamic Interactivity
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Ahmedabad, India Local Time Tracker (IST)
+  function updateAhmedabadTime() {
+    const timeElements = document.querySelectorAll(".js-footer-time");
+    if (timeElements.length === 0) return;
+    
+    // Create formatter for Asia/Kolkata (Ahmedabad) timezone
+    const formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true
+    });
+    
+    const formatted = formatter.format(new Date());
+    timeElements.forEach(el => {
+      el.textContent = formatted + " IST";
+    });
+  }
+  
+  // Initial run and interval
+  updateAhmedabadTime();
+  setInterval(updateAhmedabadTime, 1000);
+
+  // 2. Smooth Scroll to Top Button Action
+  const scrollTopButtons = document.querySelectorAll(".js-scroll-top");
+  scrollTopButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      // If Lenis is active globally as window.lenis or lenis, use it
+      if (window.lenis) {
+        window.lenis.scrollTo(0);
+      } else if (typeof lenis !== 'undefined') {
+        lenis.scrollTo(0);
+      } else {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      }
+    });
+  });
+
+  // 3. GSAP ScrollTrigger Animations for Footer
+  if (window.gsap && window.ScrollTrigger) {
+    // Stagger animation for the giant footer brand banner
+    gsap.from(".footer-brand-showcase .text-fade", {
+      scrollTrigger: {
+        trigger: ".footer-wrapper",
+        start: "top 95%",
+        toggleActions: "play none none reverse"
+      },
+      opacity: 0,
+      scale: 0.85,
+      y: 40,
+      stagger: 0.1,
+      duration: 1,
+      ease: "power3.out"
+    });
+
+    gsap.from(".footer-brand-showcase .text-main", {
+      scrollTrigger: {
+        trigger: ".footer-wrapper",
+        start: "top 95%",
+        toggleActions: "play none none reverse"
+      },
+      opacity: 0,
+      scale: 0.7,
+      duration: 1.2,
+      ease: "elastic.out(1, 0.75)"
+    });
+
+    gsap.from(".footer-top .footer-col", {
+      scrollTrigger: {
+        trigger: ".footer-top",
+        start: "top 90%",
+        toggleActions: "play none none reverse"
+      },
+      opacity: 0,
+      y: 50,
+      stagger: 0.12,
+      duration: 0.8,
+      ease: "power2.out"
+    });
+
+    gsap.from(".footer-bottom", {
+      scrollTrigger: {
+        trigger: ".footer-bottom",
+        start: "top 98%",
+        toggleActions: "play none none reverse"
+      },
+      opacity: 0,
+      y: 20,
+      duration: 0.8,
+      ease: "power2.out"
+    });
+  }
+});
+
 
