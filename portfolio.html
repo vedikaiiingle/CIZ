@@ -80,7 +80,6 @@
       <div class="nav-card card-two">
         <div class="nav-card-label">Company</div>
         <div class="nav-card-links">
-          <a class="nav-card-link" href="about.html">About Us</a>
           <a class="nav-card-link" href="portfolio.html">Portfolio</a>
           <a class="nav-card-link" href="faq.html">FAQ</a>
         </div>
@@ -113,7 +112,8 @@
               
               <!-- Glassmorphism Badge -->
               <div class="badge-glassmorphism rounded-pill px-3 py-2 mb-4" id="hero-badge">
-                <span>✦ View Our Work</span>
+                <span class="badge-diamond">✦</span>
+                <span>View Our Work</span>
               </div>
 
               <!-- Page Heading -->
@@ -142,25 +142,25 @@
           <!-- Project Cards Grid -->
           <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="portfolio-grid">
             
-            <!-- Project 1: Vesper Dashboard -->
+            <!-- Project 1: GlowUp Skincare -->
             <div class="col portfolio-grid-card-col">
-              <div class="portfolio-grid-card" data-category="web-apps">
+              <div class="portfolio-grid-card" data-category="ecommerce">
                 <div class="portfolio-grid-img-wrapper">
-                  <img src="images/web_design_showcase.png" alt="Vesper Dashboard UI" class="portfolio-grid-img">
+                  <img src="images/glowup_skincare.png" alt="GlowUp Skincare Landing Page" class="portfolio-grid-img">
                   <div class="portfolio-grid-overlay"></div>
-                  <span class="portfolio-grid-category">Web App</span>
+                  <span class="portfolio-grid-category">E-commerce</span>
                 </div>
                 <div class="portfolio-grid-content">
-                  <h3 class="portfolio-grid-title">Vesper Dashboard</h3>
+                  <h3 class="portfolio-grid-title">GlowUp Skincare</h3>
                   <p class="portfolio-grid-text">
-                    A futuristic, modular admin console designed for scalable web applications. Features frosted glass modules, real-time analytics widgets, and reactive theme engines.
+                    Luminous Skincare, Crafted for Radiance. Formulated with raw, mineral-rich botanicals and clinical actives to restore your skin's natural luminescence.
                   </p>
                   <div class="portfolio-grid-tech">
                     <span class="badge-portfolio-grid-tech">React</span>
-                    <span class="badge-portfolio-grid-tech">Bootstrap 5</span>
-                    <span class="badge-portfolio-grid-tech">Chart.js</span>
+                    <span class="badge-portfolio-grid-tech">Tailwind CSS</span>
+                    <span class="badge-portfolio-grid-tech">Vite</span>
                   </div>
-                  <a href="#" class="portfolio-grid-link">View Details <i class="bi bi-arrow-up-right"></i></a>
+                  <a href="project-detail.html?project=glowup" class="portfolio-grid-link">View Details <i class="bi bi-arrow-up-right"></i></a>
                 </div>
               </div>
             </div>
@@ -183,7 +183,7 @@
                     <span class="badge-portfolio-grid-tech">Tailwind</span>
                     <span class="badge-portfolio-grid-tech">Stripe API</span>
                   </div>
-                  <a href="#" class="portfolio-grid-link">View Details <i class="bi bi-arrow-up-right"></i></a>
+                  <a href="project-detail.html?project=nova" class="portfolio-grid-link">View Details <i class="bi bi-arrow-up-right"></i></a>
                 </div>
               </div>
             </div>
@@ -206,7 +206,7 @@
                     <span class="badge-portfolio-grid-tech">GSAP</span>
                     <span class="badge-portfolio-grid-tech">SVG Filters</span>
                   </div>
-                  <a href="#" class="portfolio-grid-link">View Details <i class="bi bi-arrow-up-right"></i></a>
+                  <a href="project-detail.html?project=prism" class="portfolio-grid-link">View Details <i class="bi bi-arrow-up-right"></i></a>
                 </div>
               </div>
             </div>
@@ -229,7 +229,7 @@
                     <span class="badge-portfolio-grid-tech">TensorFlow</span>
                     <span class="badge-portfolio-grid-tech">WebGL</span>
                   </div>
-                  <a href="#" class="portfolio-grid-link">View Details <i class="bi bi-arrow-up-right"></i></a>
+                  <a href="project-detail.html?project=quantum" class="portfolio-grid-link">View Details <i class="bi bi-arrow-up-right"></i></a>
                 </div>
               </div>
             </div>
@@ -252,7 +252,7 @@
                     <span class="badge-portfolio-grid-tech">Flutter</span>
                     <span class="badge-portfolio-grid-tech">Spline 3D</span>
                   </div>
-                  <a href="#" class="portfolio-grid-link">View Details <i class="bi bi-arrow-up-right"></i></a>
+                  <a href="project-detail.html?project=apex" class="portfolio-grid-link">View Details <i class="bi bi-arrow-up-right"></i></a>
                 </div>
               </div>
             </div>
@@ -275,7 +275,7 @@
                     <span class="badge-portfolio-grid-tech">Solidity</span>
                     <span class="badge-portfolio-grid-tech">Ethers.js</span>
                   </div>
-                  <a href="#" class="portfolio-grid-link">View Details <i class="bi bi-arrow-up-right"></i></a>
+                  <a href="project-detail.html?project=eclipse" class="portfolio-grid-link">View Details <i class="bi bi-arrow-up-right"></i></a>
                 </div>
               </div>
             </div>
@@ -454,7 +454,7 @@
               // Trigger smooth fade-in
               gsap.fromTo(card, 
                 { scale: 0.9, opacity: 0, y: 30 },
-                { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: "power2.out", clearProps: "all" }
+                { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: "power2.out", clearProps: "transform" }
               );
             } else {
               col.style.display = "none";

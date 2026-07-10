@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Project Case Study - CIZ Studio</title>
+  <meta name="description"
+    content="Explore detailed case studies of our premium web applications, e-commerce stores, and custom software systems built by CIZ Studio.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>
+    if (sessionStorage.getItem("preloader_loaded")) {
+      document.documentElement.classList.add("preloader-bypass");
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- Decorative Background Orbs for glassmorphism demonstration -->
+  <div class="bg-visual-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Navbar Section -->
+  <header class="card-nav-container" id="main-header">
+    <nav class="card-nav" id="cardNav">
+      <!-- Top Bar -->
+      <div class="card-nav-top">
+        <!-- Hamburger -->
+        <div class="hamburger-menu" id="hamburgerMenu" role="button" aria-label="Open menu" aria-expanded="false"
+          tabindex="0">
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+        </div>
+
+        <!-- Logo -->
+        <a href="index.html" class="logo-container">
+          <span class="brand-gradient">CIZ</span>
+        </a>
+
+        <!-- CTA Button -->
+        <a href="contact.html" class="card-nav-cta-button">Contact Us</a>
+      </div>
+
+      <!-- Expandable Card Menu -->
+      <div class="card-nav-content" id="cardNavContent" aria-hidden="true">
+        <!-- Card 1 -->
+        <div class="nav-card card-one">
+          <div class="nav-card-label">Home</div>
+          <div class="nav-card-links">
+            <a class="nav-card-link" href="index.html#home">Home</a>
+            <a class="nav-card-link" href="index.html#process">Process</a>
+            <a class="nav-card-link" href="index.html#services">Services</a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="nav-card card-two">
+          <div class="nav-card-label">Company</div>
+          <div class="nav-card-links">
+            <a class="nav-card-link" href="portfolio.html">Portfolio</a>
+            <a class="nav-card-link" href="faq.html">FAQ</a>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="nav-card card-three">
+          <div class="nav-card-label">Connect</div>
+          <div class="nav-card-links">
+            <a class="nav-card-link" href="contact.html">Contact</a>
+            <a class="nav-card-link" href="mailto:hello@ciz.com">Email Us</a>
+            <a class="nav-card-link" href="#footer">Let’s Talk</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Wrapper to prevent mobile horizontal overflow -->
+  <div class="page-wrapper" id="site-wrapper">
+
+    <!-- Main Case Study Content -->
+    <main>
+
+      <!-- Project Hero Section -->
+      <section class="project-header-section text-center">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-8 d-flex flex-column align-items-center px-3 px-lg-0">
+              
+              <!-- Glassmorphism Badge -->
+              <div class="project-badge-glassmorphism mb-4" id="project-case-badge">
+                <span class="badge-diamond">✦</span>
+                <span id="project-badge-text">Case Study</span>
+              </div>
+
+              <!-- Page Heading -->
+              <h1 class="project-title-hero" id="project-title-heading">
+                Project Name
+              </h1>
+
+              <!-- Subtitle -->
+              <p class="lead text-secondary mb-0" id="project-subtitle-text">
+                Project Subtitle
+              </p>
+
+            </div>
+          </div>
+
+          <!-- Metadata Info Card -->
+          <div class="project-meta-grid" id="project-meta-card">
+            <div class="project-meta-item">
+              <span class="project-meta-label">Client</span>
+              <span class="project-meta-value" id="meta-client">Client Name</span>
+            </div>
+            <div class="project-meta-item">
+              <span class="project-meta-label">Services</span>
+              <span class="project-meta-value" id="meta-services">Services Rendered</span>
+            </div>
+            <div class="project-meta-item">
+              <span class="project-meta-label">Year</span>
+              <span class="project-meta-value" id="meta-year">2026</span>
+            </div>
+            <div class="project-meta-item">
+              <span class="project-meta-label">Live Site</span>
+              <span class="project-meta-value" id="meta-link"><a href="#" target="_blank">Visit Site <i class="bi bi-arrow-up-right"></i></a></span>
+            </div>
+          </div>
+
+          <!-- Large Showcase Image -->
+          <div class="project-showcase-container">
+            <img src="images/web_design_showcase.png" alt="Showcase Mockup" class="project-showcase-img" id="project-showcase-img">
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Project Details Section (Overview & Challenges) -->
+      <section class="project-details-section">
+        <div class="container">
+          <div class="row g-5">
+            <!-- Left Side: Overview -->
+            <div class="col-lg-6">
+              <div class="project-content-card">
+                <h2 class="project-section-title"><i class="bi bi-info-circle-fill"></i> Overview</h2>
+                <div class="project-text-content" id="project-overview-text">
+                  Overview details go here.
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Challenge -->
+            <div class="col-lg-6">
+              <div class="project-content-card">
+                <h2 class="project-section-title"><i class="bi bi-exclamation-triangle-fill"></i> The Challenge</h2>
+                <div class="project-text-content" id="project-challenge-text">
+                  Challenge description goes here.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Features Section -->
+          <div class="row mt-5">
+            <div class="col-12">
+              <h2 class="project-section-title">Key Features</h2>
+              <div class="project-features-grid" id="project-features-container">
+                <!-- Dynamically loaded feature cards -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Navigation (Prev/Next) -->
+          <div class="project-navigation">
+            <a href="#" class="project-nav-btn prev" id="nav-btn-prev">
+              <span class="project-nav-subtitle">Previous Project</span>
+              <span class="project-nav-title"><i class="bi bi-arrow-left"></i> <span id="nav-title-prev">Prev Project Title</span></span>
+            </a>
+            <a href="#" class="project-nav-btn next" id="nav-btn-next">
+              <span class="project-nav-subtitle">Next Project</span>
+              <span class="project-nav-title"><span id="nav-title-next">Next Project Title</span> <i class="bi bi-arrow-right"></i></span>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="cosmoq-footer footer-wrapper">
+      <div class="footer-bg-word">CIZ</div>
+      <div class="footer-glow footer-glow-left"></div>
+      <div class="footer-glow footer-glow-center"></div>
+      <div class="footer-glow footer-glow-right"></div>
+
+      <div class="footer-top">
+        <div class="container">
+          <div class="row g-4 justify-content-between position-relative">
+            <!-- Brand Column -->
+            <div class="col-lg-4 col-md-6">
+              <a class="footer-brand-logo" href="index.html">
+                <span class="brand-gradient">CIZ</span>
+              </a>
+              <p class="footer-brand-tagline">
+                Designing and building premium, high-impact glassmorphic user interfaces optimized for speed and conversion.
+              </p>
+              <ul class="footer-social-list">
+                <li>
+                  <a href="#" class="footer-social-icon" aria-label="LinkedIn">
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="footer-social-icon" aria-label="GitHub">
+                    <i class="bi bi-github"></i>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="footer-social-icon" aria-label="Instagram">
+                    <i class="bi bi-instagram"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Studio -->
+            <div class="col-lg-2 col-md-3 col-6">
+              <h4 class="footer-title">Studio</h4>
+              <ul class="footer-links-list">
+                <li><a href="index.html#home" class="footer-link">Home</a></li>
+                <li><a href="index.html#services" class="footer-link">Services</a></li>
+                <li><a href="index.html#process" class="footer-link">Process</a></li>
+                <li><a href="portfolio.html" class="footer-link">Featured Work</a></li>
+                <li><a href="faq.html" class="footer-link">FAQ</a></li>
+              </ul>
+            </div>
+
+            <!-- Expertise -->
+            <div class="col-lg-2 col-md-3 col-6">
+              <h4 class="footer-title">Expertise</h4>
+              <ul class="footer-links-list">
+                <li><a href="#" class="footer-link">UI/UX Systems</a></li>
+                <li><a href="#" class="footer-link">Web Design</a></li>
+                <li><a href="#" class="footer-link">Custom Development</a></li>
+                <li><a href="#" class="footer-link">Template Kits</a></li>
+              </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="col-lg-3 col-md-6">
+              <h4 class="footer-title">Stay Tuned</h4>
+              <p class="footer-newsletter-text">
+                Join our newsletter to receive free Figma templates and frontend modules.
+              </p>
+              <form class="js-newsletter-form">
+                <div class="footer-newsletter-group">
+                  <input type="email" class="footer-newsletter-input" name="email" placeholder="Your email address" required />
+                  <button type="submit" class="footer-newsletter-btn" aria-label="Subscribe">
+                    <i class="bi bi-chevron-right"></i>
+                  </button>
+                </div>
+              </form>
+              <div class="footer-subscriber-info">
+                <span class="footer-subscriber-dot"></span>
+                <span>Join 2,400+ creators</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom">
+        <div class="container">
+          <div class="row align-items-center justify-content-between gy-3">
+            <div class="col-md-6 text-center text-md-start">
+              <p class="footer-bottom-text mb-0">&copy; 2026 CIZ Studio. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+              <ul class="footer-bottom-links">
+                <li><a href="#" class="footer-bottom-link">Privacy Policy</a></li>
+                <li><a href="#" class="footer-bottom-link">Terms of Service</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div> <!-- End .page-wrapper -->
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <!-- Lenis Smooth Scroll Library -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- GSAP & ScrollTrigger Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Process Section Script -->
+  <script src="js/process.js"></script>
+
+  <!-- Dynamic Content Loader Script -->
+  <script>
+    // Project Dataset
+    const projectData = {
+      "glowup": {
+        title: "GlowUp Skincare",
+        subtitle: "Sensory Skincare Rituals",
+        category: "E-commerce",
+        client: "GlowUp Labs",
+        services: "Web Design, Brand Identity, React / Vite Development",
+        year: "2026",
+        link: "https://glow-up-skincare.vercel.app/",
+        image: "images/glowup_skincare.png",
+        overview: "GlowUp is a premium, high-fashion luxury skincare brand specializing in sensory botanical skincare rituals. They needed a clean, elegant, and immersive digital storefront that highlights their raw mineral botanicals and scientific clinical actives.",
+        challenge: "The primary challenge was translating the tactile and olfactory nature of sensory skincare products into a visual and interactive web format. The design needed to feel clean yet luxurious, using high-fashion typography, spacious layouts, and smooth animations without sacrificing performance.",
+        features: [
+          {
+            icon: "bi-flower1",
+            title: "Sensory Layouts",
+            desc: "Refined Cormorant Garamond serif headings blended with high-fashion Jost sans-serif descriptions."
+          },
+          {
+            icon: "bi-bag-heart",
+            title: "Interactive Commerce",
+            desc: "Micro-animations for cart updates, smooth slide-out panels, and polished transitions."
+          },
+          {
+            icon: "bi-lightning-charge",
+            title: "Clinical Efficacy Pages",
+            desc: "Detailed ingredients explanation sections using clean parameter charts and grids."
+          }
+        ],
+        nextId: "nova",
+        nextTitle: "Nova E-commerce",
+        prevId: "eclipse",
+        prevTitle: "Eclipse NFT"
+      },
+      "nova": {
+        title: "Nova E-commerce",
+        subtitle: "Next-Gen Online Storefront",
+        category: "E-commerce",
+        client: "Nova Corp",
+        services: "UI/UX Systems, Next.js, Stripe Integration",
+        year: "2025",
+        link: "#",
+        image: "images/web_design_showcase.png",
+        overview: "Nova is a highly optimized, modern online storefront built for rapid load speeds and high conversion rates. Features dynamic slide-out product trays, personalized shopping feeds, and native Stripe checkout integrations.",
+        challenge: "Hinged on improving user drop-off rates on mobile platforms. We completely redesigned the checkout funnel to be single-stage and added rich cart drawer micro-interactions to reinforce the purchasing experience.",
+        features: [
+          {
+            icon: "bi-speedometer2",
+            title: "Instant Loading",
+            desc: "Optimized Next.js builds with complete route-based prefetching and lightweight script weights."
+          },
+          {
+            icon: "bi-credit-card",
+            title: "Polished Checkout",
+            desc: "Single-tap checkout experiences integrated natively with Stripe API and Apple Pay."
+          },
+          {
+            icon: "bi-shield-check",
+            title: "SEO Configured",
+            desc: "Complete SEO schema layouts, structured metadata, and Google Core Web Vitals optimizations."
+          }
+        ],
+        nextId: "prism",
+        nextTitle: "Prism Studio",
+        prevId: "glowup",
+        prevTitle: "GlowUp Skincare"
+      },
+      "prism": {
+        title: "Prism Studio",
+        subtitle: "High-Frosted Portfolio Showcase",
+        category: "Design",
+        client: "Prism Collective",
+        services: "Brand Identity, GSAP Animations, SVG Filters",
+        year: "2026",
+        link: "#",
+        image: "images/web_design_showcase.png",
+        overview: "Prism Studio is a visual showcase designed for highly creative art directors and 3D visual studios. Features heavy glassmorphic frosted cards, custom grid filters, and SVG displacement filters for unique interactive hover details.",
+        challenge: "Maintaining a fluid, highly interactive experience with multiple raw high-resolution images and WebGL effects, without bogging down standard web browsers or mobile CPUs.",
+        features: [
+          {
+            icon: "bi-magic",
+            title: "Displacement Filters",
+            desc: "Custom SVG liquid-like transition displacement filters mapped to canvas image containers."
+          },
+          {
+            icon: "bi-grid-3x3-gap",
+            title: "Frosted Glassmorphism",
+            desc: "Vibrant custom radial gradient orbs shining through extremely blurry frosted backdrop filters."
+          },
+          {
+            icon: "bi-layers",
+            title: "Depth Layering",
+            desc: "Complex 3D depth layering of cards responding dynamically to mouse cursor positions."
+          }
+        ],
+        nextId: "quantum",
+        nextTitle: "Quantum AI",
+        prevId: "nova",
+        prevTitle: "Nova E-commerce"
+      },
+      "quantum": {
+        title: "Quantum AI",
+        subtitle: "Predictive Analytics Suite",
+        category: "SaaS",
+        client: "Quantum Lab Inc",
+        services: "Vue.js Dashboard, WebGL Charts, API Pipelines",
+        year: "2025",
+        link: "#",
+        image: "images/web_design_showcase.png",
+        overview: "Quantum AI is a real-time predictive data tracking suite designed for high-growth tech firms. Offers modular analytics dashboards, WebGL chart renderers, and custom parameter grids.",
+        challenge: "Making highly technical, multi-dimensional predictive data sets digestible and beautiful for non-technical company stakeholders in a single responsive interface.",
+        features: [
+          {
+            icon: "bi-graph-up-arrow",
+            title: "WebGL Charts",
+            desc: "High-performance data visualizers rendering thousands of real-time points using GPU acceleration."
+          },
+          {
+            icon: "bi-cpu",
+            title: "Parameter Tuning",
+            desc: "Frosted sliders and panels to modify predictive modeling parameters instantly in real time."
+          },
+          {
+            icon: "bi-arrow-repeat",
+            title: "Reactive Feeds",
+            desc: "WebSocket-backed reactive data streams with smooth enter/exit animations for data updates."
+          }
+        ],
+        nextId: "apex",
+        nextTitle: "Apex Mobile App",
+        prevId: "prism",
+        prevTitle: "Prism Studio"
+      },
+      "apex": {
+        title: "Apex Mobile App",
+        subtitle: "Consumer Interaction Architecture",
+        category: "Design",
+        client: "Apex Athletics",
+        services: "Interaction Design, 3D Assets, Spline Renderers",
+        year: "2026",
+        link: "#",
+        image: "images/web_design_showcase.png",
+        overview: "Apex Athletics is a luxury physical coaching app. The project involved creating the frontend interactions, high-fidelity design systems, and incorporating custom responsive 3D objects that animate on user scrolls.",
+        challenge: "Integrating raw 3D assets in a web app context while ensuring smooth loading times on poor network conditions and rendering nicely on mobile screens.",
+        features: [
+          {
+            icon: "bi-phone",
+            title: "Mobile Optimization",
+            desc: "Fluid layouts matching native iOS and Android systems, with complete gesture-based feedback."
+          },
+          {
+            icon: "bi-box-seam",
+            title: "Spline 3D Integration",
+            desc: "Embedded responsive 3D assets loaded dynamically, responding smoothly to user scrolls."
+          },
+          {
+            icon: "bi-palette",
+            title: "Fluid Design System",
+            desc: "Complete luxury dark mode palette with glowing highlights, and high-quality type sizing grids."
+          }
+        ],
+        nextId: "eclipse",
+        nextTitle: "Eclipse NFT",
+        prevId: "quantum",
+        prevTitle: "Quantum AI"
+      },
+      "eclipse": {
+        title: "Eclipse NFT",
+        subtitle: "Decentralized Minting Console",
+        category: "Web App",
+        client: "Eclipse Protocol",
+        services: "Next.js Console, Solidity Contracts, Web3 Providers",
+        year: "2025",
+        link: "#",
+        image: "images/web_design_showcase.png",
+        overview: "Eclipse NFT is a Web3 minting console and secondary auction platform. Features real-time blockchain telemetry, glassmorphic provider select drawers, and responsive layout grids.",
+        challenge: "Structuring the layout to cleanly accommodate crypto wallet connection alerts, transaction confirmation screens, and live bidding charts in a glassmorphic dashboard.",
+        features: [
+          {
+            icon: "bi-wallet2",
+            title: "Web3 Integration",
+            desc: "Seamless connectivity for Metamask, WalletConnect, and Coinbase SDKs inside a glassmorphic modal."
+          },
+          {
+            icon: "bi-activity",
+            title: "Telemetry Grid",
+            desc: "Live RPC telemetry and gas-price trackers showing real-time mint metrics in clean gauges."
+          },
+          {
+            icon: "bi-hammer",
+            title: "Custom Auctions",
+            desc: "Solidity smart contract triggers bound natively to frontend click interactions with instant toast alerts."
+          }
+        ],
+        nextId: "glowup",
+        nextTitle: "GlowUp Skincare",
+        prevId: "apex",
+        prevTitle: "Apex Mobile App"
+      }
+    };
+
+    // Load Project Details from URL Parameter
+    document.addEventListener("DOMContentLoaded", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const projectId = urlParams.get("project") || "glowup"; // Fallback to GlowUp Skincare
+      const data = projectData[projectId];
+
+      if (data) {
+        // Update Meta Title & Text Header
+        document.getElementById("page-title").textContent = `${data.title} Case Study - CIZ Studio`;
+        document.getElementById("project-title-heading").textContent = data.title;
+        document.getElementById("project-badge-text").textContent = `${data.category} Project`;
+        document.getElementById("project-subtitle-text").textContent = data.subtitle;
+
+        // Update Metadata Card
+        document.getElementById("meta-client").textContent = data.client;
+        document.getElementById("meta-services").textContent = data.services;
+        document.getElementById("meta-year").textContent = data.year;
+
+        const linkEl = document.getElementById("meta-link");
+        if (data.link && data.link !== "#") {
+          linkEl.innerHTML = `<a href="${data.link}" target="_blank" rel="noopener noreferrer">Visit Site <i class="bi bi-arrow-up-right"></i></a>`;
+        } else {
+          linkEl.innerHTML = `<span class="text-secondary">Case Study Only</span>`;
+        }
+
+        // Update Images & Texts
+        document.getElementById("project-showcase-img").src = data.image;
+        document.getElementById("project-showcase-img").alt = `${data.title} Presentation Mockup`;
+        document.getElementById("project-overview-text").textContent = data.overview;
+        document.getElementById("project-challenge-text").textContent = data.challenge;
+
+        // Load Features Grid
+        // Load Features Grid
+        const featuresGrid = document.getElementById("project-features-container");
+        featuresGrid.innerHTML = "";
+        data.features.forEach(f => {
+          const card = document.createElement("div");
+          card.className = "project-feature-card";
+          card.innerHTML = `
+            <div class="project-feature-icon-wrapper">
+              <div class="project-feature-icon"><i class="bi ${f.icon}"></i></div>
+            </div>
+            <h3 class="project-feature-title">${f.title}</h3>
+            <p class="project-feature-desc">${f.desc}</p>
+          `;
+          featuresGrid.appendChild(card);
+        });
+
+        // Load Nav Links
+        document.getElementById("nav-btn-prev").href = `project-detail.html?project=${data.prevId}`;
+        document.getElementById("nav-title-prev").textContent = data.prevTitle;
+
+        document.getElementById("nav-btn-next").href = `project-detail.html?project=${data.nextId}`;
+        document.getElementById("nav-title-next").textContent = data.nextTitle;
+      } else {
+        // Project ID not found, redirect to portfolio page
+        window.location.href = "portfolio.html";
+      }
+    });
+  </script>
+
+  <!-- Expanded Navbar Navigation Logic -->
+  <script>
+    const cardNav = document.getElementById("cardNav");
+    const hamburgerMenu = document.getElementById("hamburgerMenu");
+    const cardNavContent = document.getElementById("cardNavContent");
+
+    function toggleCardNav() {
+      const isOpen = cardNav.classList.contains("open");
+      if (isOpen) {
+        cardNav.classList.remove("open");
+        hamburgerMenu.classList.remove("open");
+        hamburgerMenu.setAttribute("aria-expanded", "false");
+        cardNavContent.setAttribute("aria-hidden", "true");
+      } else {
+        cardNav.classList.add("open");
+        hamburgerMenu.classList.add("open");
+        hamburgerMenu.setAttribute("aria-expanded", "true");
+        cardNavContent.setAttribute("aria-hidden", "false");
+      }
+    }
+
+    hamburgerMenu.addEventListener("click", toggleCardNav);
+
+    hamburgerMenu.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleCardNav();
+      }
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!cardNav.contains(e.target)) {
+        cardNav.classList.remove("open");
+        hamburgerMenu.classList.remove("open");
+        hamburgerMenu.setAttribute("aria-expanded", "false");
+        cardNavContent.setAttribute("aria-hidden", "true");
+      }
+    });
+  </script>
+</body>
+
+</html>

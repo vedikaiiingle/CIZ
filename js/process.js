@@ -297,6 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
     splitTextIntoLetters(".btn-contact");
     splitTextIntoLetters(".btn-hero-primary");
     splitTextIntoLetters(".btn-hero-secondary");
+    splitTextIntoLetters(".card-nav-cta-button");
     splitTextIntoLetters(".btn-view-project");
     splitTextIntoLetters(".btn-submit-contact");
     // Make split text containers visible (their characters are hidden individually by inline styles)
@@ -381,7 +382,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (document.querySelector("#portfolio-main")) {
-      setupSectionScrollAnimation("#portfolio-main", null, null, null, ".filter-btn, .portfolio-grid-card");
+      gsap.fromTo(".filter-btn, .portfolio-grid-card", 
+        { y: 60, scale: 0.95, opacity: 0 },
+        { 
+          y: 0, 
+          scale: 1, 
+          opacity: 1, 
+          duration: 0.8, 
+          ease: "power3.out", 
+          stagger: 0.08,
+          scrollTrigger: {
+            trigger: "#portfolio-main",
+            start: "top 85%",
+            once: true
+          }
+        }
+      );
     }
 
     if (document.querySelector("#faq-main")) {
@@ -1262,6 +1278,21 @@ document.addEventListener("DOMContentLoaded", () => {
       ease: "power2.out"
     });
   }
+});
+
+// Dynamic WhatsApp Float Button Insertion
+document.addEventListener("DOMContentLoaded", () => {
+  const waButton = document.createElement("a");
+  waButton.href = "https://wa.me/919999999999?text=Hello%20CIZ%20Studio!%20I'd%20like%20to%20inquire%20about%20your%20services.";
+  waButton.className = "whatsapp-float";
+  waButton.target = "_blank";
+  waButton.rel = "noopener noreferrer";
+  waButton.setAttribute("aria-label", "Chat on WhatsApp");
+  waButton.innerHTML = `
+    <div class="whatsapp-tooltip">Chat with us</div>
+    <i class="bi bi-whatsapp"></i>
+  `;
+  document.body.appendChild(waButton);
 });
 
 
