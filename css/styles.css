@@ -409,9 +409,7 @@ html.preloader-bypass body.loading {
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  background: linear-gradient(90deg, #ffffff, #8be9fd, #b388ff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff;
 }
 
 /* CTA */
@@ -2016,9 +2014,7 @@ html.preloader-bypass body.loading {
   font-size: 30px;
   font-weight: 700;
   letter-spacing: 0.05em;
-  background: linear-gradient(90deg, #b388ff 0%, #ffffff 40%, #8be9fd 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff;
 }
 
 .footer-brand-tagline {
