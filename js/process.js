@@ -1231,15 +1231,22 @@ document.addEventListener("DOMContentLoaded", () => {
 // Dynamic WhatsApp Float Button Insertion
 document.addEventListener("DOMContentLoaded", () => {
   const waButton = document.createElement("a");
-  waButton.href = "https://wa.me/919999999999?text=Hello%20CIZ%20Studio!%20I'd%20like%20to%20inquire%20about%20your%20services.";
+  waButton.href = "https://wa.me/916353817343?text=Hello%20CIZ%20Studio!%20I'd%20like%20to%20inquire%20about%20your%20services.";
   waButton.className = "whatsapp-float";
   waButton.target = "_blank";
-  waButton.rel = "noopener noreferrer";
+  waButton.rel = "noopener noreferrer"; 
   waButton.setAttribute("aria-label", "Chat on WhatsApp");
   waButton.innerHTML = `
     <div class="whatsapp-tooltip">Chat with us</div>
     <i class="bi bi-whatsapp"></i>
   `;
+
+  // Explicit click listener to handle redirection reliably
+  waButton.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.open(waButton.href, "_blank", "noopener,noreferrer");
+  });
+
   document.body.appendChild(waButton);
 });
 
