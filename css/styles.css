@@ -41,6 +41,10 @@ h6,
   line-height: 1.2;
 }
 
+h1 {
+  margin-bottom: 0.6rem !important;
+}
+
 @media (min-width: 992px) {
   html {
     scrollbar-gutter: stable;
@@ -474,6 +478,7 @@ html.preloader-bypass body.loading {
     opacity 0.35s ease;
   min-height: 180px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  justify-content: space-between;
 }
 
 .card-nav.open .nav-card {
@@ -521,6 +526,11 @@ html.preloader-bypass body.loading {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.nav-card-links a {
+  display: block;
+  margin-bottom: 0.5rem;
 }
 
 .nav-card-link {
@@ -876,6 +886,29 @@ html.preloader-bypass body.loading {
   background: rgba(255, 255, 255, 0.08) !important;
   border-width: 1.0px !important;
   /* Thin border */
+  border-color: #00f2fe !important;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+}
+
+/* Nav CTA button mimicking hero secondary button */
+.card-nav-cta-button {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1.5px solid #ffffff !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 32px !important;
+  border-radius: 0 !important;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-nav-cta-button:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-width: 1px !important;
   border-color: #00f2fe !important;
   box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
 }
