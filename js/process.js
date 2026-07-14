@@ -297,6 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
     splitTextIntoLetters(".btn-contact");
     splitTextIntoLetters(".btn-hero-primary");
     splitTextIntoLetters(".btn-hero-secondary");
+    splitTextIntoLetters(".card-nav-cta-button");
     splitTextIntoLetters(".btn-view-project");
     splitTextIntoLetters(".btn-submit-contact");
     // Make split text containers visible (their characters are hidden individually by inline styles)
@@ -381,7 +382,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (document.querySelector("#portfolio-main")) {
-      setupSectionScrollAnimation("#portfolio-main", null, null, null, ".filter-btn, .portfolio-grid-card");
+      gsap.fromTo(".filter-btn, .portfolio-grid-card", 
+        { y: 60, scale: 0.95, opacity: 0 },
+        { 
+          y: 0, 
+          scale: 1, 
+          opacity: 1, 
+          duration: 0.8, 
+          ease: "power3.out", 
+          stagger: 0.08,
+          scrollTrigger: {
+            trigger: "#portfolio-main",
+            start: "top 85%",
+            once: true
+          }
+        }
+      );
     }
 
     if (document.querySelector("#faq-main")) {
@@ -889,128 +905,76 @@ document.addEventListener("DOMContentLoaded", () => {
   // Web3Forms AJAX Form Submissions Handlers
   // ==========================================
 
-  // 1. Contact / Inquiry Forms - FORMSPREE
-const contactForms = document.querySelectorAll(".js-contact-form");
+  // 1. Contact / Inquiry Forms - WEB3FORMS CONSOLIDATED
+  const contactForms = document.querySelectorAll(".js-contact-form");
 
-contactForms.forEach(form => {
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  contactForms.forEach(form => {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
 
-    const submitBtn = form.querySelector('[type="submit"]');
-    let originalBtnContent = "";
+      if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === "YOUR_ACCESS_KEY_HERE") {
+        showToast("Configuration Error", "Please configure your Web3Forms Access Key in process.js", "error");
+        return;
+      }
 
-    if (submitBtn) {
-      originalBtnContent = submitBtn.innerHTML;
-      submitBtn.innerHTML = '<span class="ciz-btn-spinner">✦</span> Sending...';
-      submitBtn.disabled = true;
-    }
+      const submitBtn = form.querySelector('[type="submit"]');
+      let originalBtnContent = "";
 
-    const formData = new FormData(form);
-    const loadingToast = showToast("Sending...", "Forwarding your inquiry to our studio...", "info");
+      if (submitBtn) {
+        originalBtnContent = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<span class="ciz-btn-spinner">✦</span> Sending...';
+        submitBtn.disabled = true;
+      }
 
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: formData,
-        headers: {
-          "Accept": "application/json"
+      const formData = new FormData(form);
+      formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+
+      const isIndexPage = window.location.pathname.endsWith("index.html") || window.location.pathname.endsWith("/") || window.location.pathname === "";
+      const subject = form.querySelector('[name="_subject"]')?.value || form.querySelector('[name="subject"]')?.value || (isIndexPage ? "Start a Project - Homepage Inquiry" : "New Studio Inquiry");
+      formData.append("subject", subject);
+      formData.append("from_name", "CIZ Studio Client");
+
+      const loadingToast = showToast("Sending...", "Forwarding your inquiry to our studio...", "info");
+
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: formData,
+          headers: {
+            "Accept": "application/json"
+          }
+        });
+
+        loadingToast.classList.remove("show");
+        setTimeout(() => loadingToast.remove(), 400);
+
+        if (submitBtn) {
+          submitBtn.innerHTML = originalBtnContent;
+          submitBtn.disabled = false;
         }
-      });
 
-      loadingToast.classList.remove("show");
-      setTimeout(() => loadingToast.remove(), 400);
-
-      if (submitBtn) {
-        submitBtn.innerHTML = originalBtnContent;
-        submitBtn.disabled = false;
-      }
-
-      if (response.ok) {
-        showToast("Success!", "Thank you! Your message has been sent successfully.", "success");
-        form.reset();
-      } else {
         const data = await response.json();
-        showToast("Failed to Send", data.errors?.[0]?.message || "Something went wrong. Please try again.", "error");
-      }
-    } catch (error) {
-      loadingToast.classList.remove("show");
-      setTimeout(() => loadingToast.remove(), 400);
 
-      if (submitBtn) {
-        submitBtn.innerHTML = originalBtnContent;
-        submitBtn.disabled = false;
-      }
+        if (response.ok && data.success) {
+          showToast("Success!", "Thank you! Your message has been sent successfully.", "success");
+          form.reset();
+        } else {
+          showToast("Failed to Send", data.message || "Something went wrong. Please try again.", "error");
+        }
+      } catch (error) {
+        loadingToast.classList.remove("show");
+        setTimeout(() => loadingToast.remove(), 400);
 
-      showToast("Error", "Network connection error. Please try again.", "error");
-      console.error(error);
-    }
+        if (submitBtn) {
+          submitBtn.innerHTML = originalBtnContent;
+          submitBtn.disabled = false;
+        }
+
+        showToast("Error", "Network connection error. Please try again.", "error");
+        console.error(error);
+      }
+    });
   });
-});
-
-  // 1. Contact / Inquiry Forms
-  // const contactForms = document.querySelectorAll(".js-contact-form");
-  // contactForms.forEach(form => {
-  //   form.addEventListener("submit", (e) => {
-  //     e.preventDefault();
-
-  //     if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === "YOUR_ACCESS_KEY_HERE") {
-  //       showToast("Configuration Error", "Please configure your Web3Forms Access Key in process.js", "error");
-  //       return;
-  //     }
-
-      // Save submit button content and disable it
-      // const submitBtn = form.querySelector('[type="submit"]');
-      // let originalBtnContent = "";
-      // if (submitBtn) {
-      //   originalBtnContent = submitBtn.innerHTML;
-      //   submitBtn.innerHTML = '<span class="ciz-btn-spinner">✦</span> Sending...';
-      //   submitBtn.disabled = true;
-      // // }
-
-      // const formData = new FormData(form);
-      // formData.append("access_key", WEB3FORMS_ACCESS_KEY);
-
-      // const isIndexPage = window.location.pathname.endsWith("index.html") || window.location.pathname.endsWith("/") || window.location.pathname === "";
-      // const subject = form.querySelector('[name="subject"]')?.value || (isIndexPage ? "Start a Project - Homepage Inquiry" : "New Studio Inquiry");
-      // formData.append("subject", subject);
-      // formData.append("from_name", "CIZ Studio Client");
-
-      // const loadingToast = showToast("Sending...", "Forwarding your inquiry to our studio...", "info");
-
-      // fetch("https://api.web3forms.com/submit", {
-      //   method: "POST",
-      //   body: formData
-      // })
-      //   .then(async (response) => {
-      //     loadingToast.classList.remove("show");
-      //     setTimeout(() => loadingToast.remove(), 400);
-
-      //     if (submitBtn) {
-      //       submitBtn.innerHTML = originalBtnContent;
-      //       submitBtn.disabled = false;
-      //     }
-
-        //   if (response.ok) {
-        //     showToast("Success!", "Thank you! Your message has been sent successfully. Our team will contact you within 24 hours.", "success");
-        //     form.reset();
-        //   } else {
-        //     const json = await response.json();
-        //     showToast("Failed to Send", json.message || "Something went wrong. Please try again later.", "error");
-        //   }
-        // })
-        // .catch((err) => {
-        //   loadingToast.classList.remove("show");
-        //   setTimeout(() => loadingToast.remove(), 400);
-
-  //         if (submitBtn) {
-  //           submitBtn.innerHTML = originalBtnContent;
-  //           submitBtn.disabled = false;
-  //         }
-
-  //         showToast("Error", "Network connection error. Please check your connectivity and try again.", "error");
-  //       });
-  //   });
-  // });
 
   // 2. Newsletter Subscription Forms
   const newsletterForms = document.querySelectorAll(".js-newsletter-form");
@@ -1262,6 +1226,21 @@ document.addEventListener("DOMContentLoaded", () => {
       ease: "power2.out"
     });
   }
+});
+
+// Dynamic WhatsApp Float Button Insertion
+document.addEventListener("DOMContentLoaded", () => {
+  const waButton = document.createElement("a");
+  waButton.href = "https://wa.me/919999999999?text=Hello%20CIZ%20Studio!%20I'd%20like%20to%20inquire%20about%20your%20services.";
+  waButton.className = "whatsapp-float";
+  waButton.target = "_blank";
+  waButton.rel = "noopener noreferrer";
+  waButton.setAttribute("aria-label", "Chat on WhatsApp");
+  waButton.innerHTML = `
+    <div class="whatsapp-tooltip">Chat with us</div>
+    <i class="bi bi-whatsapp"></i>
+  `;
+  document.body.appendChild(waButton);
 });
 
 
