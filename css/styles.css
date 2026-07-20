@@ -327,7 +327,7 @@ html.preloader-bypass body.loading {
   top: 1.5rem;
   left: 50%;
   transform: translateX(-50%);
-  width: min(92%, 1150px);
+  width: min(85%, 680px);
   z-index: 9999;
   box-sizing: border-box;
 }
@@ -751,6 +751,8 @@ html.preloader-bypass body.loading {
 
 /* Glassmorphism Badge styling */
 .badge-glassmorphism {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -764,6 +766,39 @@ html.preloader-bypass body.loading {
   letter-spacing: 1.5px;
   text-transform: uppercase;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Flashy shimmer shine animation effect for badges */
+.badge-glassmorphism::after,
+.project-badge-glassmorphism::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0) 70%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: badge-shine 3.5s infinite ease-in-out;
+}
+
+@keyframes badge-shine {
+  0% {
+    left: -150%;
+  }
+  50% {
+    left: 150%;
+  }
+  100% {
+    left: 150%;
+  }
 }
 
 .badge-dot {
@@ -1151,18 +1186,18 @@ html.preloader-bypass body.loading {
 @media (min-width: 992px) and (orientation: landscape) {
   #services {
     height: 100vh;
-    min-height: 750px;
+    min-height: 680px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     overflow: hidden;
-    padding: 0 !important;
+    padding: 95px 0 30px 0 !important;
   }
 
   #services .container {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     height: 100%;
   }
 
@@ -1185,9 +1220,13 @@ html.preloader-bypass body.loading {
   }
 
   .services-large-card {
-    height: 420px;
+    height: 400px;
     margin: 0;
     max-width: 100%;
+  }
+
+  .services-large-card .card-content-right {
+    padding: 2.2rem !important;
   }
 
   .card-image-wrapper {
@@ -1283,7 +1322,7 @@ html.preloader-bypass body.loading {
   border-radius: 24px;
   padding: 0;
   margin-bottom: 80px;
-  height: 480px;
+  height: 460px;
   /* fixed height for side-by-side desktop layout */
   overflow: hidden;
   transition: opacity 0.6s cubic-bezier(0.25, 0.8, 0.25, 1),
@@ -1437,11 +1476,22 @@ html.preloader-bypass body.loading {
 
 /* Desktop Pinning Stacking Layout */
 @media (min-width: 992px) and (orientation: landscape) {
+  #process.content-section {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  .process-timeline {
+    gap: 16px;
+    margin-top: 25px;
+  }
+
   .process-cards {
     position: relative;
-    height: 480px;
+    height: 460px;
     /* fixed height matching step card contents */
     width: 100%;
+    margin-top: 50px;
   }
 
   .process-card {
@@ -1451,6 +1501,11 @@ html.preloader-bypass body.loading {
     right: 0;
     width: 100%;
     margin-bottom: 0;
+    height: 460px;
+  }
+
+  .process-content-right {
+    padding: 30px 40px;
   }
 }
 
@@ -1907,52 +1962,26 @@ html.preloader-bypass body.loading {
 /* Background giant word */
 .footer-bg-word {
   position: absolute;
-  top: 20px;
+  bottom: 60px; /* aligned above privacy policy and footer bottom bar */
   left: 50%;
   transform: translateX(-50%);
-  font-size: clamp(90px, 18vw, 260px);
-  line-height: 0.9;
-  font-weight: 800;
-  letter-spacing: -0.06em;
+  font-size: clamp(240px, 50vw, 700px); /* significantly larger font size */
+  line-height: 0.7;
+  font-weight: 900;
+  letter-spacing: -0.05em;
   text-transform: uppercase;
   white-space: nowrap;
-  z-index: 0;
+  z-index: 1; /* links ke upar mat rkho bg mein rkhna but visible */
   pointer-events: none;
   user-select: none;
 
-  background: linear-gradient(
-    90deg,
-    #b388ff 0%,
-    #ffffff 45%,
-    #8be9fd 72%,
-    #8B5CF6 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-
-  opacity: 0.95;
-  filter: drop-shadow(0 0 20px rgba(179, 136, 255, 0.18))
-          drop-shadow(0 0 25px rgba(0, 242, 254, 0.16));
-}
-
-/* faint duplicate text effect like screenshot */
-.footer-bg-word::before,
-.footer-bg-word::after {
-  content: "CIZ";
-  position: absolute;
-  top: 0;
-  color: rgba(255, 255, 255, 0.08);
-  -webkit-text-fill-color: rgba(255, 255, 255, 0.08);
-  background: none;
-  filter: none;
-}
-
-.footer-bg-word::before {
-  left: -300px;
-}
-
-.footer-bg-word::after {
-  right: -300px;
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: transparent !important; /* transparent fill for outline style */
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.09) !important; /* thin outlined border */
+  color: transparent !important;
+  opacity: 1;
+  filter: none !important;
 }
 
 /* Glowing beams */
@@ -2078,7 +2107,7 @@ html.preloader-bypass body.loading {
 }
 
 .footer-link {
-  color: rgba(189, 201, 230, 0.82);
+  color: rgba(255, 255, 255, 0.9) !important;
   text-decoration: none;
   font-size: 15px;
   transition: all 0.3s ease;
@@ -2228,7 +2257,7 @@ html.preloader-bypass body.loading {
 }
 
 .footer-bottom-link {
-  color: rgba(189, 201, 230, 0.65);
+  color: rgba(255, 255, 255, 0.8) !important;
   text-decoration: none;
   font-size: 14px;
   transition: 0.3s ease;
@@ -2247,16 +2276,9 @@ html.preloader-bypass body.loading {
   }
 
   .footer-bg-word {
-    top: 25px;
-    font-size: clamp(70px, 15vw, 150px);
-  }
-
-  .footer-bg-word::before {
-    left: -180px;
-  }
-
-  .footer-bg-word::after {
-    right: -180px;
+    top: auto;
+    bottom: 50px;
+    font-size: clamp(140px, 35vw, 300px);
   }
 
   .footer-top {
@@ -2270,13 +2292,9 @@ html.preloader-bypass body.loading {
   }
 
   .footer-bg-word {
-    top: 30px;
-    font-size: clamp(58px, 16vw, 100px);
-  }
-
-  .footer-bg-word::before,
-  .footer-bg-word::after {
-    display: none;
+    top: auto;
+    bottom: 50px;
+    font-size: clamp(120px, 30vw, 220px);
   }
 
   .footer-brand-tagline {
@@ -2603,7 +2621,7 @@ body.loading .bg-visual-orbs {
    ========================================== */
 .contact-header-section {
   padding-top: 160px !important;
-  padding-bottom: 40px !important;
+  padding-bottom: 15px !important;
   text-align: center;
 }
 
@@ -2842,6 +2860,10 @@ body.loading .bg-visual-orbs {
 /* ==========================================
    Portfolio (View Our Work) Page Styles
    ========================================== */
+#portfolio-main {
+  padding-top: 1.5rem !important;
+}
+
 .portfolio-filters-container {
   display: flex;
   justify-content: center;
@@ -2886,7 +2908,7 @@ body.loading .bg-visual-orbs {
   overflow: hidden;
   height: 100%;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
   display: flex;
   flex-direction: column;
 }
@@ -2895,6 +2917,7 @@ body.loading .bg-visual-orbs {
   transform: translateY(-10px);
   border-color: #8B5CF6;
   box-shadow: 0 20px 45px rgba(139, 92, 246, 0.25);
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .portfolio-grid-img-wrapper {
@@ -3019,6 +3042,8 @@ body.loading .bg-visual-orbs {
 }
 
 .project-badge-glassmorphism {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -4365,5 +4390,121 @@ body.loading .bg-visual-orbs {
   }
   .whatsapp-tooltip {
     display: none;
+  }
+}
+
+/* ==========================================
+   Technologies Section & Infinite Marquee Ticker
+   ========================================== */
+.tech-marquee-container {
+  overflow: hidden;
+  padding: 40px 0;
+  background: rgba(255, 255, 255, 0.01);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Gradient overlays for smooth fading edges */
+.tech-marquee-container::before,
+.tech-marquee-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 15%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tech-marquee-container::before {
+  left: 0;
+  background: linear-gradient(90deg, #0a0a14 0%, transparent 100%);
+}
+
+.tech-marquee-container::after {
+  right: 0;
+  background: linear-gradient(270deg, #0a0a14 0%, transparent 100%);
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 30s linear infinite;
+}
+
+.tech-marquee-container:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+.tech-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding-right: 30px;
+}
+
+.tech-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid rgba(255, 255, 255, 0.06);
+  padding: 12px 24px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.tech-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 242, 254, 0.4);
+  box-shadow: 0 10px 25px rgba(0, 242, 254, 0.15);
+}
+
+.tech-card span {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.tech-card svg {
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.1));
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.tech-marquee-track-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-normal 30s linear infinite;
+}
+
+.tech-marquee-container:hover .tech-marquee-track-rtl {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-normal {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }

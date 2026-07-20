@@ -182,7 +182,7 @@ function setupSectionScrollAnimation(triggerSelector, badgeSelector, headingSele
   if (badge) {
     tl.fromTo(badge,
       { scale: 0.8, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" },
+      { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.7)" },
       0
     );
   }
@@ -190,16 +190,16 @@ function setupSectionScrollAnimation(triggerSelector, badgeSelector, headingSele
   if (headingChars.length > 0) {
     tl.fromTo(headingChars,
       { yPercent: 100, opacity: 0 },
-      { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.012, ease: "power2.out" },
-      badge ? 0.15 : 0
+      { yPercent: 0, opacity: 1, duration: 0.5, stagger: 0.006, ease: "power2.out" },
+      badge ? 0.1 : 0
     );
   }
 
   if (paragraphChars.length > 0) {
     tl.fromTo(paragraphChars,
       { y: 30, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.5, stagger: 0.008, ease: "sine.out" },
-      badge ? 0.25 : 0.1
+      { y: 0, opacity: 1, duration: 0.4, stagger: 0.004, ease: "sine.out" },
+      badge ? 0.15 : 0.05
     );
   }
 
@@ -207,14 +207,14 @@ function setupSectionScrollAnimation(triggerSelector, badgeSelector, headingSele
     if (extraAnimationType === "flip") {
       tl.fromTo(extraElements,
         { rotationX: -90, transformPerspective: 1000, opacity: 0 },
-        { rotationX: 0, opacity: 1, duration: 0.8, ease: "power2.out", stagger: 0.1 },
-        badge ? 0.35 : 0.2
+        { rotationX: 0, opacity: 1, duration: 0.5, ease: "power2.out", stagger: 0.05 },
+        badge ? 0.2 : 0.1
       );
     } else {
       tl.fromTo(extraElements,
         { y: 60, scale: 0.95, opacity: 0 },
-        { y: 0, scale: 1, opacity: 1, duration: 0.8, ease: "power3.out", stagger: 0.08 },
-        badge ? 0.35 : 0.2
+        { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power3.out", stagger: 0.04 },
+        badge ? 0.2 : 0.1
       );
     }
   }
@@ -283,6 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
     splitTextIntoLetters("#industries-heading");
     splitTextIntoLetters(".portfolio-section-title");
     splitTextIntoLetters("#about h2.leading-tight");
+    splitTextIntoLetters("#technologies h2");
     splitTextIntoLetters("#hero-paragraph");
 
     // Split section paragraphs into letters as well
@@ -290,6 +291,7 @@ document.addEventListener("DOMContentLoaded", () => {
     splitTextIntoLetters("#process-paragraph");
     splitTextIntoLetters("#industries-paragraph");
     splitTextIntoLetters("#about .text-secondary.fs-5");
+    splitTextIntoLetters("#technologies p");
     splitTextIntoLetters("#error-heading");
     splitTextIntoLetters("#error-paragraph");
 
@@ -303,9 +305,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // Make split text containers visible (their characters are hidden individually by inline styles)
     const splitContainers = [
       "#hero-heading", "#services-heading", "#process-heading", "#industries-heading",
-      ".portfolio-section-title", "#about h2.leading-tight", "#hero-paragraph",
+      ".portfolio-section-title", "#about h2.leading-tight", "#technologies h2", "#hero-paragraph",
       "#services-paragraph", "#process-paragraph", "#industries-paragraph", "#about .text-secondary.fs-5",
-      "#error-heading", "#error-paragraph"
+      "#technologies p", "#error-heading", "#error-paragraph"
     ];
     gsap.set(splitContainers, { opacity: 1 });
 
@@ -320,19 +322,19 @@ document.addEventListener("DOMContentLoaded", () => {
     gsap.set("#hero-actions .btn", { y: 25, opacity: 0 });
 
     // Other sections initial states to prevent FOUC
-    const badges = ["#services-badge", "#process-badge", "#industries-badge", "#portfolio-badge", "#about .badge-glassmorphism"];
+    const badges = ["#services-badge", "#process-badge", "#industries-badge", "#portfolio-badge", "#about .badge-glassmorphism", "#technologies .badge-glassmorphism"];
     badges.forEach(sel => {
       const el = document.querySelector(sel);
       if (el) gsap.set(el, { scale: 0.8, opacity: 0 });
     });
 
-    const headings = ["#services-heading", "#process-heading", "#industries-heading", ".portfolio-section-title", "#about h2.leading-tight"];
+    const headings = ["#services-heading", "#process-heading", "#industries-heading", ".portfolio-section-title", "#about h2.leading-tight", "#technologies h2"];
     headings.forEach(sel => {
       const el = document.querySelector(sel);
       if (el) gsap.set(el.querySelectorAll(".split-char"), { yPercent: 100, opacity: 0 });
     });
 
-    const paragraphs = ["#services-paragraph", "#process-paragraph", "#industries-paragraph", "#about .text-secondary.fs-5"];
+    const paragraphs = ["#services-paragraph", "#process-paragraph", "#industries-paragraph", "#about .text-secondary.fs-5", "#technologies p"];
     paragraphs.forEach(sel => {
       const el = document.querySelector(sel);
       if (el) gsap.set(el.querySelectorAll(".split-char"), { y: 30, opacity: 0 });
@@ -367,6 +369,11 @@ document.addEventListener("DOMContentLoaded", () => {
       gsap.set("#error-404-main .contact-card-glass", { y: 60, scale: 0.95, opacity: 0 });
     }
 
+    // Privacy & Terms page specific elements initial states
+    if (document.querySelector("#privacy-main, #terms-main")) {
+      gsap.set("#privacy-main .contact-card-glass, #terms-main .contact-card-glass", { y: 60, scale: 0.95, opacity: 0 });
+    }
+
 
 
     // Setup ScrollTrigger animations for all other sections
@@ -374,6 +381,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setupSectionScrollAnimation("#process", "#process-badge", "#process-heading", "#process-paragraph");
     setupSectionScrollAnimation("#industries", "#industries-badge", "#industries-heading", "#industries-paragraph", ".industry-card", "flip");
     setupSectionScrollAnimation("#portfolio", "#portfolio-badge", ".portfolio-section-title", null, ".portfolio-large-card");
+    setupSectionScrollAnimation("#technologies", "#technologies .badge-glassmorphism", "#technologies h2", "#technologies p");
     setupSectionScrollAnimation("#about", "#about .badge-glassmorphism", "#about h2.leading-tight", "#about .text-secondary.fs-5", "#about .contact-card-glass, #about .cta-feature-item");
 
     if (document.querySelector("#contact-main")) {
@@ -381,24 +389,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setupSectionScrollAnimation(".info-boxes-section", null, null, null, ".info-box-card");
     }
 
-    if (document.querySelector("#portfolio-main")) {
-      gsap.fromTo(".filter-btn, .portfolio-grid-card", 
-        { y: 60, scale: 0.95, opacity: 0 },
-        { 
-          y: 0, 
-          scale: 1, 
-          opacity: 1, 
-          duration: 0.8, 
-          ease: "power3.out", 
-          stagger: 0.08,
-          scrollTrigger: {
-            trigger: "#portfolio-main",
-            start: "top 85%",
-            once: true
-          }
-        }
-      );
-    }
+    // Portfolio page animations are sequenced inside playEntryAnimation instead of scroll trigger
 
     if (document.querySelector("#faq-main")) {
       setupSectionScrollAnimation("#faq-main", null, null, null, ".faq-accordion-item");
@@ -408,6 +399,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (document.querySelector("#error-404-main")) {
       setupSectionScrollAnimation("#error-404-main", "#error-badge", "#error-heading", "#error-paragraph", "#error-404-main .contact-card-glass");
     }
+
+    // Privacy page animations are sequenced inside playEntryAnimation instead of scroll trigger
 
 
 
@@ -595,7 +588,7 @@ function playEntryAnimation() {
   entryTl.to("#hero-badge", {
     scale: 1,
     opacity: 1,
-    duration: 0.6,
+    duration: 0.4,
     ease: "back.out(1.7)"
   });
 
@@ -603,8 +596,8 @@ function playEntryAnimation() {
   entryTl.to("#hero-heading .split-char", {
     yPercent: 0,
     opacity: 1,
-    duration: 0.8,
-    stagger: 0.012,
+    duration: 0.5,
+    stagger: 0.006,
     ease: "power2.out",
     clearProps: "transform"
   });
@@ -613,8 +606,8 @@ function playEntryAnimation() {
   entryTl.to("#hero-paragraph .split-char", {
     y: 0,
     opacity: 1,
-    duration: 0.6,
-    stagger: 0.008,
+    duration: 0.4,
+    stagger: 0.004,
     ease: "sine.out",
     clearProps: "transform"
   });
@@ -623,10 +616,54 @@ function playEntryAnimation() {
   entryTl.to("#hero-actions .btn", {
     y: 0,
     opacity: 1,
-    duration: 0.6,
-    stagger: 0.15,
+    duration: 0.4,
+    stagger: 0.08,
     ease: "power2.out"
   });
+
+  // Portfolio Page Specific: Sequential entry animations for filters and cards
+  if (document.querySelector("#portfolio-main")) {
+    entryTl.fromTo(".filter-btn", 
+      { y: 30, scale: 0.9, opacity: 0 },
+      { 
+        y: 0, 
+        scale: 1, 
+        opacity: 1, 
+        duration: 0.4, 
+        ease: "power3.out", 
+        stagger: 0.03 
+      },
+      "-=0.15"
+    );
+
+    entryTl.fromTo(".portfolio-grid-card", 
+      { y: 50, scale: 0.95, opacity: 0 },
+      { 
+        y: 0, 
+        scale: 1, 
+        opacity: 1, 
+        duration: 0.5, 
+        ease: "power3.out", 
+        stagger: 0.04 
+      },
+      "-=0.15"
+    );
+  }
+
+  // Privacy & Terms Page Specific: Sequential entry animation for the policy/terms card
+  if (document.querySelector("#privacy-main, #terms-main")) {
+    entryTl.fromTo("#privacy-main .contact-card-glass, #terms-main .contact-card-glass", 
+      { y: 50, scale: 0.95, opacity: 0 },
+      { 
+        y: 0, 
+        scale: 1, 
+        opacity: 1, 
+        duration: 0.5, 
+        ease: "power3.out"
+      },
+      "-=0.15"
+    );
+  }
 }
 
 
@@ -682,7 +719,7 @@ mm.add("(min-width: 992px) and (orientation: landscape)", () => {
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger: "#process",
-      start: "top top+=100", // Start pinning when process header is near the top
+      start: "top top+=75",  // Start pinning when process header is near the top (shifted higher)
       end: "+=2000",         // Duration of pin in scroll pixels
       pin: true,             // Pin the entire process section
       scrub: true,           // Instant catch-up
@@ -930,11 +967,11 @@ document.addEventListener("DOMContentLoaded", () => {
       formData.append("access_key", WEB3FORMS_ACCESS_KEY);
 
       const isIndexPage = window.location.pathname.endsWith("index.html") || window.location.pathname.endsWith("/") || window.location.pathname === "";
-      const subject = form.querySelector('[name="_subject"]')?.value || form.querySelector('[name="subject"]')?.value || (isIndexPage ? "Start a Project - Homepage Inquiry" : "New Studio Inquiry");
+      const subject = form.querySelector('[name="_subject"]')?.value || form.querySelector('[name="subject"]')?.value || (isIndexPage ? "Start a Project - Homepage Inquiry" : "New Inquiry");
       formData.append("subject", subject);
-      formData.append("from_name", "CIZ Studio Client");
+      formData.append("from_name", "CIZ Web Development Client");
 
-      const loadingToast = showToast("Sending...", "Forwarding your inquiry to our studio...", "info");
+      const loadingToast = showToast("Sending...", "Forwarding your inquiry...", "info");
 
       try {
         const response = await fetch("https://api.web3forms.com/submit", {
@@ -999,8 +1036,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const formData = new FormData(form);
       formData.append("access_key", WEB3FORMS_ACCESS_KEY);
       formData.append("subject", "New Newsletter Subscription");
-      formData.append("from_name", "CIZ Studio Newsletter");
-      formData.append("message", `New subscriber: ${formData.get("email")} has subscribed to the CIZ Studio newsletter.`);
+      formData.append("from_name", "CIZ Newsletter");
+      formData.append("message", `New subscriber: ${formData.get("email")} has subscribed to the CIZ newsletter.`);
 
       const loadingToast = showToast("Subscribing...", "Adding your email to our newsletter list...", "info");
 
@@ -1018,7 +1055,7 @@ document.addEventListener("DOMContentLoaded", () => {
           }
 
           if (response.ok) {
-            showToast("Subscribed!", "Thank you for subscribing to CIZ Studio newsletter!", "success");
+            showToast("Subscribed!", "Thank you for subscribing to our newsletter!", "success");
             form.reset();
           } else {
             const json = await response.json();
@@ -1231,7 +1268,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // Dynamic WhatsApp Float Button Insertion
 document.addEventListener("DOMContentLoaded", () => {
   const waButton = document.createElement("a");
-  waButton.href = "https://wa.me/916353817343?text=Hello%20CIZ%20Studio!%20I'd%20like%20to%20inquire%20about%20your%20services.";
+  waButton.href = "https://wa.me/916353817343?text=Hello%20CIZ!%20I'd%20like%20to%20inquire%20about%20your%20services.";
   waButton.className = "whatsapp-float";
   waButton.target = "_blank";
   waButton.rel = "noopener noreferrer"; 

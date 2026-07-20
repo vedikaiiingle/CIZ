@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="page-title">Project Case Study - CIZ Studio</title>
+  <title id="page-title">Project Case Study - CIZ Web Development Company</title>
   <meta name="description"
-    content="Explore detailed case studies of our premium web applications, e-commerce stores, and custom software systems built by CIZ Studio.">
+    content="Explore detailed case studies of our premium web applications, e-commerce stores, and custom software systems built by CIZ Web Development Company.">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
@@ -76,16 +76,6 @@
           <div class="nav-card-links">
             <a class="nav-card-link" href="portfolio.html">Portfolio</a>
             <a class="nav-card-link" href="faq.html">FAQ</a>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="nav-card card-three">
-          <div class="nav-card-label">Connect</div>
-          <div class="nav-card-links">
-            <a class="nav-card-link" href="contact.html">Contact</a>
-            <a class="nav-card-link" href="mailto:hello@ciz.com">Email Us</a>
-            <a class="nav-card-link" href="#footer">Let’s Talk</a>
           </div>
         </div>
       </div>
@@ -215,10 +205,7 @@
           <div class="row g-4 justify-content-between position-relative">
             <!-- Brand Column -->
             <div class="col-lg-4 col-md-6">
-              <a class="footer-brand-logo" href="index.html">
-                <span class="brand-gradient">CIZ</span>
-              </a>
-              <p class="footer-brand-tagline">
+              <p class="footer-brand-tagline" style="margin-top: 0;">
                 Designing and building premium, high-impact glassmorphic user interfaces optimized for speed and conversion.
               </p>
               <ul class="footer-social-list">
@@ -240,9 +227,9 @@
               </ul>
             </div>
 
-            <!-- Studio -->
+            <!-- Company -->
             <div class="col-lg-2 col-md-3 col-6">
-              <h4 class="footer-title">Studio</h4>
+              <h4 class="footer-title">Company</h4>
               <ul class="footer-links-list">
                 <li><a href="index.html#home" class="footer-link">Home</a></li>
                 <li><a href="index.html#services" class="footer-link">Services</a></li>
@@ -291,12 +278,12 @@
         <div class="container">
           <div class="row align-items-center justify-content-between gy-3">
             <div class="col-md-6 text-center text-md-start">
-              <p class="footer-bottom-text mb-0">&copy; 2026 CIZ Studio. All rights reserved.</p>
+              <p class="footer-bottom-text mb-0">&copy; 2026 CIZ Web Development Company. All rights reserved.</p>
             </div>
             <div class="col-md-6 text-center text-md-end">
               <ul class="footer-bottom-links">
-                <li><a href="#" class="footer-bottom-link">Privacy Policy</a></li>
-                <li><a href="#" class="footer-bottom-link">Terms of Service</a></li>
+                <li><a href="privacy.html" class="footer-bottom-link">Privacy Policy</a></li>
+                <li><a href="terms.html" class="footer-bottom-link">Terms of Service</a></li>
               </ul>
             </div>
           </div>
@@ -533,7 +520,7 @@
 
       if (data) {
         // Update Meta Title & Text Header
-        document.getElementById("page-title").textContent = `${data.title} Case Study - CIZ Studio`;
+        document.getElementById("page-title").textContent = `${data.title} Case Study - CIZ Web Development Company`;
         document.getElementById("project-title-heading").textContent = data.title;
         document.getElementById("project-badge-text").textContent = `${data.category} Project`;
         document.getElementById("project-subtitle-text").textContent = data.subtitle;
