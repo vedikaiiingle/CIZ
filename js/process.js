@@ -369,9 +369,9 @@ document.addEventListener("DOMContentLoaded", () => {
       gsap.set("#error-404-main .contact-card-glass", { y: 60, scale: 0.95, opacity: 0 });
     }
 
-    // Privacy & Terms page specific elements initial states
-    if (document.querySelector("#privacy-main, #terms-main")) {
-      gsap.set("#privacy-main .contact-card-glass, #terms-main .contact-card-glass", { y: 60, scale: 0.95, opacity: 0 });
+    // Privacy, Terms, About & Services page specific elements initial states
+    if (document.querySelector("#privacy-main, #terms-main, #about-page-main, #services-page-main")) {
+      gsap.set("#privacy-main .contact-card-glass, #terms-main .contact-card-glass, #about-page-main .contact-card-glass, #services-page-main .contact-card-glass", { y: 60, scale: 0.95, opacity: 0 });
     }
 
 
@@ -650,9 +650,9 @@ function playEntryAnimation() {
     );
   }
 
-  // Privacy & Terms Page Specific: Sequential entry animation for the policy/terms card
-  if (document.querySelector("#privacy-main, #terms-main")) {
-    entryTl.fromTo("#privacy-main .contact-card-glass, #terms-main .contact-card-glass", 
+  // Privacy, Terms, About & Services Page Specific: Sequential entry animation for the cards
+  if (document.querySelector("#privacy-main, #terms-main, #about-page-main, #services-page-main")) {
+    entryTl.fromTo("#privacy-main .contact-card-glass, #terms-main .contact-card-glass, #about-page-main .contact-card-glass, #services-page-main .contact-card-glass", 
       { y: 50, scale: 0.95, opacity: 0 },
       { 
         y: 0, 

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - CIZ Web Development Company</title>
+  <meta name="description"
+    content="Discover CIZ Web Development Company. Learn about our mission, core values, premium design standards, and how we craft future-ready digital experiences.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>
+    if (sessionStorage.getItem("preloader_loaded")) {
+      document.documentElement.classList.add("preloader-bypass");
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- Decorative Background Orbs for glassmorphism demonstration -->
+  <div class="bg-visual-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Navbar Section -->
+  <header class="card-nav-container" id="main-header">
+    <nav class="card-nav" id="cardNav">
+      <!-- Top Bar -->
+      <div class="card-nav-top">
+        <!-- Hamburger -->
+        <div
+          class="hamburger-menu"
+          id="hamburgerMenu"
+          role="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          tabindex="0"
+        >
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+        </div>
+
+        <!-- Logo -->
+        <a href="index.html" class="logo-container">
+          <span class="brand-gradient">CIZ</span>
+        </a>
+
+        <!-- CTA Button -->
+        <a href="contact.html" class="card-nav-cta-button">Contact Us</a>
+      </div>
+
+      <!-- Expandable Card Menu -->
+      <div class="card-nav-content" id="cardNavContent" aria-hidden="true">
+        <!-- Card 1 -->
+        <div class="nav-card card-one">
+          <div class="nav-card-label">Home</div>
+          <div class="nav-card-links">
+            <a class="nav-card-link" href="index.html#home">Home</a>
+            <a class="nav-card-link" href="portfolio.html">Work</a>
+            <a class="nav-card-link" href="services.html">Services</a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="nav-card card-two">
+          <div class="nav-card-label">Company</div>
+          <div class="nav-card-links">
+            <a class="nav-card-link" href="about.html">About Us</a>
+            <a class="nav-card-link" href="portfolio.html">Portfolio</a>
+            <a class="nav-card-link" href="faq.html">FAQ</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Wrapper to prevent mobile horizontal overflow -->
+  <div class="page-wrapper" id="site-wrapper">
+
+    <!-- Main Showcase Content -->
+    <main>
+
+      <!-- About Header Section -->
+      <section class="contact-header-section text-center">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-8 d-flex flex-column align-items-center px-3 px-lg-0">
+              
+              <!-- Glassmorphism Badge -->
+              <div class="badge-glassmorphism rounded-pill px-3 py-2 mb-4" id="hero-badge">
+                <span class="badge-diamond">✦</span>
+                <span>Who We Are</span>
+              </div>
+
+              <!-- Page Heading -->
+              <h1 class="display-3 fw-bold mb-4 hero-title" id="hero-heading">
+                About <span class="text-highlight-purple">Our Studio</span>
+              </h1>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main About Content Section -->
+      <section class="pt-3 pb-5" id="about-page-main">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-10">
+              <div class="contact-card-glass p-4 p-md-5 text-start">
+                
+                <!-- Intro -->
+                <div class="mb-5">
+                  <h2 class="text-white fs-3 fw-bold mb-3">Crafting the Future of Web Experiences</h2>
+                  <p class="text-secondary fs-5 mb-4" style="line-height: 1.7;">
+                    CIZ is a premium IT company specializing in high-performance custom web development, mobile application design, and premium UI/UX experiences. We believe that a digital presence should not only function seamlessly but also captivate and engage audiences visually.
+                  </p>
+                  <p class="text-secondary" style="line-height: 1.7;">
+                    By leveraging state-of-the-art technologies and custom aesthetics like modern glassmorphism, we build future-ready solutions that load in milliseconds, scale effortlessly, and align perfectly with our clients' long-term business goals.
+                  </p>
+                </div>
+
+                <hr class="border-secondary my-5" style="opacity: 0.25;">
+
+                <!-- Core Values -->
+                <div class="mb-5">
+                  <h2 class="text-white fs-4 fw-bold mb-4">Our Core Pillars</h2>
+                  <div class="row g-4">
+                    <!-- Pillar 1 -->
+                    <div class="col-md-4">
+                      <div class="p-3 rounded h-100" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);">
+                        <div class="text-highlight-purple fs-2 mb-2"><i class="bi bi-diamond-half"></i></div>
+                        <h3 class="text-white fs-5 fw-semibold mb-2">Aesthetic Precision</h3>
+                        <p class="text-secondary small mb-0">High-end layouts built with meticulous contrast, typography, and vibrant details for premium user experiences.</p>
+                      </div>
+                    </div>
+                    <!-- Pillar 2 -->
+                    <div class="col-md-4">
+                      <div class="p-3 rounded h-100" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);">
+                        <div class="text-highlight-purple fs-2 mb-2"><i class="bi bi-lightning-charge"></i></div>
+                        <h3 class="text-white fs-5 fw-semibold mb-2">Lightning Speed</h3>
+                        <p class="text-secondary small mb-0">Clean backend and frontend architectures optimized for performance, low page weight, and high search visibility.</p>
+                      </div>
+                    </div>
+                    <!-- Pillar 3 -->
+                    <div class="col-md-4">
+                      <div class="p-3 rounded h-100" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);">
+                        <div class="text-highlight-purple fs-2 mb-2"><i class="bi bi-shield-check"></i></div>
+                        <h3 class="text-white fs-5 fw-semibold mb-2">Scalable Code</h3>
+                        <p class="text-secondary small mb-0">Structured, modular, and developer-friendly environments that grow and adapt to your expanding business needs.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr class="border-secondary my-5" style="opacity: 0.25;">
+
+                <!-- Stats Grid -->
+                <div class="mb-5">
+                  <h2 class="text-white fs-4 fw-bold mb-4">CIZ By The Numbers</h2>
+                  <div class="row g-4 text-center">
+                    <!-- Stat 1 -->
+                    <div class="col-6 col-md-3">
+                      <div class="p-3">
+                        <div class="display-5 fw-bold text-white mb-1">50+</div>
+                        <p class="text-secondary small mb-0">Projects Completed</p>
+                      </div>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="col-6 col-md-3">
+                      <div class="p-3">
+                        <div class="display-5 fw-bold text-white mb-1">15+</div>
+                        <p class="text-secondary small mb-0">Industries Served</p>
+                      </div>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="col-6 col-md-3">
+                      <div class="p-3">
+                        <div class="display-5 fw-bold text-white mb-1">99.9%</div>
+                        <p class="text-secondary small mb-0">Performance Score</p>
+                      </div>
+                    </div>
+                    <!-- Stat 4 -->
+                    <div class="col-6 col-md-3">
+                      <div class="p-3">
+                        <div class="display-5 fw-bold text-white mb-1">100%</div>
+                        <p class="text-secondary small mb-0">Client Satisfaction</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr class="border-secondary my-5" style="opacity: 0.25;">
+
+                <!-- Join Us / CTA -->
+                <div class="text-center py-3">
+                  <h3 class="text-white fs-4 fw-bold mb-3">Ready to Bring Your Ideas to Life?</h3>
+                  <p class="text-secondary mb-4 mx-auto" style="max-width: 500px;">
+                    Whether you need a custom landing page, custom eCommerce system, or software redesign, we have the skills to execute.
+                  </p>
+                  <a href="contact.html" class="btn btn-hero-primary px-4 py-3">Start a Project</a>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="cosmoq-footer footer-wrapper">
+      <!-- huge background word -->
+      <div class="footer-bg-word">CIZ</div>
+
+      <!-- glow lights -->
+      <div class="footer-glow footer-glow-left"></div>
+      <div class="footer-glow footer-glow-center"></div>
+      <div class="footer-glow footer-glow-right"></div>
+
+      <div class="footer-top">
+        <div class="container">
+          <div class="row g-4 justify-content-between position-relative">
+
+            <!-- Brand Column -->
+            <div class="col-lg-4 col-md-6">
+              <p class="footer-brand-tagline" style="margin-top: 0;">
+                Designing and building premium, high-impact glassmorphic user interfaces optimized for speed and conversion.
+              </p>
+
+              <ul class="footer-social-list">
+                <li>
+                  <a href="#" class="footer-social-icon" aria-label="LinkedIn">
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="footer-social-icon" aria-label="GitHub">
+                    <i class="bi bi-github"></i>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="footer-social-icon" aria-label="Instagram">
+                    <i class="bi bi-instagram"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Company -->
+            <div class="col-lg-2 col-md-3 col-6">
+              <h4 class="footer-title">Company</h4>
+              <ul class="footer-links-list">
+                <li><a href="index.html#home" class="footer-link">Home</a></li>
+                <li><a href="services.html" class="footer-link">Services</a></li>
+                <li><a href="index.html#process" class="footer-link">Process</a></li>
+                <li><a href="portfolio.html" class="footer-link">Featured Work</a></li>
+                <li><a href="about.html" class="footer-link">About Us</a></li>
+                <li><a href="faq.html" class="footer-link">FAQ</a></li>
+              </ul>
+            </div>
+
+            <!-- Expertise -->
+            <div class="col-lg-2 col-md-3 col-6">
+              <h4 class="footer-title">Expertise</h4>
+              <ul class="footer-links-list">
+                <li><a href="#" class="footer-link">UI/UX Systems</a></li>
+                <li><a href="#" class="footer-link">Web Design</a></li>
+                <li><a href="#" class="footer-link">Custom Development</a></li>
+                <li><a href="#" class="footer-link">Template Kits</a></li>
+              </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="col-lg-3 col-md-6">
+              <h4 class="footer-title">Stay Tuned</h4>
+              <p class="footer-newsletter-text">
+                Join our newsletter to receive free Figma templates and frontend modules.
+              </p>
+
+              <form class="js-newsletter-form">
+                <div class="footer-newsletter-group">
+                  <input
+                    type="email"
+                    class="footer-newsletter-input"
+                    name="email"
+                    placeholder="Your email address"
+                    required
+                  />
+                  <button type="submit" class="footer-newsletter-btn" aria-label="Subscribe">
+                    <i class="bi bi-chevron-right"></i>
+                  </button>
+                </div>
+              </form>
+
+              <div class="footer-subscriber-info">
+                <span class="footer-subscriber-dot"></span>
+                <span>Join 2,400+ creators</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom">
+        <div class="container">
+          <div class="row align-items-center justify-content-between gy-3">
+            <div class="col-md-6 text-center text-md-start">
+              <p class="footer-bottom-text mb-0">&copy; 2026 CIZ Web Development Company. All rights reserved.</p>
+            </div>
+
+            <div class="col-md-6 text-center text-md-end">
+              <ul class="footer-bottom-links">
+                <li><a href="privacy.html" class="footer-bottom-link">Privacy Policy</a></li>
+                <li><a href="terms.html" class="footer-bottom-link">Terms of Service</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div> <!-- End .page-wrapper -->
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <!-- Lenis Smooth Scroll Library -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- GSAP & ScrollTrigger Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Process Section ScrollTrigger Script -->
+  <script src="js/process.js"></script>
+
+  <!-- Navbar script -->
+  <script>
+    const cardNav = document.getElementById("cardNav");
+    const hamburgerMenu = document.getElementById("hamburgerMenu");
+    const cardNavContent = document.getElementById("cardNavContent");
+
+    function toggleCardNav() {
+      const isOpen = cardNav.classList.contains("open");
+
+      if (isOpen) {
+        cardNav.classList.remove("open");
+        hamburgerMenu.classList.remove("open");
+        hamburgerMenu.setAttribute("aria-expanded", "false");
+        cardNavContent.setAttribute("aria-hidden", "true");
+      } else {
+        cardNav.classList.add("open");
+        hamburgerMenu.classList.add("open");
+        hamburgerMenu.setAttribute("aria-expanded", "true");
+        cardNavContent.setAttribute("aria-hidden", "false");
+      }
+    }
+
+    hamburgerMenu.addEventListener("click", toggleCardNav);
+
+    hamburgerMenu.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleCardNav();
+      }
+    });
+
+    // close on outside click
+    document.addEventListener("click", function (e) {
+      if (!cardNav.contains(e.target)) {
+        cardNav.classList.remove("open");
+        hamburgerMenu.classList.remove("open");
+        hamburgerMenu.setAttribute("aria-expanded", "false");
+        cardNavContent.setAttribute("aria-hidden", "true");
+      }
+    });
+
+    // optional: close when nav link clicked on mobile
+    document.querySelectorAll(".nav-card-link").forEach(link => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth <= 991) {
+          cardNav.classList.remove("open");
+          hamburgerMenu.classList.remove("open");
+          hamburgerMenu.setAttribute("aria-expanded", "false");
+          cardNavContent.setAttribute("aria-hidden", "true");
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
